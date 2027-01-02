@@ -1,0 +1,2497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=5">
+<meta name="theme-color" content="#1A4FCC" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d1117" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<title>TEMIS — Template Designer</title>
+<script>
+/* Theme bootstrap — identical contract to index.html's own tiny synchronous
+   <head> script (same "temis.theme" key, always sets data-theme explicitly).
+   Runs before any paint so the editor never flashes the wrong theme. */
+(function(){
+  try{
+    var saved = localStorage.getItem("temis.theme");
+    var dark = saved === "dark" || (saved !== "light" && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+    document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+  }catch(e){ document.documentElement.setAttribute("data-theme","light"); }
+})();
+</script>
+<!-- Dependency set UNCHANGED from the previous version of this file: Fabric
+     5.3 from cdnjs (the already-accepted tradeoff documented in the script
+     below), the shared TEMIS kernel, and the shared print stylesheet. No new
+     external dependency has been introduced by this UI upgrade — every new
+     control, sheet, dialog and gesture below is hand-rolled CSS + DOM. -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/fabric.js/5.3.0/fabric.min.js"></script>
+<script src="temis-shared.js"></script>
+<!-- Shared with index.html — see that file's own <link> and
+     temis-print-shared.css's header comment for why this replaced two
+     hand-synced copies of the same print rules. -->
+<link rel="stylesheet" href="temis-print-shared.css">
+<style>
+/* =====================================================================
+   TEMIS Template Designer — design tokens.
+   Copied verbatim from index.html's :root / html[data-theme="dark"] so
+   the editor is the same product, not a lookalike tool. Names kept
+   identical (--green / --ok / --gold / --ink / --muted / --card / --bg /
+   --line / --glass-*) so a future retune of index.html pastes straight in.
+   ===================================================================== */
+:root{
+  --green:#1A4FCC; --green-dark:#0F3494; --green-lt:#e3edf8;   /* Royal Blue */
+  --ok:#1C7A40; --ok-dark:#13522B; --ok-lt:#e9f5ef;            /* Emerald   */
+  --gold:#C8920A; --gold-bright:#FFD700; --navy:#0A2472;       /* Academic Gold */
+  --amber:#e8a020; --red:#c0392b; --blue:#1f5fa8;
+  --ink:#1f2a24; --muted:#6b7a72; --card:#fff; --bg:#eef3f0; --line:#dde6e1;
+  --glass-bg:rgba(255,255,255,0.72); --glass-border:rgba(255,255,255,0.35); --glass-blur:14px;
+  --pill-a-bg:#fdf3dd; --pill-a-fg:#9a6b0a; --pill-r-bg:#fde8e4; --pill-r-fg:#c0392b;
+  --pill-b-bg:#e3edf8; --pill-b-fg:#1f5fa8;
+  --surface-2:#f6f9f7;
+  --elev-1:0 1px 2px rgba(16,24,40,.06),0 1px 3px rgba(16,24,40,.10);
+  --elev-2:0 4px 8px -2px rgba(16,24,40,.10),0 2px 4px -2px rgba(16,24,40,.06);
+  --elev-3:0 12px 16px -4px rgba(16,24,40,.08),0 4px 6px -2px rgba(16,24,40,.03);
+  --elev-4:0 24px 48px -12px rgba(16,24,40,.20);
+  --r-sm:8px; --r-md:12px; --r-lg:18px; --r-xl:26px; --r-full:999px;
+  --touch:48px; --focus:#1A4FCC;
+  --appbar-h:60px; --mobilebar-h:64px;
+}
+html[data-theme="dark"]{
+  --bg:#0d1117; --card:#161b22; --ink:#e6edf3; --muted:#8b949e; --line:#30363d;
+  --green:#5B8DEF; --green-dark:#1A4FCC; --green-lt:#1a2740;
+  --ok:#3DDC84; --ok-dark:#1C7A40; --ok-lt:#142a1d;
+  --gold:#E6B91A; --gold-bright:#FFD700;
+  --glass-bg:rgba(22,27,34,0.78); --glass-border:rgba(255,255,255,0.08);
+  --pill-a-bg:#3d3015; --pill-a-fg:#f0c14b; --pill-r-bg:#3d1f1c; --pill-r-fg:#ff8a7a;
+  --pill-b-bg:#1a2740; --pill-b-fg:#8fb8e8;
+  --surface-2:#11161d;
+  --elev-1:0 1px 2px rgba(0,0,0,.4); --elev-2:0 4px 10px rgba(0,0,0,.45);
+  --elev-3:0 12px 22px rgba(0,0,0,.5); --elev-4:0 26px 54px rgba(0,0,0,.62);
+  --focus:#8fb8e8;
+}
+@media (prefers-color-scheme: dark){
+  html:not([data-theme]){
+    --bg:#0d1117; --card:#161b22; --ink:#e6edf3; --muted:#8b949e; --line:#30363d;
+    --green:#5B8DEF; --green-dark:#1A4FCC; --green-lt:#1a2740;
+    --ok:#3DDC84; --ok-lt:#142a1d; --gold:#E6B91A; --surface-2:#11161d;
+  }
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0; font-family:'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
+  background:var(--bg); color:var(--ink); font-size:13.5px; line-height:1.45;
+  overflow:hidden;                       /* the editor owns its own scrolling */
+  -webkit-text-size-adjust:100%; -webkit-tap-highlight-color:transparent;
+  overscroll-behavior:none;
+}
+a{color:var(--green)}
+button{font-family:inherit}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:6px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.hidden{display:none!important}
+
+/* ---------------------------------------------------------------
+   TOP APP BAR (#topbar id preserved)
+   --------------------------------------------------------------- */
+#topbar{
+  height:auto;min-height:var(--appbar-h);
+  background:linear-gradient(90deg,#1A4FCCf0,#0F3494f0); color:#fff;
+  border-bottom:none;
+  display:flex;align-items:center;gap:10px;
+  padding:8px max(12px,env(safe-area-inset-right)) 8px max(12px,env(safe-area-inset-left));
+  padding-top:calc(8px + env(safe-area-inset-top));
+  position:sticky;top:0;z-index:30;
+  box-shadow:0 2px 12px rgba(0,0,0,.18);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+}
+html[data-theme="dark"] #topbar{background:linear-gradient(90deg,#5B8DEFe6,#1A4FCCe6)}
+#topbar .back{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  min-width:40px;height:40px;padding:0 12px;border-radius:var(--r-full);
+  font-size:13px;font-weight:700;text-decoration:none;color:#fff;
+  background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);
+  flex:0 0 auto;transition:background .18s ease,transform .12s ease;
+}
+#topbar .back:hover{background:rgba(255,255,255,.28)}
+#topbar .back:active{transform:scale(.96)}
+#topbar .titlebox{display:flex;flex-direction:column;min-width:0;flex:1 1 auto;gap:3px}
+#topbar .titlerow{display:flex;align-items:center;gap:7px;min-width:0}
+#topbar input#tplName{
+  font-weight:800;font-size:15px;color:#fff;min-height:40px;   /* touch target */
+  border:1px solid transparent;background:rgba(255,255,255,.10);
+  padding:7px 10px;border-radius:var(--r-sm);min-width:0;flex:1 1 auto;max-width:340px;
+  transition:background .18s ease,border-color .18s ease;
+}
+#topbar input#tplName::placeholder{color:rgba(255,255,255,.6)}
+#topbar input#tplName:hover:not(:disabled),#topbar input#tplName:focus{
+  border-color:rgba(255,255,255,.5);background:rgba(255,255,255,.2);outline:none;
+}
+#topbar input#tplName:disabled{opacity:.75;cursor:not-allowed}
+#topbar .metarow{display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-width:0}
+#topbar .spacer{flex:1 1 auto}
+#topbar .toolgroup{display:flex;align-items:center;gap:6px;flex:0 0 auto}
+#topbar select,#topbar .tb{
+  font-size:12.5px;font-weight:700;min-height:38px;padding:8px 13px;
+  border-radius:var(--r-full);border:1px solid rgba(255,255,255,.3);
+  background:rgba(255,255,255,.14);color:#fff;cursor:pointer;
+  display:inline-flex;align-items:center;gap:6px;white-space:nowrap;
+  transition:background .18s ease,transform .12s ease,opacity .18s ease;
+}
+#topbar select{padding:8px 10px}
+#topbar select option{background:var(--card);color:var(--ink)}
+#topbar .tb:hover:not(:disabled),#topbar select:hover:not(:disabled){background:rgba(255,255,255,.28)}
+#topbar .tb:active{transform:scale(.96)}
+#topbar .tb:disabled,#topbar select:disabled{opacity:.5;cursor:not-allowed}
+#topbar .tb.primary{background:#fff;color:var(--green-dark);border-color:#fff;box-shadow:var(--elev-2)}
+#topbar .tb.primary:hover:not(:disabled){background:#eef3ff}
+#topbar .tb.danger{background:rgba(192,57,43,.9);border-color:rgba(255,255,255,.35)}
+#topbar .tb .ic{font-size:14px;line-height:1}
+.badge{
+  font-size:10px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;
+  padding:4px 10px;border-radius:var(--r-full);white-space:nowrap;flex:0 0 auto;
+  display:inline-flex;align-items:center;gap:4px;
+}
+#docBadge{color:#fff;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.3)}
+#lockBadge{color:#fff;background:rgba(192,57,43,.92)}
+#defaultBadge{color:#3a2a00;background:var(--gold-bright)}
+#saveStatus{
+  font-size:11.5px;color:#dbe8ff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  display:inline-flex;align-items:center;gap:6px;min-width:0;
+}
+#saveStatus::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;opacity:.7;flex:0 0 auto}
+#saveStatus[data-state="dirty"]{color:var(--gold-bright)}
+#saveStatus[data-state="saved"]{color:#a8f0c6}
+#saveStatus[data-state="error"]{color:#ffb4a8}
+/* Identity chip -- who's editing, and in what capacity (§ topbar identity
+   display, referenced by the unlock/lock audit copy but previously never
+   actually rendered anywhere in this page). Sits in the metarow next to
+   saveStatus, not the badge row next to tplName, so it never competes with
+   docBadge/lockBadge/defaultBadge for the title line's limited width. */
+#identityChip{
+  font-size:11px;font-weight:700;color:#eaf1ff;white-space:nowrap;overflow:hidden;
+  text-overflow:ellipsis;max-width:220px;display:inline-flex;align-items:center;gap:5px;
+  padding:3px 9px 3px 7px;border-radius:var(--r-full);
+  background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.26);
+}
+#identityChip .ic{font-size:11px;line-height:1;flex:0 0 auto}
+#identityChip[data-override="1"]{background:rgba(192,57,43,.35);border-color:rgba(255,180,168,.5)}
+
+/* Desktop-only / mobile-only visibility helpers */
+.only-desktop{display:inline-flex}
+.only-mobile{display:none}
+
+/* ---------------------------------------------------------------
+   SHELL
+   --------------------------------------------------------------- */
+#shell{display:flex;height:calc(100vh - var(--appbar-h));height:calc(100dvh - var(--appbar-h));min-height:0}
+
+/* ---- Left tool rail ---- */
+#palette{
+  width:212px;flex:0 0 212px;border-right:1px solid var(--line);background:var(--card);
+  padding:14px 12px calc(14px + env(safe-area-inset-bottom));overflow-y:auto;overscroll-behavior:contain;
+}
+html[dir="rtl"] #palette{border-right:none;border-left:1px solid var(--line)}
+#palette h3,#panel-host h3{
+  font-size:10.5px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);
+  margin:16px 0 8px;font-weight:800;
+}
+#palette h3:first-child,#panel-host h3:first-child{margin-top:0}
+#palette button.tool{
+  display:flex;align-items:center;gap:10px;width:100%;text-align:left;
+  min-height:var(--touch);padding:10px 12px;margin-bottom:7px;
+  border-radius:var(--r-md);border:1px solid var(--line);
+  background:var(--surface-2);color:var(--ink);cursor:pointer;font-size:13px;font-weight:600;
+  transition:background .16s ease,border-color .16s ease,transform .12s ease;
+}
+#palette button.tool:hover:not(:disabled){border-color:var(--green);background:var(--green-lt);color:var(--green-dark)}
+html[data-theme="dark"] #palette button.tool:hover:not(:disabled){color:var(--green)}
+#palette button.tool:active:not(:disabled){transform:scale(.98)}
+#palette button.tool:disabled{opacity:.45;cursor:not-allowed}
+#palette button.tool .ic{
+  width:30px;height:30px;flex:0 0 auto;border-radius:9px;display:flex;align-items:center;justify-content:center;
+  background:var(--green-lt);color:var(--green-dark);font-size:15px;
+}
+html[data-theme="dark"] #palette button.tool .ic{color:var(--green)}
+.helptext{font-size:11.5px;color:var(--muted);line-height:1.6}
+.helpcard{
+  background:var(--surface-2);border:1px solid var(--line);border-radius:var(--r-md);
+  padding:11px 12px;font-size:11.5px;color:var(--muted);line-height:1.6;
+}
+
+/* ---- Canvas workspace ---- */
+#canvasArea{
+  flex:1 1 auto;min-width:0;overflow:auto;
+  display:flex;align-items:flex-start;justify-content:center;
+  padding:36px;
+  background:
+    radial-gradient(1000px 500px at 50% -10%, rgba(26,79,204,.07), transparent 62%),
+    var(--bg);
+  overscroll-behavior:contain;
+  scroll-behavior:smooth;
+  -webkit-overflow-scrolling:touch;
+}
+html[data-theme="dark"] #canvasArea{
+  background:radial-gradient(1000px 500px at 50% -10%, rgba(91,141,239,.09), transparent 62%),var(--bg);
+}
+#canvasWrap{
+  background:#fff;transform-origin:top center;position:relative;flex:0 0 auto;
+  box-shadow:var(--elev-4),0 0 0 1px rgba(15,52,148,.16);
+  border-radius:2px;
+}
+/* Page-boundary hairline + corner marks so the printable edge is obvious. */
+#canvasWrap::before{
+  content:"";position:absolute;inset:-1px;pointer-events:none;
+  border:1px solid rgba(15,52,148,.35);border-radius:2px;
+}
+#canvasWrap.grid-on::after{
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+  background-image:
+    linear-gradient(to right, rgba(15,52,148,.12) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15,52,148,.12) 1px, transparent 1px);
+  background-size:var(--grid-px,18.9px) var(--grid-px,18.9px);
+}
+#canvasWrap canvas{display:block;border-radius:2px}
+/* Orientation/page-size caption above the sheet. */
+.page-caption{
+  position:absolute;left:0;right:0;top:-26px;text-align:center;
+  font-size:10.5px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:var(--muted);
+  pointer-events:none;
+}
+/* Empty-state overlay — non-interactive, purely a hint. */
+#canvasEmpty{
+  position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;
+  gap:8px;text-align:center;padding:26px;pointer-events:none;color:#7b8a93;
+}
+#canvasEmpty.show{display:flex}
+#canvasEmpty .big{font-size:38px;opacity:.35}
+#canvasEmpty b{font-size:14px;color:#41505b}
+#canvasEmpty span{font-size:12px;max-width:34ch;line-height:1.55}
+
+/* ---- Right inspector ---- */
+#panel{
+  width:288px;flex:0 0 288px;border-left:1px solid var(--line);background:var(--card);
+  padding:16px 14px calc(16px + env(safe-area-inset-bottom));overflow-y:auto;overscroll-behavior:contain;
+}
+html[dir="rtl"] #panel{border-left:none;border-right:1px solid var(--line)}
+/* Scoped to #panel-host, NOT #panel: the inspector subtree is MOVED into
+   the bottom sheet on phones (see moveInspectorTo()), so any rule anchored
+   on the desktop #panel container silently stops applying there and the
+   controls fall back to unstyled browser defaults. #panel-host travels
+   with the content, so one rule set styles both placements. */
+#panel-host label{display:block;font-size:11.5px;font-weight:700;color:var(--muted);margin:10px 0 4px}
+#panel-host input,#panel-host select{
+  display:block;width:100%;min-height:42px;padding:9px 11px;
+  border:1.5px solid var(--line);border-radius:var(--r-sm);
+  background:var(--surface-2);color:var(--ink);font-size:13.5px;font-family:inherit;
+  transition:border-color .16s ease,box-shadow .16s ease,background .16s ease;
+}
+#panel-host input:focus,#panel-host select:focus{
+  outline:none;border-color:var(--green);background:var(--card);
+  box-shadow:0 0 0 3px rgba(26,79,204,.14);
+}
+#panel-host input[type="color"]{padding:4px;height:44px;cursor:pointer}
+#panel-host input[type="number"]{font-variant-numeric:tabular-nums}
+#panel-host .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#panel-host .row2 > div{min-width:0}
+#panel-host .toggles{display:flex;gap:7px;margin-top:6px}
+#panel-host .toggles button{
+  flex:1 1 0;min-width:0;min-height:44px;border-radius:var(--r-sm);border:1.5px solid var(--line);
+  background:var(--surface-2);color:var(--ink);cursor:pointer;font-weight:800;font-size:14px;
+  transition:background .16s ease,border-color .16s ease,transform .12s ease;
+}
+#panel-host .toggles button:active{transform:scale(.96)}
+#panel-host .toggles button.on{background:var(--green);border-color:var(--green);color:#fff}
+html[data-theme="dark"] #panel-host .toggles button.on{color:#0b1220}
+#emptyPanel{
+  color:var(--muted);font-size:12.5px;line-height:1.6;
+  background:var(--surface-2);border:1px dashed var(--line);border-radius:var(--r-md);padding:16px;
+}
+/* Collapsible inspector sections — Material "expandable" grouping. */
+.insp-group{border:1px solid var(--line);border-radius:var(--r-md);margin-bottom:10px;overflow:hidden;background:var(--card)}
+.insp-group > summary{
+  cursor:pointer;list-style:none;padding:12px 13px;min-height:46px;
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  font-size:11.5px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;color:var(--muted);
+  background:var(--surface-2);
+}
+.insp-group > summary::-webkit-details-marker{display:none}
+.insp-group > summary::after{content:"⌄";font-size:15px;transition:transform .18s ease}
+.insp-group[open] > summary::after{transform:rotate(180deg)}
+.insp-group[open] > summary{color:var(--ink)}
+.insp-body{padding:4px 13px 14px}
+.selchip{
+  display:flex;align-items:center;gap:9px;margin-bottom:12px;padding:10px 12px;
+  background:var(--green-lt);border:1px solid var(--line);border-radius:var(--r-md);
+}
+.selchip .ic{
+  width:32px;height:32px;flex:0 0 auto;border-radius:9px;display:flex;align-items:center;justify-content:center;
+  background:var(--green);color:#fff;font-size:15px;
+}
+.selchip b{font-size:13px;display:block;color:var(--green-dark)}
+html[data-theme="dark"] .selchip b{color:var(--green)}
+.selchip span{font-size:11px;color:var(--muted)}
+.btn-delete{
+  width:100%;min-height:var(--touch);border-radius:var(--r-md);
+  border:1.5px solid var(--pill-r-fg);background:var(--pill-r-bg);color:var(--pill-r-fg);
+  font-weight:800;font-size:13.5px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  transition:background .16s ease,transform .12s ease;
+}
+.btn-delete:hover{background:var(--pill-r-fg);color:#fff}
+.btn-delete:active{transform:scale(.98)}
+
+/* ---- Locked banner ---- */
+.lockbanner{
+  display:none;align-items:center;gap:10px;margin-bottom:12px;padding:11px 13px;
+  background:var(--pill-r-bg);border:1px solid var(--pill-r-fg);border-radius:var(--r-md);
+  color:var(--pill-r-fg);font-size:12px;line-height:1.5;
+}
+body.is-locked .lockbanner{display:flex}
+.lockbanner .ic{font-size:17px;flex:0 0 auto}
+
+/* ---------------------------------------------------------------
+   ZOOM DOCK (ids #zoomBar/#zoomIn/#zoomOut/#zoomLabel preserved)
+   --------------------------------------------------------------- */
+#zoomBar{
+  position:fixed;bottom:18px;left:50%;transform:translateX(-50%);
+  background:var(--glass-bg);border:1px solid var(--line);border-radius:var(--r-full);
+  padding:6px 8px;display:flex;align-items:center;gap:2px;box-shadow:var(--elev-3);z-index:22;
+  backdrop-filter:blur(var(--glass-blur));-webkit-backdrop-filter:blur(var(--glass-blur));
+}
+#zoomBar button{
+  border:none;background:none;font-size:15px;cursor:pointer;color:var(--ink);
+  width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  transition:background .16s ease,transform .12s ease;
+}
+#zoomBar button:hover{background:var(--green-lt);color:var(--green-dark)}
+#zoomBar button:active{transform:scale(.92)}
+#zoomBar button.on{background:var(--green);color:#fff}
+#zoomBar span#zoomLabel{
+  font-size:12px;font-weight:800;color:var(--muted);min-width:46px;text-align:center;
+  font-variant-numeric:tabular-nums;
+}
+#zoomBar .sep{width:1px;height:22px;background:var(--line);margin:0 4px}
+
+/* ---------------------------------------------------------------
+   MOBILE CHROME — bottom nav + FAB + sheets (phone only)
+   --------------------------------------------------------------- */
+#mobileBar{
+  display:none;position:fixed;left:0;right:0;bottom:0;z-index:26;
+  height:calc(var(--mobilebar-h) + env(safe-area-inset-bottom));
+  padding:6px max(6px,env(safe-area-inset-left)) calc(6px + env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-right));
+  background:var(--glass-bg);border-top:1px solid var(--line);
+  backdrop-filter:blur(var(--glass-blur));-webkit-backdrop-filter:blur(var(--glass-blur));
+  justify-content:space-around;align-items:center;gap:2px;
+}
+#mobileBar button{
+  flex:1 1 0;min-width:0;min-height:52px;border:0;background:transparent;color:var(--muted);
+  border-radius:var(--r-md);font:inherit;font-size:10px;font-weight:800;cursor:pointer;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:4px 2px;
+  transition:background .16s ease,color .16s ease;
+}
+#mobileBar button .mi{font-size:19px;line-height:20px}
+#mobileBar button:active{background:var(--green-lt)}
+#mobileBar button.on{color:var(--green);background:var(--green-lt)}
+#mobileBar button:disabled{opacity:.4}
+
+#fab{
+  display:none;position:fixed;z-index:27;
+  right:max(16px,env(safe-area-inset-right));
+  bottom:calc(var(--mobilebar-h) + 16px + env(safe-area-inset-bottom));
+  width:58px;height:58px;border-radius:50%;border:none;
+  background:var(--green);color:#fff;font-size:27px;line-height:1;cursor:pointer;
+  box-shadow:0 8px 22px rgba(15,52,148,.42);
+  align-items:center;justify-content:center;
+  transition:transform .18s ease,background .18s ease;
+}
+#fab:active{transform:scale(.93)}
+#fab:disabled{opacity:.45}
+html[dir="rtl"] #fab{right:auto;left:max(16px,env(safe-area-inset-right))}
+
+/* Sheet scrim + bottom sheets */
+.scrim{
+  position:fixed;inset:0;z-index:38;background:rgba(10,36,114,.42);
+  backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);
+  opacity:0;pointer-events:none;transition:opacity .22s ease;
+}
+.scrim.open{opacity:1;pointer-events:auto}
+.sheet{
+  position:fixed;left:0;right:0;bottom:0;z-index:40;
+  background:var(--card);color:var(--ink);
+  border-radius:var(--r-xl) var(--r-xl) 0 0;
+  box-shadow:0 -14px 40px rgba(0,0,0,.28);
+  transform:translateY(102%);transition:transform .26s cubic-bezier(.2,.8,.3,1);
+  max-height:min(86vh,720px);display:flex;flex-direction:column;
+  padding-bottom:env(safe-area-inset-bottom);
+}
+.sheet.open{transform:translateY(0)}
+.sheet-grab{padding:10px 0 4px;display:flex;justify-content:center;flex:0 0 auto;cursor:grab;touch-action:none}
+.sheet-grab i{display:block;width:44px;height:5px;border-radius:var(--r-full);background:var(--line)}
+.sheet-head{
+  display:flex;align-items:center;gap:10px;padding:4px 18px 12px;flex:0 0 auto;
+  border-bottom:1px solid var(--line);
+}
+.sheet-head b{font-size:15px;font-weight:800;flex:1;min-width:0}
+.sheet-head .close{
+  width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--surface-2);
+  color:var(--ink);font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;
+}
+.sheet-body{padding:14px 18px 22px;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;flex:1 1 auto}
+
+/* Actions sheet list rows */
+.sheet-list{display:flex;flex-direction:column;gap:6px}
+.sheet-row{
+  display:flex;align-items:center;gap:13px;width:100%;text-align:left;
+  min-height:56px;padding:12px 14px;border-radius:var(--r-md);
+  border:1px solid var(--line);background:var(--surface-2);color:var(--ink);
+  font-size:14px;font-weight:700;cursor:pointer;
+  transition:background .16s ease,border-color .16s ease,transform .12s ease;
+}
+.sheet-row:active:not(:disabled){transform:scale(.985);background:var(--green-lt)}
+.sheet-row:disabled{opacity:.42;cursor:not-allowed}
+.sheet-row .ic{
+  width:38px;height:38px;flex:0 0 auto;border-radius:11px;
+  display:flex;align-items:center;justify-content:center;font-size:17px;
+  background:var(--green-lt);color:var(--green-dark);
+}
+html[data-theme="dark"] .sheet-row .ic{color:var(--green)}
+.sheet-row .tx{min-width:0;flex:1}
+.sheet-row .tx small{display:block;font-size:11px;font-weight:500;color:var(--muted);margin-top:2px;line-height:1.4}
+.sheet-row.primary{background:var(--green);border-color:var(--green);color:#fff}
+.sheet-row.primary .ic{background:rgba(255,255,255,.2);color:#fff}
+.sheet-row.primary .tx small{color:rgba(255,255,255,.85)}
+.sheet-row.danger .ic{background:var(--pill-r-bg);color:var(--pill-r-fg)}
+html[dir="rtl"] .sheet-row{text-align:right}
+.sheet-sec{
+  font-size:10.5px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:var(--muted);
+  margin:16px 0 8px;
+}
+.sheet-sec:first-child{margin-top:0}
+
+/* ---------------------------------------------------------------
+   DIALOGS (#modalOverlay/#modalBox/#modalContent ids preserved)
+   --------------------------------------------------------------- */
+#modalOverlay{
+  position:fixed;inset:0;background:rgba(10,36,114,.46);
+  backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);
+  display:none;align-items:center;justify-content:center;z-index:50;
+  padding:max(16px,env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom));
+}
+#modalBox{
+  background:var(--card);color:var(--ink);border:1px solid var(--line);
+  border-radius:var(--r-xl);padding:22px;max-width:480px;width:100%;
+  max-height:86vh;overflow-y:auto;overscroll-behavior:contain;
+  box-shadow:var(--elev-4);animation:dlgIn .22s cubic-bezier(.2,.8,.3,1);
+}
+@keyframes dlgIn{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+#modalBox h3{margin:0 0 10px;color:var(--green-dark);font-size:17px;font-weight:800;line-height:1.25}
+html[data-theme="dark"] #modalBox h3{color:var(--green)}
+#modalBox p{font-size:13px;color:var(--ink);line-height:1.6;margin:0 0 10px}
+#modalBox label{display:block;font-size:11.5px;font-weight:700;color:var(--muted);margin:10px 0 5px}
+#modalBox input{
+  width:100%;min-height:48px;padding:12px 13px;border:1.5px solid var(--line);border-radius:var(--r-md);
+  background:var(--surface-2);color:var(--ink);font-size:15px;font-family:inherit;
+}
+#modalBox input:focus{outline:none;border-color:var(--green);background:var(--card);box-shadow:0 0 0 3px rgba(26,79,204,.14)}
+#modalBox button{
+  min-height:var(--touch);font-size:13.5px;font-weight:800;padding:12px 18px;
+  border-radius:var(--r-full);border:1.5px solid var(--line);
+  background:var(--surface-2);color:var(--ink);cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  transition:background .16s ease,transform .12s ease,box-shadow .16s ease;
+}
+#modalBox button:hover:not(:disabled){background:var(--green-lt);border-color:var(--green)}
+#modalBox button:active{transform:scale(.97)}
+#modalBox button.primary{background:var(--green);border-color:var(--green);color:#fff;box-shadow:var(--elev-2)}
+#modalBox button.primary:hover:not(:disabled){background:var(--green-dark)}
+html[data-theme="dark"] #modalBox button.primary{color:#0b1220}
+#modalBox button.danger{background:var(--red);border-color:var(--red);color:#fff}
+#modalBox button:disabled{opacity:.5;cursor:not-allowed}
+.dlg-actions{display:flex;gap:9px;justify-content:flex-end;margin-top:18px;flex-wrap:wrap}
+.dlg-actions button{flex:0 1 auto}
+/* Version-history rows (.verRow class preserved — openVersionsPanel() and
+   promptStarterChoice() both emit it). */
+.verRow{
+  border:1px solid var(--line);border-radius:var(--r-md);padding:13px;margin-bottom:10px;
+  background:var(--surface-2);
+}
+.verRow b{font-size:14px;color:var(--ink)}
+.verRow button{width:100%;margin-top:10px}
+.verRow button:disabled{opacity:.45;cursor:not-allowed}
+
+/* ---------------------------------------------------------------
+   TOAST
+   --------------------------------------------------------------- */
+#toast{
+  position:fixed;left:50%;transform:translate(-50%,20px);
+  bottom:calc(24px + env(safe-area-inset-bottom));
+  background:var(--navy);color:#fff;padding:13px 20px;border-radius:var(--r-full);
+  font-size:13px;font-weight:700;box-shadow:var(--elev-4);z-index:70;
+  opacity:0;pointer-events:none;transition:opacity .22s ease,transform .22s ease;
+  max-width:min(92vw,460px);text-align:center;
+}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+#toast[data-kind="warn"]{background:var(--amber);color:#241a00}
+#toast[data-kind="error"]{background:var(--red)}
+#toast[data-kind="ok"]{background:var(--ok-dark)}
+
+/* ---------------------------------------------------------------
+   BLOCKER (#blocker/#blockerMsg preserved)
+   --------------------------------------------------------------- */
+#blocker{
+  position:fixed;inset:0;z-index:80;background:var(--bg);
+  display:flex;align-items:center;justify-content:center;flex-direction:column;gap:14px;
+  text-align:center;padding:32px max(20px,env(safe-area-inset-left));
+}
+#blocker .crest{
+  width:76px;height:76px;border-radius:50%;background:#fff;border:3px solid var(--gold);
+  display:flex;align-items:center;justify-content:center;overflow:hidden;box-shadow:var(--elev-3);
+}
+#blocker .crest svg,#blocker .crest img{width:58px;height:58px;object-fit:contain}
+#blocker h2{color:var(--green-dark);margin:0;font-size:20px}
+html[data-theme="dark"] #blocker h2{color:var(--green)}
+#blockerMsg{max-width:44ch;color:var(--muted);font-size:13.5px;line-height:1.65;margin:0}
+#blocker a{
+  font-weight:800;text-decoration:none;min-height:var(--touch);padding:12px 22px;
+  border-radius:var(--r-full);background:var(--green);color:#fff;
+  display:inline-flex;align-items:center;gap:7px;box-shadow:var(--elev-2);
+}
+html[data-theme="dark"] #blocker a{color:#0b1220}
+
+/* ---------------------------------------------------------------
+   PRINT — contract unchanged: #printarea is the only visible thing.
+   --------------------------------------------------------------- */
+#printarea{display:none}
+@media print{
+  body>*{display:none!important}
+  #printarea{display:block!important}
+}
+
+/* ---------------------------------------------------------------
+   RESPONSIVE
+   --------------------------------------------------------------- */
+/* Tablet: collapse the left rail into an on-demand sheet, keep the
+   inspector docked, give the canvas the space. */
+@media (max-width:1100px){
+  #palette{display:none}
+  #panel{width:262px;flex:0 0 262px}
+  #canvasArea{padding:26px 18px}
+  .only-desktop.wide-only{display:none}
+}
+@media (max-width:900px){
+  #panel{display:none}
+  #canvasArea{padding:22px 14px calc(var(--mobilebar-h) + 40px)}
+  #zoomBar{bottom:calc(var(--mobilebar-h) + 16px + env(safe-area-inset-bottom));left:max(12px,env(safe-area-inset-left));transform:none}
+  html[dir="rtl"] #zoomBar{left:auto;right:max(12px,env(safe-area-inset-right))}
+  #mobileBar{display:flex}
+  #fab{display:flex}
+  .only-desktop{display:none!important}
+  .only-mobile{display:inline-flex}
+  #topbar{min-height:56px;gap:8px;padding-bottom:6px}
+  #topbar .toolgroup{display:none}
+  #topbar input#tplName{font-size:14px;max-width:none}
+  #shell{height:calc(100vh - 56px);height:calc(100dvh - 56px)}
+  /* On phones the inspector lives inside the properties sheet; the
+     desktop container is emptied by JS (moveInspectorTo) and re-filled
+     on the way back to a wide viewport. */
+  /* Roomier controls once the inspector lives in the sheet. 16px on text
+     inputs stops Android/iOS auto-zooming the page on focus. */
+  .sheet #panel-host label{margin-top:12px}
+  .sheet #panel-host input,.sheet #panel-host select{min-height:52px;font-size:16px}
+  .sheet #panel-host .toggles button{min-height:52px;font-size:16px}
+  .sheet #panel-host .insp-body{padding:6px 13px 16px}
+}
+@media (max-width:420px){
+  body{font-size:13px}
+  #topbar{gap:6px}
+  #topbar .back{padding:0 10px;min-width:40px}
+  #topbar .back span{display:none}     /* icon-only back on tiny screens */
+  #topbar input#tplName{font-size:13.5px;padding:6px 8px;min-height:38px}
+  #docBadge{display:none}              /* the doc type is repeated in the actions sheet */
+  #saveStatus{font-size:10.5px}
+  #canvasArea{padding:16px 10px calc(var(--mobilebar-h) + 34px)}
+  #zoomBar{padding:4px 6px}
+  #zoomBar button{width:34px;height:34px}
+  .sheet-row{min-height:54px;font-size:13.5px}
+}
+@media (max-height:460px) and (orientation:landscape){
+  #zoomBar{bottom:8px}
+  .sheet{max-height:94vh}
+}
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{
+    animation-duration:.001ms!important;animation-iteration-count:1!important;
+    transition-duration:.001ms!important;scroll-behavior:auto!important;
+  }
+}
+@media (prefers-contrast: more){
+  #palette button.tool,.sheet-row,.verRow,#panel input,#panel select{border-width:2px}
+}
+</style>
+<script src="vendor/purify.min.js"></script>
+<script>
+(function(){
+  window.sanitizeHtml = function(dirty){
+    if(dirty==null||dirty==="")return"";
+    var str=String(dirty);
+    if(typeof DOMPurify!=="undefined"&&DOMPurify.sanitize){
+      try{return DOMPurify.sanitize(str,{ALLOWED_TAGS:["p","br","strong","b","em","i","u","s","sub","sup","ul","ol","li","h1","h2","h3","h4","h5","h6","span","div","table","thead","tbody","tr","th","td","a","img","blockquote","hr","code","pre"],ALLOWED_ATTR:["href","src","alt","title","class","colspan","rowspan","width","height","align","start","type","data-latex"],ALLOW_DATA_ATTR:false});}catch(e){}
+    }
+    if(typeof window.escSchema==="function") return window.escSchema(str);
+    var d=document.createElement("div"); d.textContent=str; return d.innerHTML;
+  };
+})();
+</script>
+
+</head>
+<body>
+
+<!-- TEMIS emblem — same artwork index.html inlines as #temis-emblem. Used
+     as the branding fallback in the blocker screen and the actions sheet,
+     so this page never needs a copy of index.html's base64 SEAL_LOGO. -->
+<!-- overflow:hidden + explicit left/top: without them the emblem's
+     viewBox geometry still contributes to layout width, which under
+     dir="rtl" pushes documentElement.scrollWidth past the viewport and
+     creates a phantom horizontal scrollbar. -->
+<svg width="0" height="0" style="position:absolute;left:0;top:0;overflow:hidden" aria-hidden="true" focusable="false"><defs>
+<linearGradient id="em-blue" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#00509E"/><stop offset="100%" stop-color="#003F88"/></linearGradient>
+<linearGradient id="em-green" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#2E8B57"/><stop offset="100%" stop-color="#1E5935"/></linearGradient>
+<linearGradient id="em-gold" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#FFD700"/><stop offset="100%" stop-color="#DAA520"/></linearGradient>
+<g id="temis-emblem">
+  <polygon points="220,80 380,80 430,110 170,110" fill="url(#em-gold)" stroke="#B8860B" stroke-width="3"/>
+  <polygon points="220,80 380,80 400,90 200,90" fill="#FFDF00"/>
+  <circle cx="300" cy="85" r="6" fill="#B8860B"/>
+  <path d="M 380 85 Q 420 100 400 145" fill="none" stroke="#DAA520" stroke-width="4.5"/>
+  <rect x="260" y="100" width="80" height="15" fill="#B8860B" rx="2"/>
+  <path d="M 180 150 L 420 150 L 420 400 C 420 480 350 530 300 560 C 250 530 180 480 180 400 Z" fill="url(#em-blue)" stroke="#0A2472" stroke-width="5"/>
+  <polygon points="300,165 310,190 335,190 315,205 325,230 300,215 275,230 285,205 265,190 290,190" fill="#FFD700"/>
+  <g transform="translate(0, 10)">
+    <path d="M 210 300 L 230 290 L 260 295 L 280 280 L 295 290 L 290 310 L 300 320 L 285 340 L 260 345 L 230 330 Z" fill="url(#em-green)" opacity="0.8" stroke="#1E5935" stroke-width="3"/>
+    <path d="M 240 300 L 260 295 L 275 305 L 265 320 L 245 315 Z" fill="#DAA520" opacity="0.9"/>
+    <circle cx="230" cy="325" r="6" fill="#FFD700" stroke="#B8860B" stroke-width="1.5"/>
+  </g>
+  <path d="M 200 280 C 230 260 270 260 300 280 L 300 420 C 270 400 230 400 200 420 Z" fill="#3CB371" stroke="#1E5935" stroke-width="2"/>
+  <path d="M 400 280 C 370 260 330 260 300 280 L 300 420 C 330 400 370 400 400 420 Z" fill="#3CB371" stroke="#1E5935" stroke-width="2"/>
+  <path d="M 210 290 C 240 275 270 275 295 290 L 295 410 C 270 395 240 395 210 410 Z" fill="#FFFFFF"/>
+  <path d="M 390 290 C 360 275 330 275 305 290 L 305 410 C 330 395 360 395 390 410 Z" fill="#FFFFFF"/>
+  <rect x="290" y="280" width="20" height="130" fill="#1E5935" rx="3"/>
+  <line x1="300" y1="415" x2="300" y2="470" stroke="#FFD700" stroke-width="5" stroke-dasharray="8,6"/>
+  <ellipse cx="300" cy="480" rx="80" ry="15" fill="#0A2472"/>
+  <rect x="220" y="480" width="160" height="40" fill="#00509E"/>
+  <line x1="240" y1="490" x2="360" y2="490" stroke="#8DB3E2" stroke-width="2.5"/>
+  <line x1="240" y1="505" x2="360" y2="505" stroke="#8DB3E2" stroke-width="2.5"/>
+  <ellipse cx="300" cy="520" rx="80" ry="15" fill="#003F88"/>
+</g>
+</defs></svg>
+
+<!-- Blocker: same ids (#blocker/#blockerMsg) and same index.html return link. -->
+<!-- Print target. MUST be a direct child of <body>, NOT nested inside
+     #app: the print rule below is `body>*{display:none!important}`, so an
+     ancestor #app is hidden and a #printarea inside it can never render,
+     no matter what its own display is. (Pre-existing bug: Print Preview
+     filled #printarea correctly and then printed a blank page.) Same
+     show/hide contract as index.html's own #printarea otherwise -- hidden
+     on screen, the only visible thing under @media print. Kept a plain
+     empty div so Print Preview never depends on Fabric rasterizing for
+     print; it renders straight from the schema via renderFromSchema(). -->
+<div id="printarea"></div>
+
+<div id="blocker" style="display:none">
+  <div class="crest" id="blocker-crest"><svg viewBox="150 60 300 520" aria-hidden="true"><use href="#temis-emblem"/></svg></div>
+  <h2>Can't open the designer</h2>
+  <p id="blockerMsg"></p>
+  <a href="index.html">← Back to TEMIS</a>
+</div>
+
+<div id="app" style="display:none">
+
+  <header id="topbar">
+    <!-- #backLink href is still built by boot() as index.html#/<route>. -->
+    <a class="back" href="#" id="backLink" title="Back to TEMIS">← <span>Back to TEMIS</span></a>
+
+    <div class="titlebox">
+      <div class="titlerow">
+        <input id="tplName" value="Untitled template" aria-label="Template name" placeholder="Untitled template">
+        <span class="badge" id="docBadge"></span>
+        <span class="badge" id="lockBadge" style="display:none">🔒 Locked</span>
+        <span class="badge" id="defaultBadge" style="display:none">★ Default</span>
+      </div>
+      <div class="metarow"><span id="saveStatus" data-state="idle"></span><span class="badge" id="identityChip" style="display:none"></span></div>
+    </div>
+
+    <div class="spacer"></div>
+
+    <div class="toolgroup">
+      <select id="orientationSel" title="Page orientation" aria-label="Page orientation">
+        <option value="portrait">Portrait</option>
+        <option value="landscape">Landscape</option>
+      </select>
+      <button class="tb" id="printPreviewBtn" title="Print preview"><span class="ic">🖨</span><span class="wide-only only-desktop">Preview</span></button>
+      <button class="tb" id="versionsBtn" title="Version history"><span class="ic">🕘</span><span class="wide-only only-desktop">Versions</span></button>
+      <button class="tb" id="duplicateBtn" title="Duplicate this template"><span class="ic">⧉</span><span class="wide-only only-desktop">Duplicate</span></button>
+      <button class="tb" id="setDefaultBtn" title="Set as the default template"><span class="ic">☆</span><span class="wide-only only-desktop">Default</span></button>
+      <button class="tb" id="saveVersionBtn" title="Save an immutable version"><span class="ic">📌</span><span class="wide-only only-desktop">Version</span></button>
+      <button class="tb primary" id="saveDraftBtn" title="Save draft"><span class="ic">💾</span><span>Save</span></button>
+      <button class="tb danger" id="lockBtn" title="Lock this template"><span class="ic">🔒</span><span class="wide-only only-desktop">Lock</span></button>
+      <button class="tb" id="unlockBtn" title="Unlock this template"><span class="ic">🔓</span><span class="wide-only only-desktop">Unlock</span></button>
+    </div>
+    <button class="tb only-mobile" id="themeBtn" type="button" title="Toggle theme" aria-label="Toggle theme">🌙</button>
+    <button class="tb only-desktop" id="themeBtnD" type="button" title="Toggle theme" aria-label="Toggle theme">🌙</button>
+  </header>
+
+  <!-- Dialog host — ids unchanged, openModal()/closeModal() still target them. -->
+  <div id="modalOverlay" role="dialog" aria-modal="true" aria-labelledby="modalContent">
+    <div id="modalBox"><div id="modalContent"></div></div>
+  </div>
+
+
+  <div id="shell">
+
+    <!-- ---- Left tool rail (desktop / wide tablet) ---- -->
+    <aside id="palette" aria-label="Tools">
+      <div class="lockbanner"><span class="ic">🔒</span><div><b>This template is locked.</b> Editing is disabled until it is unlocked.</div></div>
+
+      <h3>Add element</h3>
+      <button class="tool" data-add="text"><span class="ic">🔤</span><span>Text</span></button>
+      <button class="tool" data-add="image"><span class="ic">🖼</span><span>Image</span></button>
+      <button class="tool" data-add="qrcode"><span class="ic">▦</span><span>QR code</span></button>
+      <button class="tool" data-add="shape"><span class="ic">▭</span><span>Shape / band</span></button>
+
+      <h3>View</h3>
+      <button class="tool" data-view="fit"><span class="ic">⤢</span><span>Fit to screen</span></button>
+      <button class="tool" data-view="grid"><span class="ic">▩</span><span>Toggle grid</span></button>
+      <button class="tool" data-view="snap"><span class="ic">🧲</span><span>Snapping: on</span></button>
+
+      <h3>Bindings</h3>
+      <div class="helpcard">
+        Select a text or image element, then choose a binding on the right to
+        pull live data (student name, school name, USI, etc.) instead of
+        typing fixed text.
+      </div>
+    </aside>
+
+    <!-- ---- Canvas ---- -->
+    <div id="canvasArea">
+      <div id="canvasWrap">
+        <div class="page-caption" id="pageCaption" aria-hidden="true"></div>
+        <canvas id="fcanvas"></canvas>
+        <div id="canvasEmpty">
+          <span class="big" aria-hidden="true">🗒️</span>
+          <b>This page is empty</b>
+          <span>Add a text box, image placeholder, QR code or shape to start laying out this document.</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ---- Right inspector (desktop). On phones its contents are moved
+             into the properties sheet by moveInspectorTo(). ---- -->
+    <aside id="panel" aria-label="Element properties">
+      <div id="panel-host">
+        <div id="emptyPanel">Select an element on the canvas to edit its text, font, color, and position. Nothing here saves until you click <b>Save draft</b>.</div>
+
+        <div id="stylePanel" style="display:none">
+          <div class="selchip"><span class="ic" id="selIcon">🔤</span><div><b id="selTitle">Element</b><span id="selMeta">—</span></div></div>
+
+          <details class="insp-group" open>
+            <summary>Content</summary>
+            <div class="insp-body">
+              <label for="p_binding">Binding (data field)</label>
+              <select id="p_binding"></select>
+              <label for="p_content">Literal text (used if no binding)</label>
+              <input id="p_content">
+            </div>
+          </details>
+
+          <details class="insp-group" open>
+            <summary>Typography</summary>
+            <div class="insp-body">
+              <label for="p_fontSize">Font size (px)</label>
+              <input id="p_fontSize" type="number" min="6" max="72" inputmode="numeric">
+              <div class="toggles" role="group" aria-label="Text style">
+                <button id="p_bold" data-k="bold" type="button" aria-label="Bold">B</button>
+                <button id="p_italic" data-k="italic" type="button" aria-label="Italic"><i>I</i></button>
+                <button id="p_underline" data-k="underline" type="button" aria-label="Underline"><u>U</u></button>
+              </div>
+              <label for="p_align">Align</label>
+              <select id="p_align"><option value="left">Left</option><option value="center">Center</option><option value="right">Right</option></select>
+            </div>
+          </details>
+
+          <details class="insp-group" open>
+            <summary>Color</summary>
+            <div class="insp-body">
+              <label for="p_fontColor">Text color</label>
+              <input id="p_fontColor" type="color">
+              <label for="p_bg">Background</label>
+              <input id="p_bg" type="color">
+            </div>
+          </details>
+
+          <details class="insp-group" open>
+            <summary>Position &amp; size (mm)</summary>
+            <div class="insp-body">
+              <div class="row2">
+                <div><label for="p_x">X</label><input id="p_x" type="number" step="0.5" inputmode="decimal"></div>
+                <div><label for="p_y">Y</label><input id="p_y" type="number" step="0.5" inputmode="decimal"></div>
+              </div>
+              <div class="row2">
+                <div><label for="p_w">W</label><input id="p_w" type="number" step="0.5" inputmode="decimal"></div>
+                <div><label for="p_h">H</label><input id="p_h" type="number" step="0.5" inputmode="decimal"></div>
+              </div>
+              <label for="p_rotation">Rotation (°)</label>
+              <input id="p_rotation" type="number" step="1" min="-360" max="360" inputmode="numeric">
+            </div>
+          </details>
+
+          <button id="p_delete" class="btn-delete" type="button"><span aria-hidden="true">🗑</span> Delete element</button>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Zoom dock — ids preserved, extra controls added. -->
+  <div id="zoomBar" role="group" aria-label="Zoom and view">
+    <button id="zoomOut" type="button" title="Zoom out" aria-label="Zoom out">−</button>
+    <span id="zoomLabel">100%</span>
+    <button id="zoomIn" type="button" title="Zoom in" aria-label="Zoom in">+</button>
+    <span class="sep" aria-hidden="true"></span>
+    <button id="zoomFit" type="button" title="Fit to screen" aria-label="Fit to screen">⤢</button>
+    <button id="zoomReset" type="button" title="Actual size (100%)" aria-label="Actual size">1:1</button>
+    <button id="zoomCenter" type="button" class="only-desktop" title="Centre the page" aria-label="Centre the page">◎</button>
+    <button id="gridToggle" type="button" title="Toggle grid" aria-label="Toggle grid">▩</button>
+  </div>
+
+  <!-- ---- Mobile bottom navigation ---- -->
+  <nav id="mobileBar" aria-label="Editor navigation">
+    <button type="button" id="mTools"><span class="mi" aria-hidden="true">➕</span><span>Add</span></button>
+    <button type="button" id="mProps"><span class="mi" aria-hidden="true">🎚</span><span>Properties</span></button>
+    <button type="button" id="mFit"><span class="mi" aria-hidden="true">⤢</span><span>Fit</span></button>
+    <button type="button" id="mActions"><span class="mi" aria-hidden="true">⋯</span><span>Actions</span></button>
+  </nav>
+
+  <!-- Primary floating action: Save draft on phones (hidden when locked). -->
+  <button id="fab" type="button" title="Save draft" aria-label="Save draft">💾</button>
+
+  <!-- ---- Bottom sheets ---- -->
+  <div class="scrim" id="scrim"></div>
+
+  <section class="sheet" id="sheet-tools" role="dialog" aria-modal="true" aria-labelledby="sheet-tools-title" aria-hidden="true">
+    <div class="sheet-grab" data-drag="tools"><i></i></div>
+    <div class="sheet-head"><b id="sheet-tools-title">Add an element</b><button class="close" type="button" data-close="tools" aria-label="Close">✕</button></div>
+    <div class="sheet-body">
+      <div class="sheet-list">
+        <button class="sheet-row" data-add="text"><span class="ic">🔤</span><span class="tx">Text<small>A text box you can bind to live data</small></span></button>
+        <button class="sheet-row" data-add="image"><span class="ic">🖼</span><span class="tx">Image<small>Photo, logo or stamp placeholder</small></span></button>
+        <button class="sheet-row" data-add="qrcode"><span class="ic">▦</span><span class="tx">QR code<small>Renders the verification URL when printed</small></span></button>
+        <button class="sheet-row" data-add="shape"><span class="ic">▭</span><span class="tx">Shape / band<small>Header bands, rules and colour blocks</small></span></button>
+      </div>
+      <div class="sheet-sec">View</div>
+      <div class="sheet-list">
+        <button class="sheet-row" data-view="fit"><span class="ic">⤢</span><span class="tx">Fit to screen</span></button>
+        <button class="sheet-row" data-view="grid"><span class="ic">▩</span><span class="tx">Toggle grid</span></button>
+        <button class="sheet-row" data-view="snap"><span class="ic">🧲</span><span class="tx">Snapping<small id="snapState">On — elements align to edges and centres</small></span></button>
+      </div>
+      <div class="sheet-sec">Bindings</div>
+      <div class="helpcard">Select an element on the canvas, then open <b>Properties</b> to bind it to live data (student name, school name, USI, exam hall, and so on).</div>
+    </div>
+  </section>
+
+  <section class="sheet" id="sheet-panel" role="dialog" aria-modal="true" aria-labelledby="sheet-panel-title" aria-hidden="true">
+    <div class="sheet-grab" data-drag="panel"><i></i></div>
+    <div class="sheet-head"><b id="sheet-panel-title">Element properties</b><button class="close" type="button" data-close="panel" aria-label="Close">✕</button></div>
+    <div class="sheet-body" id="sheet-panel-body"><!-- #panel-host is moved in here on phones --></div>
+  </section>
+
+  <section class="sheet" id="sheet-actions" role="dialog" aria-modal="true" aria-labelledby="sheet-actions-title" aria-hidden="true">
+    <div class="sheet-grab" data-drag="actions"><i></i></div>
+    <div class="sheet-head"><b id="sheet-actions-title">Template actions</b><button class="close" type="button" data-close="actions" aria-label="Close">✕</button></div>
+    <div class="sheet-body">
+      <div class="helpcard" id="mTemplateMeta" style="margin-bottom:14px"></div>
+
+      <div class="sheet-sec">Page</div>
+      <div class="sheet-list">
+        <button class="sheet-row" id="mOrientation"><span class="ic">🔄</span><span class="tx">Orientation<small id="mOrientationState">Portrait</small></span></button>
+      </div>
+
+      <div class="sheet-sec">Save</div>
+      <div class="sheet-list">
+        <button class="sheet-row primary" id="mSaveDraft"><span class="ic">💾</span><span class="tx">Save draft<small>Store the current layout</small></span></button>
+        <button class="sheet-row" id="mSaveVersion"><span class="ic">📌</span><span class="tx">Save version<small>Immutable snapshot in the history</small></span></button>
+        <button class="sheet-row" id="mVersions"><span class="ic">🕘</span><span class="tx">Version history<small>Review and restore earlier versions</small></span></button>
+      </div>
+
+      <div class="sheet-sec">Manage</div>
+      <div class="sheet-list">
+        <button class="sheet-row" id="mPrint"><span class="ic">🖨</span><span class="tx">Print preview<small>Proof against sample data</small></span></button>
+        <button class="sheet-row" id="mDuplicate"><span class="ic">⧉</span><span class="tx">Duplicate<small>Independent editable copy</small></span></button>
+        <button class="sheet-row" id="mSetDefault"><span class="ic">☆</span><span class="tx">Set as default<small>Use for all new documents of this type</small></span></button>
+        <button class="sheet-row danger" id="mLock"><span class="ic">🔒</span><span class="tx">Lock template<small>Make it the official template</small></span></button>
+        <button class="sheet-row" id="mUnlock"><span class="ic">🔓</span><span class="tx">Unlock template<small>Re-enable editing</small></span></button>
+      </div>
+
+      <div class="sheet-sec">TEMIS</div>
+      <div class="sheet-list">
+        <button class="sheet-row" id="mTheme"><span class="ic">🌙</span><span class="tx">Theme<small id="mThemeState">Light</small></span></button>
+        <button class="sheet-row" id="mBack"><span class="ic">←</span><span class="tx">Back to TEMIS<small id="mBackState">Return to the document page</small></span></button>
+      </div>
+    </div>
+  </section>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+</div>
+
+<script>
+/* =====================================================================
+   TEMIS Template Designer — EDITOR SHELL (presentation layer)
+
+   This script is additive. It contains ONLY UI concerns: theming, the
+   Material dialog/sheet/toast primitives, the responsive inspector
+   relocation, and canvas view affordances (snap guides, grid, pinch
+   zoom, touch-sized handles).
+
+   It deliberately owns NO business logic. Every permission check, lock
+   guard, versioning rule, audit write and persistence path still lives
+   in the original designer script that follows below, unchanged. The
+   functions defined here are the small set that script calls into:
+
+     setSaveStatus(text, state)   – writes #saveStatus (was a raw .textContent)
+     toast(msg, kind)             – replaces two alert() calls
+     askConfirm(opts)             – replaces one confirm() call
+     askText(opts)                – replaces one prompt() call
+     openSheet/closeSheet         – phone inspector presentation
+     syncEditorChrome()           – mirrors lock/default state onto mobile UI
+     syncSelectionChrome()        – selection header + empty-state overlay
+     installCanvasEnhancements()  – snapping/grid/pinch, view-only
+     fitToScreen()/applyZoom()    – defined in the designer script, used here
+
+   Because askConfirm()/askText() are promise-based where confirm()/
+   prompt() were synchronous, the two call sites in the designer script
+   are awaited — both were already inside `async` functions, and both
+   preserve the original semantics exactly (a dismissed text dialog
+   yields "" and still saves the version, exactly as a cancelled
+   prompt() did; a dismissed confirm returns false and aborts).
+   ===================================================================== */
+"use strict";
+
+/* ---------------- Theme — same key/semantics as index.html ---------------- */
+const TEMIS_THEME_KEY = "temis.theme";
+function getTheme(){
+  try{
+    const saved = localStorage.getItem(TEMIS_THEME_KEY);
+    if (saved === "dark" || saved === "light") return saved;
+  }catch(e){}
+  return (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : "light";
+}
+function applyTheme(theme){
+  const dark = theme === "dark";
+  document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+  ["themeBtn","themeBtnD"].forEach(id=>{
+    const b = document.getElementById(id);
+    if (b) b.textContent = dark ? "☀️" : "🌙";
+  });
+  const st = document.getElementById("mThemeState");
+  if (st) st.textContent = dark ? "Dark" : "Light";
+  const meta = document.querySelector('meta[name="theme-color"]:not([media])');
+  if (meta) meta.setAttribute("content", dark ? "#0d1117" : "#1A4FCC");
+  /* Fabric caches nothing theme-dependent (the sheet is always the
+     template's own bgColor), so no canvas re-render is needed here. */
+}
+function toggleTheme(){
+  const next = getTheme() === "dark" ? "light" : "dark";
+  try{ localStorage.setItem(TEMIS_THEME_KEY, next); }catch(e){}
+  applyTheme(next);
+}
+applyTheme(getTheme());
+
+/* ---------- Language direction: follows index.html's "temis.lang" ----------
+   Same reasoning as verify.html: index.html's setLang() persists the
+   language and sets dir="rtl" for Arabic, so the designer honours that key
+   rather than always forcing LTR. Direction + lang attribute only; the
+   I18N string table stays in index.html (one source of truth). */
+const TEMIS_LANG_KEY = "temis.lang";
+const TEMIS_RTL_LANGS = new Set(["ar"]);
+function applyStoredLangDirection(){
+  let l = "en";
+  try{ l = localStorage.getItem(TEMIS_LANG_KEY) || "en"; }catch(e){}
+  if (!/^[a-z]{2}(-[A-Za-z0-9]+)*$/.test(l)) l = "en";
+  document.documentElement.lang = l;
+  document.documentElement.dir = TEMIS_RTL_LANGS.has(l) ? "rtl" : "ltr";
+}
+applyStoredLangDirection();
+
+/* ---------------- Branding — index.html is the source of truth ----------------
+   Same "temis.brand" structure getBrand() writes in index.html. Only the
+   blocker crest uses it (the editor's own chrome is the app bar), and a
+   missing/invalid/broken logo silently falls back to the inline emblem —
+   the same img-with-onerror pattern as index.html's officialLogoHTML(). */
+function safeImageSource(value){
+  if (typeof value !== "string") return "";
+  if (/^data:image\/(png|jpeg|jpg|webp|gif);base64,[A-Za-z0-9+/=\s]+$/i.test(value)) return value;
+  try{
+    const url = new URL(value, window.location.href);
+    return (url.protocol === "https:" || url.protocol === "http:") ? url.href : "";
+  }catch(e){ return ""; }
+}
+function applyBrandCrest(){
+  let src = "";
+  try{
+    const b = JSON.parse(localStorage.getItem("temis.brand"));
+    src = safeImageSource(b && b.loaderLogo);
+  }catch(e){}
+  if (!src) return;
+  const host = document.getElementById("blocker-crest");
+  if (!host) return;
+  const fallback = host.innerHTML;
+  const img = document.createElement("img");
+  img.alt = "TEMIS Logo"; img.decoding = "async";
+  img.addEventListener("error", ()=>{ host.innerHTML = fallback; }, {once:true});
+  img.src = src;
+  host.replaceChildren(img);
+}
+applyBrandCrest();
+
+/* ---------------- Save status ---------------- */
+function setSaveStatus(text, state){
+  const el = document.getElementById("saveStatus");
+  if (!el) return;
+  el.textContent = text;
+  el.setAttribute("data-state", state || "idle");
+}
+
+/* ---------------- Toast ---------------- */
+let toastTimer = null;
+function toast(msg, kind){
+  const el = document.getElementById("toast");
+  if (!el){ return; }
+  el.textContent = msg;
+  el.setAttribute("data-kind", kind || "info");
+  el.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=> el.classList.remove("show"), kind === "error" ? 5200 : 3400);
+}
+
+/* ---------------- Dialog primitives ----------------
+   Built on the SAME #modalOverlay/#modalBox/#modalContent the designer
+   script's openModal()/closeModal() already use, so version history,
+   lock, unlock, duplicate, set-default and the starter chooser all render
+   through one dialog surface. */
+function escHtml(s){ return String(s==null?"":s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+function askConfirm(o){
+  return new Promise(resolve=>{
+    openModal(`
+      <h3>${escHtml(o.title)}</h3>
+      <p>${escHtml(o.body)}</p>
+      <div class="dlg-actions">
+        <button id="dlgCancel" type="button">${escHtml(o.cancel || "Cancel")}</button>
+        <button id="dlgOk" type="button" class="${o.danger ? "danger" : "primary"}">${escHtml(o.confirm || "Confirm")}</button>
+      </div>`);
+    const done = v => { closeModal(); resolve(v); };
+    document.getElementById("dlgCancel").addEventListener("click", ()=>done(false));
+    document.getElementById("dlgOk").addEventListener("click", ()=>done(true));
+    document.getElementById("dlgOk").focus();
+  });
+}
+function askText(o){
+  return new Promise(resolve=>{
+    openModal(`
+      <h3>${escHtml(o.title)}</h3>
+      ${o.body ? `<p>${escHtml(o.body)}</p>` : ""}
+      <label for="dlgInput">${escHtml(o.label || "")}</label>
+      <input id="dlgInput" placeholder="${escHtml(o.placeholder || "")}" autocomplete="off">
+      <div class="dlg-actions">
+        <button id="dlgCancel" type="button">Cancel</button>
+        <button id="dlgOk" type="button" class="primary">${escHtml(o.confirm || "Save")}</button>
+      </div>`);
+    const input = document.getElementById("dlgInput");
+    /* Cancel resolves to "" (NOT null) so the caller's
+       `(await askText(...) || "").trim()` keeps behaving exactly like the
+       old `(prompt(...) || "").trim()` — i.e. an empty note, and the
+       version is still saved. */
+    const done = v => { closeModal(); resolve(v); };
+    document.getElementById("dlgCancel").addEventListener("click", ()=>done(""));
+    document.getElementById("dlgOk").addEventListener("click", ()=>done(input.value));
+    input.addEventListener("keydown", e=>{ if (e.key === "Enter"){ e.preventDefault(); done(input.value); } });
+    setTimeout(()=>input.focus(), 60);
+  });
+}
+/* Escape closes the dialog; clicking the scrim does not (avoids losing a
+   half-typed override reason to a stray tap). */
+document.addEventListener("keydown", e=>{
+  if (e.key !== "Escape") return;
+  const ov = document.getElementById("modalOverlay");
+  if (ov && ov.style.display === "flex"){ closeModal(); return; }
+  const open = document.querySelector(".sheet.open");
+  if (open) closeSheet(open.id.replace("sheet-",""));
+});
+
+/* ---------------- Bottom sheets ---------------- */
+const PHONE = () => window.matchMedia("(max-width:900px)").matches;
+function sheetEl(name){ return document.getElementById("sheet-" + name); }
+function openSheet(name){
+  if (!PHONE()) return;                       // desktop keeps the docked panels
+  const el = sheetEl(name);
+  if (!el) return;
+  document.querySelectorAll(".sheet.open").forEach(s=>{ if (s !== el) s.classList.remove("open"); });
+  el.classList.add("open");
+  el.setAttribute("aria-hidden","false");
+  document.getElementById("scrim").classList.add("open");
+  syncMobileTabs(name);
+}
+function closeSheet(name){
+  const el = name ? sheetEl(name) : document.querySelector(".sheet.open");
+  if (el){ el.classList.remove("open"); el.setAttribute("aria-hidden","true"); }
+  if (!document.querySelector(".sheet.open")) document.getElementById("scrim").classList.remove("open");
+  syncMobileTabs(null);
+}
+function closeAllSheets(){ document.querySelectorAll(".sheet.open").forEach(s=>{ s.classList.remove("open"); s.setAttribute("aria-hidden","true"); }); document.getElementById("scrim").classList.remove("open"); syncMobileTabs(null); }
+function syncMobileTabs(active){
+  const map = { tools:"mTools", panel:"mProps", actions:"mActions" };
+  Object.keys(map).forEach(k=>{
+    const b = document.getElementById(map[k]);
+    if (b) b.classList.toggle("on", k === active);
+  });
+}
+function wireSheets(){
+  document.getElementById("scrim").addEventListener("click", closeAllSheets);
+  document.querySelectorAll("[data-close]").forEach(b=> b.addEventListener("click", ()=> closeSheet(b.dataset.close)));
+  // Swipe-down-to-dismiss on the grab handle — the Android convention.
+  document.querySelectorAll(".sheet-grab").forEach(handle=>{
+    const sheet = handle.closest(".sheet");
+    let startY = 0, dy = 0, dragging = false;
+    handle.addEventListener("pointerdown", e=>{ dragging = true; startY = e.clientY; dy = 0; sheet.style.transition = "none"; handle.setPointerCapture(e.pointerId); });
+    handle.addEventListener("pointermove", e=>{
+      if (!dragging) return;
+      dy = Math.max(0, e.clientY - startY);
+      sheet.style.transform = `translateY(${dy}px)`;
+    });
+    const end = ()=>{
+      if (!dragging) return;
+      dragging = false; sheet.style.transition = ""; sheet.style.transform = "";
+      if (dy > 90) closeSheet(handle.dataset.drag);
+    };
+    handle.addEventListener("pointerup", end);
+    handle.addEventListener("pointercancel", end);
+  });
+}
+
+/* ---------------- Responsive inspector relocation ----------------
+   #panel-host (which contains #emptyPanel and the whole #stylePanel with
+   every p_* input) is MOVED between the desktop aside and the phone
+   sheet. It is never cloned or re-created, so every element id, every
+   listener wired by wireStylePanel(), and every value stays alive across
+   breakpoint changes — the mobile property editor and the desktop
+   inspector are literally the same DOM. */
+function moveInspectorTo(target){
+  const host = document.getElementById("panel-host");
+  if (!host) return;
+  const dest = target === "sheet"
+    ? document.getElementById("sheet-panel-body")
+    : document.getElementById("panel");
+  if (dest && host.parentElement !== dest) dest.appendChild(host);
+}
+function syncLayoutMode(){
+  moveInspectorTo(PHONE() ? "sheet" : "desktop");
+  if (!PHONE()) closeAllSheets();
+}
+
+/* ---------------- Chrome sync (lock / default / selection) ---------------- */
+function syncEditorChrome(){
+  if (typeof template === "undefined" || !template) return;
+  const locked = (typeof isLocked === "function") && isLocked();
+  document.body.classList.toggle("is-locked", !!locked);
+
+  // Mobile action rows mirror the topbar's own show/hide rules exactly —
+  // refreshLockUI()/refreshDefaultUI() remain the single source of truth
+  // for WHAT is allowed; this only reflects it onto the phone surface.
+  const show = (id, on) => { const el = document.getElementById(id); if (el) el.style.display = on ? "" : "none"; };
+  show("mSaveDraft",   !locked);
+  show("mSaveVersion", !locked);
+  show("mLock",        !locked);
+  show("mUnlock",      !!locked);
+  show("mSetDefault",  !!locked && !template.isDefaultForDocType);
+  const orient = document.getElementById("mOrientation");
+  if (orient) orient.disabled = !!locked;
+  const orientState = document.getElementById("mOrientationState");
+  if (orientState) orientState.textContent = (template.orientation === "landscape" ? "Landscape" : "Portrait") + (locked ? " · locked" : "");
+
+  const fab = document.getElementById("fab");
+  if (fab) fab.style.display = (PHONE() && !locked) ? "flex" : "none";
+  document.getElementById("mTools").disabled = !!locked;
+
+  const meta = document.getElementById("mTemplateMeta");
+  if (meta){
+    const label = (typeof DOCTYPE_LABEL !== "undefined" && DOCTYPE_LABEL[docType]) || docType;
+    meta.innerHTML = `<b>${escHtml(template.name || "Untitled template")}</b><br>
+      ${escHtml(label)} · ${escHtml(template.pageSize || "")} ${escHtml(template.orientation || "")} · v${escHtml(template.version || 1)}<br>
+      Status: ${locked ? "<b>Locked</b>" : "Draft"}${template.isDefaultForDocType ? " · <b>Default</b>" : ""}`;
+  }
+  const caption = document.getElementById("pageCaption");
+  if (caption) caption.textContent = `${template.pageSize || ""} · ${(template.orientation === "landscape" ? "Landscape" : "Portrait")}`;
+  syncCanvasWrapSpacing();
+  syncEmptyState();
+}
+
+function syncSelectionChrome(){
+  const el = (typeof selectedEl !== "undefined") ? selectedEl : null;
+  const icons = { text:"🔤", image:"🖼", qrcode:"▦", shape:"▭" };
+  const names = { text:"Text element", image:"Image placeholder", qrcode:"QR code", shape:"Shape / band" };
+  const i = document.getElementById("selIcon"), t = document.getElementById("selTitle"), m = document.getElementById("selMeta");
+  if (el && i && t && m){
+    i.textContent = icons[el.type] || "◻";
+    t.textContent = names[el.type] || "Element";
+    m.textContent = `${el.w}×${el.h} mm at ${el.x}, ${el.y} mm${el.binding ? " · " + el.binding : ""}`;
+  }
+  const props = document.getElementById("mProps");
+  if (props) props.disabled = !el;
+  syncEmptyState();
+}
+function syncEmptyState(){
+  const box = document.getElementById("canvasEmpty");
+  if (!box || typeof template === "undefined" || !template) return;
+  box.classList.toggle("show", !(template.elements && template.elements.length));
+}
+/* Keep the sheet clear of the scaled canvas and give the caption room. */
+function syncCanvasWrapSpacing(){
+  const wrap = document.getElementById("canvasWrap");
+  const area = document.getElementById("canvasArea");
+  if (!wrap || !area || typeof canvas === "undefined" || !canvas) return;
+  // A CSS transform doesn't affect layout size, so reserve the scaled
+  // footprint manually — otherwise zooming in gives no room to scroll to
+  // the bottom/right of the page.
+  const z = (typeof zoom === "number") ? zoom : 1;
+  wrap.style.marginBottom = Math.max(0, canvas.getHeight() * (z - 1)) + "px";
+  wrap.style.marginRight  = Math.max(0, canvas.getWidth()  * (z - 1)) + "px";
+  const gridPx = (typeof pxPerMm === "number" ? pxPerMm : 3.7795) * 5;  // 5 mm grid
+  wrap.style.setProperty("--grid-px", gridPx + "px");
+}
+
+/* ---------------- Grid + snapping (view aids only) ----------------
+   NOTHING here writes to the template schema. Snapping adjusts a Fabric
+   object's left/top DURING a drag; the schema is only ever updated by the
+   existing onModified() handler, from the object's final position — so
+   the stored x/y/w/h remain exactly what that handler always computed. */
+let gridOn = false, snapOn = true;
+function toggleGrid(){
+  gridOn = !gridOn;
+  document.getElementById("canvasWrap").classList.toggle("grid-on", gridOn);
+  const b = document.getElementById("gridToggle");
+  if (b) b.classList.toggle("on", gridOn);
+  toast(gridOn ? "Grid shown (5 mm)" : "Grid hidden");
+}
+function toggleSnap(){
+  snapOn = !snapOn;
+  const s = document.getElementById("snapState");
+  if (s) s.textContent = snapOn ? "On — elements align to edges and centres" : "Off";
+  document.querySelectorAll('[data-view="snap"]').forEach(b=>{
+    const label = b.querySelector("span:last-child");
+    if (label && b.id !== undefined && label.textContent.indexOf("Snapping") === 0) label.textContent = "Snapping: " + (snapOn ? "on" : "off");
+  });
+  toast(snapOn ? "Snapping on" : "Snapping off");
+}
+
+function installCanvasEnhancements(){
+  if (!canvas) return;
+
+  /* Touch-sized selection handles. Fabric's 6px desktop default is
+     unusable with a fingertip; 12/16px keeps resize reachable on Android
+     without changing any geometry the schema records. */
+  const touch = window.matchMedia("(pointer:coarse)").matches;
+  fabric.Object.prototype.set({
+    transparentCorners:false,
+    cornerColor:"#1A4FCC",
+    cornerStrokeColor:"#ffffff",
+    cornerStyle:"circle",
+    cornerSize: touch ? 16 : 10,
+    touchCornerSize: 26,
+    borderColor:"#1A4FCC",
+    borderScaleFactor: 1.6,
+    padding: touch ? 5 : 2,
+    rotatingPointOffset: touch ? 34 : 24
+  });
+  canvas.forEachObject(o=>o.setCoords());
+  canvas.requestRenderAll();
+
+  /* --- Alignment guides + snapping --- */
+  const TOL = 6;                       // px of slack, in canvas units
+  let guides = [];
+  const clearGuides = () => { guides = []; };
+
+  canvas.on("object:moving", e=>{
+    if (!snapOn) { clearGuides(); return; }
+    const o = e.target; if (!o) return;
+    const W = canvas.getWidth(), H = canvas.getHeight();
+    const w = o.getScaledWidth(), h = o.getScaledHeight();
+    const targetsX = [0, W/2 - w/2, W - w];        // left edge / centred / right edge
+    const targetsY = [0, H/2 - h/2, H - h];
+    // Also snap to other objects' edges.
+    canvas.forEachObject(other=>{
+      if (other === o) return;
+      targetsX.push(other.left, other.left + other.getScaledWidth() - w);
+      targetsY.push(other.top,  other.top  + other.getScaledHeight() - h);
+    });
+    guides = [];
+    targetsX.forEach(tx=>{ if (Math.abs(o.left - tx) < TOL){ o.set("left", tx); guides.push(["v", tx, tx + w]); } });
+    targetsY.forEach(ty=>{ if (Math.abs(o.top - ty) < TOL){ o.set("top", ty); guides.push(["h", ty, ty + h]); } });
+  });
+  canvas.on("mouse:up", clearGuides);
+  canvas.on("object:modified", ()=>{ clearGuides(); canvas.requestRenderAll(); });
+
+  canvas.on("after:render", ()=>{
+    if (!guides.length) return;
+    const ctx = canvas.getSelectionContext ? canvas.getSelectionContext() : canvas.contextTop;
+    if (!ctx) return;
+    ctx.save();
+    ctx.strokeStyle = "#C8920A"; ctx.lineWidth = 1; ctx.setLineDash([5,4]);
+    guides.forEach(([axis, a])=>{
+      ctx.beginPath();
+      if (axis === "v"){ ctx.moveTo(a, 0); ctx.lineTo(a, canvas.getHeight()); }
+      else { ctx.moveTo(0, a); ctx.lineTo(canvas.getWidth(), a); }
+      ctx.stroke();
+    });
+    ctx.restore();
+  });
+
+  /* Keep the selection header + empty-state in step with direct canvas
+     manipulation (the schema write itself still happens in onModified). */
+  canvas.on("object:modified", ()=>{ syncSelectionChrome(); syncEmptyState(); });
+  canvas.on("object:added",    syncEmptyState);
+  canvas.on("object:removed",  syncEmptyState);
+
+  /* --- Pinch-to-zoom + gesture isolation ---
+     Two-finger pinch scales the VIEW only (the same CSS transform the
+     +/- buttons drive), never the objects — so nothing about the stored
+     template changes. One finger still drags an object, exactly as
+     before. Page scrolling stays available because #canvasArea keeps its
+     own overflow:auto; only multi-touch is intercepted. */
+  const area = document.getElementById("canvasArea");
+  const upper = canvas.upperCanvasEl;
+  if (upper) upper.style.touchAction = "none";   // one finger = manipulate, not scroll
+
+  let pinchStart = 0, zoomStart = 1;
+  const dist = t => Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY);
+  area.addEventListener("touchstart", e=>{
+    if (e.touches.length === 2){ pinchStart = dist(e.touches); zoomStart = zoom; }
+  }, {passive:true});
+  area.addEventListener("touchmove", e=>{
+    if (e.touches.length === 2 && pinchStart){
+      e.preventDefault();
+      setZoom(zoomStart * (dist(e.touches) / pinchStart));
+    }
+  }, {passive:false});
+  area.addEventListener("touchend", ()=>{ pinchStart = 0; }, {passive:true});
+
+  /* Ctrl/⌘ + wheel zooms on desktop; a plain wheel still scrolls. */
+  area.addEventListener("wheel", e=>{
+    if (!(e.ctrlKey || e.metaKey)) return;
+    e.preventDefault();
+    setZoom(zoom + (e.deltaY < 0 ? 0.08 : -0.08));
+  }, {passive:false});
+
+  /* Long-press on a selected element opens the property sheet — the
+     Android "contextual action" convention. Desktop is unaffected. */
+  let pressTimer = null;
+  const cancelPress = () => { clearTimeout(pressTimer); pressTimer = null; };
+  if (upper){
+    upper.addEventListener("touchstart", ()=>{
+      cancelPress();
+      pressTimer = setTimeout(()=>{ if (selectedEl && !isLocked()) openSheet("panel"); }, 520);
+    }, {passive:true});
+    ["touchend","touchmove","touchcancel"].forEach(ev=> upper.addEventListener(ev, cancelPress, {passive:true}));
+  }
+
+  /* Keyboard nudging (desktop accessibility): arrows move by 1 mm,
+     Shift+arrow by 5 mm, Delete removes. Routed through the SAME
+     onModified() path so the schema update rule is identical to a drag. */
+  document.addEventListener("keydown", e=>{
+    if (isLocked() || !canvas) return;
+    const tag = (e.target && e.target.tagName || "").toLowerCase();
+    if (tag === "input" || tag === "select" || tag === "textarea") return;
+    const o = canvas.getActiveObject();
+    if (!o) return;
+    const step = (e.shiftKey ? 5 : 1) * pxPerMm;
+    let moved = true;
+    if (e.key === "ArrowLeft")      o.set("left", o.left - step);
+    else if (e.key === "ArrowRight")o.set("left", o.left + step);
+    else if (e.key === "ArrowUp")   o.set("top",  o.top  - step);
+    else if (e.key === "ArrowDown") o.set("top",  o.top  + step);
+    else moved = false;
+    if (moved){
+      e.preventDefault();
+      o.setCoords();
+      canvas.requestRenderAll();
+      onModified({ target:o });
+      return;
+    }
+    if (e.key === "Delete" || e.key === "Backspace"){
+      e.preventDefault();
+      const del = document.getElementById("p_delete");
+      if (del) del.click();
+    }
+  });
+}
+
+/* ---------------- Mobile chrome wiring ----------------
+   Every mobile control DELEGATES to the existing desktop control by
+   clicking it, rather than re-implementing the action. That guarantees
+   the phone path and the desktop path run identical code — including
+   every permission and lock guard — and that a future change to a
+   handler is picked up by both automatically. */
+function clickThrough(id){
+  const el = document.getElementById(id);
+  if (el && el.style.display !== "none" && !el.disabled) el.click();
+}
+function wireMobileChrome(){
+  const on = (id, fn) => { const el = document.getElementById(id); if (el) el.addEventListener("click", fn); };
+
+  on("mTools",   ()=> openSheet("tools"));
+  on("mProps",   ()=>{ if (selectedEl) openSheet("panel"); else toast("Tap an element on the page first", "warn"); });
+  on("mActions", ()=>{ syncEditorChrome(); openSheet("actions"); });
+
+  on("fab", ()=>{ closeAllSheets(); clickThrough("saveDraftBtn"); });
+
+  // Add-element rows in the tools sheet reuse the palette buttons' own
+  // handler by dispatching to addElement() through the same data-add key.
+  document.querySelectorAll('#sheet-tools [data-add]').forEach(btn=>{
+    btn.addEventListener("click", ()=>{
+      if (isLocked()) { toast("This template is locked", "warn"); return; }
+      addElement(btn.dataset.add);
+      closeSheet("tools");
+      openSheet("panel");
+    });
+  });
+  // View aids (both the phone sheet and the desktop rail).
+  document.querySelectorAll('[data-view]').forEach(btn=>{
+    btn.addEventListener("click", ()=>{
+      const v = btn.dataset.view;
+      if (v === "fit") { fitToScreen(); closeSheet("tools"); }
+      if (v === "grid") toggleGrid();
+      if (v === "snap") toggleSnap();
+    });
+  });
+
+  on("mSaveDraft",   ()=>{ closeAllSheets(); clickThrough("saveDraftBtn"); });
+  on("mSaveVersion", ()=>{ closeAllSheets(); clickThrough("saveVersionBtn"); });
+  on("mVersions",    ()=>{ closeAllSheets(); clickThrough("versionsBtn"); });
+  on("mPrint",       ()=>{ closeAllSheets(); clickThrough("printPreviewBtn"); });
+  on("mDuplicate",   ()=>{ closeAllSheets(); clickThrough("duplicateBtn"); });
+  on("mSetDefault",  ()=>{ closeAllSheets(); clickThrough("setDefaultBtn"); });
+  on("mLock",        ()=>{ closeAllSheets(); clickThrough("lockBtn"); });
+  on("mUnlock",      ()=>{ closeAllSheets(); clickThrough("unlockBtn"); });
+  on("mTheme",       toggleTheme);
+  on("themeBtn",     toggleTheme);
+  on("themeBtnD",    toggleTheme);
+  // Orientation on phones: flips the same <select> and fires its change
+  // handler, so the locked-guard + persist + reload path is untouched.
+  on("mOrientation", ()=>{
+    const sel = document.getElementById("orientationSel");
+    if (!sel || sel.disabled) { toast("Orientation cannot change while locked", "warn"); return; }
+    sel.value = sel.value === "portrait" ? "landscape" : "portrait";
+    sel.dispatchEvent(new Event("change"));
+  });
+  on("mBack", ()=>{ const l = document.getElementById("backLink"); if (l) l.click(); }); // .click() (not location.href = l.href) so this also fires the warm-return flag listener attached to #backLink in boot() -- one source of truth for "we're leaving via Back to TEMIS", not two paths that could drift apart.
+
+  // Rotation input — the schema already carries `rotation` (onModified()
+  // writes it from a rotate-handle drag); this just exposes it numerically.
+  const rot = document.getElementById("p_rotation");
+  if (rot) rot.addEventListener("input", ()=>{
+    if (isLocked() || !selectedEl) return;
+    const deg = Math.round(+rot.value || 0);
+    selectedEl.rotation = deg;
+    const o = canvas && canvas.getActiveObject();
+    if (o){ o.set("angle", deg); o.setCoords(); canvas.requestRenderAll(); }
+    markDirty();
+    syncSelectionChrome();
+  });
+
+  wireSheets();
+  syncLayoutMode();
+  let t = null;
+  window.addEventListener("resize", ()=>{ clearTimeout(t); t = setTimeout(()=>{ syncLayoutMode(); syncEditorChrome(); }, 160); });
+  window.addEventListener("orientationchange", ()=> setTimeout(()=>{ syncLayoutMode(); syncEditorChrome(); fitToScreen(); }, 220));
+}
+let chromeWired = false;
+function bootChrome(){ if (chromeWired) return; chromeWired = true; wireMobileChrome(); }
+document.addEventListener("DOMContentLoaded", bootChrome);
+if (document.readyState !== "loading") bootChrome();
+
+</script>
+
+<script>
+/* =================================================================
+   template-designer.html — Phase 2 (CHANGELOG §7)
+   Canvas library: Fabric.js 5.3, loaded from cdnjs (same pattern
+   index-2.html already uses for KaTeX — see its <script defer src=
+   ".../katex.min.js">, so this isn't a new offline-first tradeoff,
+   just the one already accepted for that page).
+
+   Fabric vs Konva (§7 asks this to be decided and noted here):
+   Fabric was chosen because its object model -- left/top/width/height/
+   angle, plus a built-in Textbox with fontFamily/fontSize/fill/
+   fontWeight/fontStyle/underline/textAlign/lineHeight -- maps almost
+   1:1 onto the §4 element schema (x/y/w/h/rotation + style.*), so the
+   sync between "what's on the canvas" and "what's in DB.templates" is
+   a direct property copy in both directions, not a translation layer.
+   Konva would need a hand-rolled contenteditable overlay for in-place
+   text editing and a custom serialization shape; Fabric's toObject()
+   already round-trips cleanly. Given every doc type here is text-and-
+   photo heavy (ID cards, report cards, certificates) rather than
+   freeform graphics, Fabric's selection/resize/rotate handles and
+   built-in text box are the better fit.
+
+   This file intentionally does NOT implement Lock, versioning, or
+   audit writes beyond TEMPLATE_CREATED -- that's Phase 3.
+   ================================================================= */
+"use strict";
+
+const qs = new URLSearchParams(location.search);
+const docType = qs.get("doc") || "idCard";
+const schoolId = qs.get("school") || "";
+const templateIdParam = qs.get("template") || "new";
+
+// Integration Step 1: feeReceipt removed from both maps below — Fee
+// Payment is excluded entirely from this integration, not ported and
+// disabled, so it isn't offered as a selectable doc type here.
+const DOCTYPE_ROUTE = { idCard: "idCards", staffIdCard: "staffIdCards", examSlip: "examSlips",
+  // Integration Step 5: reportCard/transcript/certificate/admissionLetter have no
+  // standalone list page of their own (they're opened from within a student's
+  // record via showReportCard()/showTranscript()/showCertificate() in index.html,
+  // not a routed page) — "students" is where a DIRECTOR/PRINCIPAL/ADMIN actually
+  // launches them from, so that's where "Back to TEMIS" should land, rather than
+  // falling through to the DOCTYPE_ROUTE[docType]||"dashboard" default below.
+  reportCard: "students", transcript: "students", certificate: "students", admissionLetter: "students" };
+const DOCTYPE_LABEL = {
+  idCard:"ID Card", staffIdCard:"Staff ID Card", reportCard:"Report Card",
+  certificate:"Certificate", transcript:"Transcript", admissionLetter:"Admission Letter",
+  examSlip:"Exam Slip"
+};
+
+// Binding vocabulary, verbatim from CHANGELOG §4, plus the staffIdCard-only
+// staff.* namespace (buildStaffIdCardRenderData(), temis-shared.js) --
+// appended rather than merged into student.* since a teacher record has
+// no usi/grade and the designer's binding dropdown should only offer
+// paths that actually resolve for the docType currently open (see
+// populateBindingSelect() below, which filters this list per docType).
+const BINDINGS = [
+  "", "student.first","student.last","student.fullName","student.usi","student.grade","student.sex",
+  "student.dob","student.photo","school.name","school.motto","school.address",
+  "school.logo","school.headSignature","school.stamp", // headSignature/stamp added — see temis-shared.js's buildRenderData() header comment: both were already real, uploadable school fields with no schema binding to reach them until now
+  "issued.date","issued.validThru","qr.verifyUrl", // school.ministryLogo removed 2026-08-13 -- see temis-shared.js's buildRenderData() for the full reasoning (single-logo model, no per-state ministry crest)
+  "staff.first","staff.last","staff.fullName","staff.code","staff.sex","staff.dob","staff.qualification",
+  "staff.employment","staff.trcn","staff.appointed","staff.photo",
+  "exam.venue","exam.hall","exam.startDate","exam.endDate","exam.term","exam.examNo","exam.seatNo",
+  // Student Assessment module (2026-08-13): rc.formMasterComment/leadershipComment/
+  // promotionDecision are plain rc.* scalars on the reportCard docType
+  // (see buildReportCardRenderData() in temis-shared.js, and that
+  // function's own header comment for why these three are simple text
+  // bindings while `psychomotor` -- a table, not a scalar -- isn't
+  // offered here), so they fit this dropdown's normal binding pattern. NOTE: rc.position/
+  // rc.average/rc.classAverage/rc.status/rc.period/rc.certHash also
+  // exist on this same object but were never added to this dropdown by
+  // the original author either -- not something this pass changes.
+  "rc.formMasterComment","rc.leadershipComment","rc.promotionDecision"
+];
+
+let session, school, DB, template, canvas, zoom = 1;
+let pxPerMm = 3.7795; // A4/Letter default; recomputed once pageSize is known
+let selectedEl = null; // the schema element object backing the active fabric object
+
+function block(msg){
+  document.getElementById("blockerMsg").textContent = msg;
+  document.getElementById("blocker").style.display = "flex";
+  document.getElementById("app").style.display = "none";
+}
+
+async function boot(){
+  session = getStoredSession();
+  if (!session || sessionExpired(session)){
+    return block("Your TEMIS session has expired or isn't signed in. Go back to TEMIS, sign in, then open the designer again from the document page.");
+  }
+  DB = await loadSharedDB();
+  if (!DB){
+    return block("TEMIS hasn't run in this browser yet, so there's no shared database to read. Open index.html first, sign in, then come back here.");
+  }
+  school = (DB.schools||[]).find(s=>s.id===schoolId) || null;
+  if (!canEditTemplates(session, school)){
+    return block("You don't have permission to edit templates for this school. Ask a director, or a principal with template access enabled, to make changes here.");
+  }
+
+  DB.templates = DB.templates || [];
+  DB.templateVersions = DB.templateVersions || [];
+  // Phase 4 (CHANGELOG §9): make sure this school's designer always has
+  // the current GLOBAL starter library to clone from, seeding it into
+  // the shared DB on first boot in this browser.
+  if (seedGlobalStarterTemplates(DB)) await saveTemplatesToSharedDB(DB.templates, DB.templateVersions);
+
+  if (templateIdParam !== "new"){
+    template = DB.templates.find(t=>t.id===templateIdParam);
+  }
+
+  document.getElementById("app").style.display = "block";
+  document.getElementById("docBadge").textContent = DOCTYPE_LABEL[docType] || docType;
+  const backLinkEl = document.getElementById("backLink");
+  backLinkEl.href = "index.html#/" + (DOCTYPE_ROUTE[docType] || "dashboard");
+  // Warm-return flag: set right before the browser follows this link,
+  // so index.html's own runSplash() (see that file's matching comment on
+  // this same sessionStorage key) can skip its ~1.5s fake progress-bar
+  // sequence on the way back -- the session and app state were never
+  // actually lost by opening this designer, so replaying a "cold boot"
+  // animation on return is pure friction, not a real loading state.
+  // Attached once, here, rather than depending on every future exit
+  // path remembering to set it individually.
+  backLinkEl.addEventListener("click", () => sessionStorage.setItem("temis.warmReturn", "1"));
+
+  if (!template){
+    // New template: if the GLOBAL library has at least one starter for
+    // this docType, ask before seeding anything -- silently picking one
+    // (Phase 2's old behavior) hides a real choice from the user.
+    const starters = (DB.templates||[]).filter(t=>t.schoolId==="GLOBAL" && t.docType===docType);
+    if (starters.length) return promptStarterChoice(starters);
+    template = newDraftTemplate();
+    return afterTemplateChosen();
+  }
+  afterTemplateChosen();
+}
+
+function afterTemplateChosen(){
+  document.getElementById("tplName").value = template.name || "Untitled template";
+  document.getElementById("orientationSel").value = template.orientation || "portrait";
+  populateBindingSelect();
+  setupCanvas();
+  wireTopbar();
+  wirePalette();
+  wireStylePanel();
+  wireZoom();
+  refreshLockUI();
+  refreshDefaultUI();
+  renderIdentityChip();
+  syncEditorChrome();
+  syncSelectionChrome();
+  setSaveStatus(existsInDB() ? "All changes saved" : "New template \u00b7 not saved yet", "idle");
+}
+
+/* Topbar identity chip -- who's editing this template and in what
+   capacity. DIRECTOR/PRINCIPAL show their school-specific head title
+   (headTitle(), temis-shared.js -- "Gwani"/"Sheikh" on Almajiri/Islamiyya
+   schools), never the raw role string. ADMIN/SUPER_ADMIN are visually
+   flagged (data-override) since canEditTemplates() lets them in as an
+   emergency override, not as this school's own DIRECTOR/PRINCIPAL --
+   session.role itself is never touched, only what's displayed. */
+function renderIdentityChip(){
+  const chip = document.getElementById("identityChip");
+  if (!chip || !session) return;
+  const title = headTitle(session.role, school && school.ownership);
+  const isOverride = session.role === "ADMIN" || session.role === "SUPER_ADMIN";
+  chip.dataset.override = isOverride ? "1" : "0";
+  chip.title = isOverride
+    ? "Editing with " + title + " emergency-override access for " + (school && school.name || schoolId) + " -- audited under the real role."
+    : "Signed in as " + title + " of " + (school && school.name || schoolId);
+  chip.innerHTML = `<span class="ic">\uD83D\uDC64</span>${escSchema(session.user)} \u00b7 ${escSchema(title)}`;
+  chip.style.display = "inline-flex";
+}
+
+/* ---- Phase 4: "start from a GLOBAL starter, or start blank" chooser,
+   shown once when opening the designer with template=new and at least
+   one GLOBAL starter exists for this docType. Choosing a starter clones
+   it (fresh id/school, draft, not-default -- see cloneTemplateForSchool())
+   and audits TEMPLATE_DUPLICATED with a detail noting the GLOBAL source,
+   reusing the same audit action Duplicate uses rather than inventing a
+   second one for what is, underneath, the same operation. Choosing
+   blank fires no audit, matching Phase 2's precedent that a brand-new
+   empty draft isn't itself an auditable event -- only its first Save
+   Draft is (TEMPLATE_CREATED). */
+function promptStarterChoice(starters){
+  const rows = starters.map(s=>`
+    <div class="verRow">
+      <b>${escSchema(s.name)}</b>
+      <div style="font-size:11.5px;color:var(--muted);margin:4px 0">TEMIS starter template</div>
+      <button data-starter="${s.id}">Start from this template</button>
+    </div>`).join("");
+  openModal(`
+    <h3>Start this ${escSchema(DOCTYPE_LABEL[docType]||docType)} from...</h3>
+    <p>Choose a TEMIS starter to customize, or start from a blank page.</p>
+    ${rows}
+    <div class="verRow"><b>Blank page</b>
+      <div style="font-size:11.5px;color:var(--muted);margin:4px 0">No preset layout</div>
+      <button data-starter="blank">Start blank</button>
+    </div>`);
+  document.querySelectorAll("[data-starter]").forEach(btn=>{
+    btn.addEventListener("click", async ()=>{
+      if (btn.dataset.starter === "blank"){
+        template = newDraftTemplate();
+      } else {
+        const source = starters.find(s=>s.id===btn.dataset.starter);
+        template = cloneTemplateForSchool(source, schoolId);
+        template.docType = docType;
+        await sharedAudit(session, "TEMPLATE_DUPLICATED",
+          (school&&school.name||schoolId) + " \u00b7 " + docType + " \u00b7 cloned from GLOBAL starter \"" + source.name + "\"");
+      }
+      closeModal();
+      afterTemplateChosen();
+    });
+  });
+}
+
+/* Always a blank page now -- as of Phase 4, a docType with a GLOBAL
+   starter routes "new" through promptStarterChoice() instead, so this
+   only runs for the explicit "Start blank" choice or a docType with no
+   starter yet. */
+function newDraftTemplate(){
+  return {
+    id: "TPL_" + Math.random().toString(36).slice(2,9),
+    docType, schoolId, name:"Untitled template", isDefaultForDocType:false,
+    orientation:"portrait", pageSize: (docType==="idCard"||docType==="staffIdCard") ? "CR80" : "A4",
+    elements:[], theme:{headerColor:"#1A4FCC",footerColor:"#0F3494",borderColor:"#cfd8dc",tableColor:"#eef2ef",bgColor:"#ffffff",themeColor:"#15a06c"},
+    background:{image:null,watermark:null}, version:1, status:"draft",
+    lockedBy:null, lockedAt:null,
+    createdAt:new Date().toISOString(), updatedAt:new Date().toISOString()
+  };
+}
+
+function pageDimsPx(){
+  if (template.pageSize === "CR80") { pxPerMm = 336/85.6; return template.orientation==="landscape" ? [336,212] : [212,336]; }
+  pxPerMm = 3.7795;
+  const mmDims = template.pageSize==="Letter" ? [215.9,279.4] : [210,297];
+  const dims = template.orientation==="landscape" ? [mmDims[1],mmDims[0]] : mmDims;
+  return [Math.round(dims[0]*pxPerMm), Math.round(dims[1]*pxPerMm)];
+}
+
+function setupCanvas(){
+  const dims = pageDimsPx();
+  canvas = new fabric.Canvas("fcanvas", { width:dims[0], height:dims[1], backgroundColor:(template.theme&&template.theme.bgColor)||"#fff", selection:true });
+  (template.elements||[]).forEach(el => canvas.add(elementToFabric(el)));
+  canvas.on("selection:created", onSelect);
+  canvas.on("selection:updated", onSelect);
+  canvas.on("selection:cleared", onDeselect);
+  canvas.on("object:modified", onModified);
+  canvas.renderAll();
+  /* UI-layer only (no schema change): touch-sized handles, snapping +
+     alignment guides, grid, pinch-zoom, and fit-to-screen. See
+     installCanvasEnhancements() in the editor-shell script above. */
+  installCanvasEnhancements();
+  fitToScreen();
+}
+
+function mm(pxVal){ return Math.round((pxVal/pxPerMm)*100)/100; }
+function px(m){ return m*pxPerMm; }
+
+function elementToFabric(el){
+  const common = { left:px(el.x), top:px(el.y), angle:el.rotation||0, data:el };
+  if (el.type === "text"){
+    return new fabric.Textbox(el.content || "Text", Object.assign({}, common, {
+      width: px(el.w), fontSize: (el.style&&el.style.fontSize)||12,
+      fontFamily: (el.style&&el.style.fontFamily)||"Segoe UI",
+      fill: (el.style&&el.style.fontColor)||"#000",
+      fontWeight: el.style&&el.style.bold ? "bold":"normal",
+      fontStyle: el.style&&el.style.italic ? "italic":"normal",
+      underline: !!(el.style&&el.style.underline),
+      textAlign: (el.style&&el.style.align)||"left",
+      lineHeight: (el.style&&el.style.lineHeight)||1.2
+    }));
+  }
+  if (el.type === "image"){
+    return new fabric.Rect(Object.assign({}, common, { width:px(el.w), height:px(el.h),
+      fill:(el.style&&el.style.bg)||"#ffffffdd", stroke:"#bbb", strokeDashArray:[4,3] }));
+  }
+  if (el.type === "qrcode"){
+    return new fabric.Group([
+      new fabric.Rect({ width:px(el.w), height:px(el.h), fill:"#fff", stroke:"#ccc" }),
+      new fabric.Text("QR", { fontSize:12, fill:"#888", left:px(el.w)/2-10, top:px(el.h)/2-8 })
+    ], Object.assign({}, common, {}));
+  }
+  // shape
+  return new fabric.Rect(Object.assign({}, common, { width:px(el.w), height:px(el.h),
+    fill:(el.style&&el.style.bg)||"#00000010", stroke:(el.style&&el.style.borderColor)||null,
+    strokeWidth:(el.style&&el.style.borderWidth)||0, rx:(el.style&&el.style.borderRadius)||0, ry:(el.style&&el.style.borderRadius)||0 }));
+}
+
+function onSelect(e){
+  selectedEl = (e.selected && e.selected[0] && e.selected[0].data) || null;
+  showStylePanel();
+}
+function onDeselect(){ selectedEl = null; hideStylePanel(); }
+
+function onModified(e){
+  if (isLocked()) return; // objects are non-evented while locked, but this is defense in depth
+  const obj = e.target;
+  if (!obj || !obj.data) return;
+  const el = obj.data;
+  el.x = mm(obj.left); el.y = mm(obj.top); el.rotation = Math.round(obj.angle||0);
+  if (obj.width) el.w = mm(obj.width * (obj.scaleX||1));
+  if (obj.height) el.h = mm(obj.height * (obj.scaleY||1));
+  // Fabric expresses resize as scale, not width/height, once you drag a
+  // handle -- fold the scale back into w/h in mm and reset scale to 1 so
+  // el.w/el.h stay the single source of truth the schema expects.
+  obj.set({ scaleX:1, scaleY:1, width:px(el.w), height:px(el.h) });
+  canvas.requestRenderAll();
+  if (selectedEl === el) refreshPanelFields();
+  markDirty();
+}
+
+// Friendly labels for the binding dropdown (Phase 8-style, scoped to what
+// this pass touches). Not exhaustive by design: anything missing here
+// falls back to the raw dot-path below, so an unlabeled field is still
+// usable, just less friendly -- no binding is ever hidden for lack of a
+// label.
+const BINDING_LABELS = {
+  "student.first":"Student first name","student.last":"Student last name","student.fullName":"Student full name","staff.fullName":"Staff full name",
+  "student.usi":"Student USI","student.grade":"Student class/grade",
+  "student.sex":"Student sex","student.dob":"Student date of birth",
+  "student.photo":"Student photo",
+  "school.name":"School name","school.motto":"School motto",
+  "school.address":"School address","school.logo":"School logo",
+  "school.headSignature":"School head/principal signature",
+  "school.stamp":"School stamp / official seal",
+  "issued.date":"Date issued","issued.validThru":"Valid through date",
+  "qr.verifyUrl":"Verification QR / link",
+  "staff.first":"Staff first name","staff.last":"Staff last name",
+  "staff.code":"Staff ID/code","staff.sex":"Staff sex","staff.dob":"Staff date of birth",
+  "staff.qualification":"Staff qualification","staff.employment":"Staff employment type",
+  "staff.trcn":"Staff TRCN number","staff.appointed":"Staff appointment date",
+  "staff.photo":"Staff photo",
+  "exam.venue":"Exam venue","exam.hall":"Exam hall","exam.startDate":"Exam start date",
+  "exam.endDate":"Exam end date","exam.term":"Exam term","exam.examNo":"Exam number",
+  "exam.seatNo":"Seat number",
+  "rc.formMasterComment":"Form master's comment","rc.leadershipComment":"Leadership comment",
+  "rc.promotionDecision":"Promotion decision"
+};
+function bindingLabel(b){ return BINDING_LABELS[b] || b; }
+
+function populateBindingSelect(){
+  const sel = document.getElementById("p_binding");
+  // Namespaces are always relevant regardless of docType (school/issued/qr/
+  // the blank "literal text" option); student.* and staff.* are mutually
+  // exclusive since no doc type binds both a student and a staff record.
+  const visible = BINDINGS.filter(b => {
+    if (b.startsWith("student.")) return docType !== "staffIdCard";
+    if (b.startsWith("staff.")) return docType === "staffIdCard";
+    if (b.startsWith("exam.")) return docType === "examSlip";
+    if (b.startsWith("rc.")) return docType === "reportCard";
+    return true;
+  });
+  sel.innerHTML = visible.map(b=>'<option value="'+b+'">'+(b?bindingLabel(b):"(none -- literal text)")+'</option>').join("");
+}
+
+function showStylePanel(){
+  document.getElementById("emptyPanel").style.display = "none";
+  document.getElementById("stylePanel").style.display = "block";
+  refreshPanelFields();
+  syncSelectionChrome();
+  openSheet("panel");   // on phones the inspector is a bottom sheet; no-op on desktop
+}
+function hideStylePanel(){
+  document.getElementById("emptyPanel").style.display = "block";
+  document.getElementById("stylePanel").style.display = "none";
+  syncSelectionChrome();
+  closeSheet("panel");
+}
+function refreshPanelFields(){
+  if (!selectedEl) return;
+  const el = selectedEl, st = el.style || (el.style = {});
+  document.getElementById("p_binding").value = el.binding || "";
+  document.getElementById("p_content").value = el.content || "";
+  document.getElementById("p_fontSize").value = st.fontSize || 12;
+  document.getElementById("p_bold").classList.toggle("on", !!st.bold);
+  document.getElementById("p_italic").classList.toggle("on", !!st.italic);
+  document.getElementById("p_underline").classList.toggle("on", !!st.underline);
+  document.getElementById("p_align").value = st.align || "left";
+  document.getElementById("p_fontColor").value = st.fontColor || "#000000";
+  document.getElementById("p_bg").value = st.bg || "#ffffff";
+  document.getElementById("p_x").value = el.x; document.getElementById("p_y").value = el.y;
+  document.getElementById("p_w").value = el.w; document.getElementById("p_h").value = el.h;
+  /* rotation was already part of the element schema (onModified() writes
+     it from a rotate-handle drag); this exposes the existing field
+     numerically rather than adding anything new to the schema. */
+  const rot = document.getElementById("p_rotation");
+  if (rot) rot.value = el.rotation || 0;
+  syncSelectionChrome();
+}
+
+function activeFabricObject(){ return canvas.getActiveObject(); }
+
+function wireStylePanel(){
+  const bind = (id, fn) => document.getElementById(id).addEventListener("input", e=>{ if (isLocked()) return; fn(e); });
+  bind("p_binding", e=>{ if(!selectedEl) return; selectedEl.binding = e.target.value || null; markDirty(); });
+  bind("p_content", e=>{
+    if (!selectedEl) return; selectedEl.content = e.target.value;
+    const o = activeFabricObject(); if (o && o.type==="textbox"){ o.set("text", e.target.value); canvas.requestRenderAll(); }
+    markDirty();
+  });
+  bind("p_fontSize", e=>{
+    if (!selectedEl) return; selectedEl.style.fontSize = +e.target.value;
+    const o = activeFabricObject(); if (o && o.set) { o.set("fontSize", +e.target.value); canvas.requestRenderAll(); }
+    markDirty();
+  });
+  bind("p_align", e=>{
+    if (!selectedEl) return; selectedEl.style.align = e.target.value;
+    const o = activeFabricObject(); if (o && o.set) { o.set("textAlign", e.target.value); canvas.requestRenderAll(); }
+    markDirty();
+  });
+  bind("p_fontColor", e=>{
+    if (!selectedEl) return; selectedEl.style.fontColor = e.target.value;
+    const o = activeFabricObject(); if (o && o.set) { o.set("fill", e.target.value); canvas.requestRenderAll(); }
+    markDirty();
+  });
+  bind("p_bg", e=>{
+    if (!selectedEl) return; selectedEl.style.bg = e.target.value;
+    const o = activeFabricObject();
+    if (o && o.type === "rect") { o.set("fill", e.target.value); canvas.requestRenderAll(); }
+    markDirty();
+  });
+  ["p_x","p_y","p_w","p_h"].forEach(id=>bind(id, ()=>{
+    if (!selectedEl) return;
+    selectedEl.x = +document.getElementById("p_x").value;
+    selectedEl.y = +document.getElementById("p_y").value;
+    selectedEl.w = +document.getElementById("p_w").value;
+    selectedEl.h = +document.getElementById("p_h").value;
+    const o = activeFabricObject();
+    if (o) o.set({ left:px(selectedEl.x), top:px(selectedEl.y), width:px(selectedEl.w), height:px(selectedEl.h), scaleX:1, scaleY:1 });
+    canvas.requestRenderAll();
+    markDirty();
+  }));
+  ["bold","italic","underline"].forEach(k=>{
+    document.getElementById("p_"+k).addEventListener("click", ()=>{
+      if (isLocked() || !selectedEl) return;
+      selectedEl.style[k] = !selectedEl.style[k];
+      document.getElementById("p_"+k).classList.toggle("on", selectedEl.style[k]);
+      const o = activeFabricObject();
+      if (o && o.set){
+        if (k==="bold") o.set("fontWeight", selectedEl.style.bold?"bold":"normal");
+        if (k==="italic") o.set("fontStyle", selectedEl.style.italic?"italic":"normal");
+        if (k==="underline") o.set("underline", !!selectedEl.style.underline);
+        canvas.requestRenderAll();
+      }
+      markDirty();
+    });
+  });
+  document.getElementById("p_delete").addEventListener("click", ()=>{
+    if (isLocked()) return;
+    const o = activeFabricObject(); if (!o) return;
+    /* BUGFIX (pre-existing, data integrity): the element must be captured
+       BEFORE canvas.remove(). Removing the active object makes Fabric fire
+       selection:cleared -> onDeselect(), which sets selectedEl = null; the
+       filter below then compared every element against null, matched
+       nothing, and left the deleted element in template.elements. The
+       result was a shape that vanished from the canvas but was still
+       written to DB.templates on the next Save Draft and reappeared on
+       reload. Same delete semantics as before, just against a captured
+       reference (and falling back to the fabric object's own .data, which
+       is the very same schema object elementToFabric() attached). */
+    const doomed = selectedEl || o.data;
+    canvas.remove(o);
+    template.elements = template.elements.filter(e=>e!==doomed);
+    selectedEl = null; hideStylePanel(); markDirty();
+  });
+}
+
+function addElement(type){
+  if (isLocked()) return; // palette buttons are disabled while locked, but guard the function itself too
+  const el = {
+    id: "el_" + Math.random().toString(36).slice(2,8), type,
+    x: 10, y: 10, w: type==="text"?40:20, h: type==="text"?8:20, rotation:0, z:(template.elements.length+1),
+    style: type==="text" ? { fontFamily:"Segoe UI", fontSize:12, fontColor:"#000000", align:"left" } : { bg:"#ffffffcc" },
+    content: type==="text" ? "New text" : null, binding:null, locked:false
+  };
+  template.elements.push(el);
+  const obj = elementToFabric(el);
+  canvas.add(obj); canvas.setActiveObject(obj); onSelect({selected:[obj]});
+  markDirty();
+}
+
+function wirePalette(){
+  document.querySelectorAll("#palette button[data-add]").forEach(btn=>{
+    btn.addEventListener("click", ()=> addElement(btn.dataset.add));
+  });
+}
+
+let dirty = false;
+function markDirty(){ dirty = true; setSaveStatus("Unsaved changes", "dirty"); }
+
+function wireTopbar(){
+  document.getElementById("tplName").addEventListener("input", e=>{ if (isLocked()) return; template.name = e.target.value; markDirty(); });
+  document.getElementById("orientationSel").addEventListener("change", e=>{
+    if (isLocked()) return; // orientation is pre-lock only, §4
+    template.orientation = e.target.value;
+    /* Unchanged behavior: a full reload is still the simplest correct way to
+       re-lay-out the canvas at the new page dims. The only addition is
+       persisting first when there is a saved row to persist into, so the
+       reload cannot silently discard the orientation the user just picked
+       (the old code relied on the beforeunload prompt for that). */
+    (async () => {
+      /* Persist before reloading so the reload cannot discard the
+         orientation just chosen, then reload at the template's real id
+         (see reloadDesigner()). For a template that has never been saved
+         there is nothing to reload into, so it stays in memory and only
+         the canvas is rebuilt. */
+      try{
+        if (DB.templates.some(t=>t.id===template.id)) { await persistTemplate(); dirty = false; reloadDesigner(); return; }
+      }catch(err){}
+      // Never-saved draft: re-lay-out in place, keeping the user's elements.
+      rebuildCanvasInPlace();
+    })();
+  });
+  document.getElementById("saveDraftBtn").addEventListener("click", saveDraft);
+  document.getElementById("saveVersionBtn").addEventListener("click", saveVersion);
+  document.getElementById("printPreviewBtn").addEventListener("click", printPreview);
+  document.getElementById("versionsBtn").addEventListener("click", openVersionsPanel);
+  document.getElementById("lockBtn").addEventListener("click", promptLock);
+  document.getElementById("unlockBtn").addEventListener("click", promptUnlock);
+  document.getElementById("duplicateBtn").addEventListener("click", promptDuplicate);
+  document.getElementById("setDefaultBtn").addEventListener("click", promptSetDefault);
+}
+
+/* Phase 7 (§7 Export) -- reuses the exact window.print()+@media print
+   pattern index-2.html's own doc pages already use
+   (printOneCard/printClassCards/printReportCard/printTranscript/
+   printCertificate), brought to the one page that didn't have it yet:
+   the designer itself, so a template author can proof a draft -- locked
+   or not, saved or not -- before it's ever used on a real student
+   record. Renders the *live* in-memory
+   `template` object (whatever's currently on the canvas) against
+   buildPreviewRenderData()'s synthetic data (temis-shared.js) -- never
+   a real DB.students row, since the designer has no session-scoped
+   student to borrow and proofing a layout shouldn't require one. Uses
+   the same renderFromSchema() every real §6.4 seam calls, so what
+   prints here is exactly what would print once this template is
+   locked and set default -- not a second, divergent preview path. */
+function printPreview(){
+  const data = buildPreviewRenderData(docType, school);
+  document.getElementById("printarea").innerHTML = renderFromSchema(template, data);
+  window.print();
+}
+
+/* Shared write path for every action that persists `template` into
+   DB.templates (draft save, lock, unlock, version restore). Centralized
+   here (Phase 3) rather than duplicated per action, so "is this template
+   new" and the actual DB.templates splice logic only exist once. Does
+   NOT touch DB.templateVersions -- callers that need a version row
+   (saveVersion, and nothing else) push to DB.templateVersions themselves
+   before/after calling this, per §4's explicit distinction between an
+   ordinary save and an explicit "Save Version". */
+async function persistTemplate(){
+  const isNew = !DB.templates.some(t=>t.id===template.id);
+  template.updatedAt = new Date().toISOString();
+  if (isNew) DB.templates.push(template);
+  else DB.templates = DB.templates.map(t=>t.id===template.id ? template : t);
+  const ok = await saveTemplatesToSharedDB(DB.templates, DB.templateVersions);
+  return { ok, isNew };
+}
+
+async function saveDraft(){
+  if (template.status === "locked") return; // guard against a stray call; UI already hides this button when locked
+  const { ok, isNew } = await persistTemplate();
+  if (!ok){ setSaveStatus("Save failed \u2014 storage unavailable", "error"); return; }
+  if (isNew) await sharedAudit(session, "TEMPLATE_CREATED", (school&&school.name||schoolId) + " · " + docType + " · " + template.name);
+
+  dirty = false;
+  const stamp = new Date().toLocaleTimeString();
+  setSaveStatus("Saved as draft \u00b7 " + stamp, "saved");
+}
+
+/* =================================================================
+   Phase 3 -- Lock, versioning, audit (CHANGELOG §7)
+   ================================================================= */
+
+function isLocked(){ return template.status === "locked"; }
+
+/* Enables/disables every editing surface based on template.status, and
+   swaps which topbar buttons are visible. Called after boot() and after
+   any status change, so the UI can never show "Save draft" on a locked
+   template or vice versa. */
+function refreshLockUI(){
+  const locked = isLocked();
+  document.getElementById("lockBadge").style.display = locked ? "inline-block" : "none";
+  document.getElementById("lockBtn").style.display = locked ? "none" : "inline-block";
+  document.getElementById("unlockBtn").style.display = locked ? "inline-block" : "none";
+  document.getElementById("saveDraftBtn").style.display = locked ? "none" : "inline-block";
+  document.getElementById("saveVersionBtn").style.display = locked ? "none" : "inline-block";
+  document.getElementById("orientationSel").disabled = locked;
+  document.getElementById("tplName").disabled = locked;
+  document.querySelectorAll("#palette button.tool").forEach(b=>{ b.disabled = locked; });
+  if (canvas){
+    canvas.selection = !locked;
+    canvas.forEachObject(o=>{ o.selectable = !locked; o.evented = !locked; });
+    canvas.discardActiveObject();
+    canvas.requestRenderAll();
+  }
+  if (locked) hideStylePanel();
+  syncEditorChrome();   // mirror lock state onto the mobile bar / FAB / sheets
+}
+
+function openModal(html){
+  document.getElementById("modalContent").innerHTML = html;
+  document.getElementById("modalOverlay").style.display = "flex";
+}
+function closeModal(){ document.getElementById("modalOverlay").style.display = "none"; }
+
+/* ---- Save Version: appends an immutable DB.templateVersions snapshot,
+   distinct from the ordinary draft autosave per §6.3. Bumps
+   template.version, matching the §4 schema comment ("bumped on every
+   explicit Save Version"). ---- */
+async function saveVersion(){
+  if (isLocked()) return;
+  /* Was window.prompt(). Replaced with the page's own Material dialog so
+     the flow matches every other confirmation here, with deliberately
+     IDENTICAL semantics: dismissing the dialog yields "" and the version
+     is still saved, exactly as a cancelled prompt() did. */
+  const note = (await askText({
+    title: "Save a new version",
+    body: "This appends an immutable snapshot to the version history and bumps the template to v" + ((template.version||1)+1) + ".",
+    label: "Optional note (shown in the version list)",
+    placeholder: "e.g. moved the crest, larger student name",
+    confirm: "Save version"
+  }) || "").trim();
+  template.version = (template.version || 1) + 1;
+  const { ok } = await persistTemplate();
+  if (!ok){ setSaveStatus("Save failed \u2014 storage unavailable", "error"); return; }
+
+  const versionRow = {
+    id: "TPLV_" + Math.random().toString(36).slice(2,9),
+    templateId: template.id,
+    version: template.version,
+    snapshot: {
+      elements: JSON.parse(JSON.stringify(template.elements||[])),
+      theme: JSON.parse(JSON.stringify(template.theme||{})),
+      background: JSON.parse(JSON.stringify(template.background||{})),
+      orientation: template.orientation,
+      pageSize: template.pageSize
+    },
+    savedBy: { user: session.user, role: session.role },
+    savedAt: new Date().toISOString(),
+    note
+  };
+  DB.templateVersions.push(versionRow);
+  await saveTemplatesToSharedDB(DB.templates, DB.templateVersions);
+  await sharedAudit(session, "TEMPLATE_SAVED_VERSION",
+    (school&&school.name||schoolId) + " · " + docType + " · " + template.name + " · v" + template.version + (note ? " · " + note : ""));
+
+  dirty = false;
+  setSaveStatus("Saved as version " + template.version + " \u00b7 " + new Date().toLocaleTimeString(), "saved");
+}
+
+/* ---- Version list + restore ---- */
+function openVersionsPanel(){
+  const versions = (DB.templateVersions||[]).filter(v=>v.templateId===template.id).sort((a,b)=>b.version-a.version);
+  const rows = versions.length ? versions.map(v=>`
+    <div class="verRow">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <b>v${v.version}</b>
+        <span style="font-size:11px;color:var(--muted)">${new Date(v.savedAt).toLocaleString()}</span>
+      </div>
+      <div style="font-size:11.5px;color:var(--muted);margin:4px 0">${v.savedBy ? escSchema(v.savedBy.user) + " (" + escSchema(headTitle(v.savedBy.role, school && school.ownership)) + ")" : "unknown"}</div>
+      ${v.note ? `<div style="font-size:12px">${escSchema(v.note)}</div>` : ""}
+      <button data-restore="${v.id}" ${isLocked() ? "disabled" : ""}>${isLocked() ? "Unlock to restore" : "Restore this version"}</button>
+    </div>`).join("")
+    : `<p style="color:var(--muted)">No saved versions yet. Use <b>Save version</b> to create the first one.</p>`;
+  openModal(`<h3>Version history — ${escSchema(template.name)}</h3>${rows}<div style="text-align:right;margin-top:4px"><button id="modalClose">Close</button></div>`);
+  document.getElementById("modalClose").addEventListener("click", closeModal);
+  document.querySelectorAll("[data-restore]").forEach(btn=>{
+    btn.addEventListener("click", ()=> restoreVersion(btn.dataset.restore));
+  });
+}
+async function restoreVersion(versionId){
+  if (isLocked()) return; // unlock first -- restoring into a locked template would silently defeat the lock
+  const v = (DB.templateVersions||[]).find(x=>x.id===versionId);
+  if (!v) return;
+  if (!(await askConfirm({
+        title: "Restore v" + v.version + "?",
+        body: "This replaces the current draft's layout with that saved version. Any unsaved changes on the canvas right now will be lost.",
+        confirm: "Restore v" + v.version,
+        danger: true
+      }))) return;
+
+  template.elements = JSON.parse(JSON.stringify(v.snapshot.elements||[]));
+  template.theme = JSON.parse(JSON.stringify(v.snapshot.theme||template.theme));
+  template.background = JSON.parse(JSON.stringify(v.snapshot.background||template.background));
+  template.orientation = v.snapshot.orientation || template.orientation;
+  template.pageSize = v.snapshot.pageSize || template.pageSize;
+  await persistTemplate();
+  await sharedAudit(session, "TEMPLATE_VERSION_RESTORED",
+    (school&&school.name||schoolId) + " · " + docType + " · " + template.name + " · restored v" + v.version);
+  closeModal();
+  // Same pattern the orientation toggle uses; reloadDesigner() only adds
+  // "come back to THIS template", never a different code path.
+  reloadDesigner();
+}
+
+/* ---- Lock ---- exact confirmation copy from CHANGELOG §6.3, unchanged. */
+function promptLock(){
+  if (isLocked()) return;
+  openModal(`
+    <h3>Lock this template?</h3>
+    <p>After locking this template, it becomes the official template used for all newly generated documents. You can unlock it later if you have the required permission.</p>
+    <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:14px">
+      <button id="modalCancel">Cancel</button>
+      <button id="modalConfirmLock" class="primary">Lock template</button>
+    </div>`);
+  document.getElementById("modalCancel").addEventListener("click", closeModal);
+  document.getElementById("modalConfirmLock").addEventListener("click", confirmLock);
+}
+async function confirmLock(){
+  // Persist whatever's on the canvas first so nothing unsaved is lost the moment this locks.
+  await persistTemplate();
+  template.status = "locked";
+  template.lockedBy = { user: session.user, role: session.role };
+  template.lockedAt = new Date().toISOString();
+  await persistTemplate();
+  // Human-readable part says "Gwani"/"Sheikh" where applicable (headTitle(),
+  // temis-shared.js); the raw role is never lost from the audit trail --
+  // sharedAudit()'s own `actor` field is built from session.role directly.
+  const lockedByLabel = headTitle(session.role, school && school.ownership) + " " + session.user;
+  await sharedAudit(session, "TEMPLATE_LOCKED",
+    (school&&school.name||schoolId) + " · " + docType + " · " + template.name + " · v" + template.version + " · locked by " + lockedByLabel);
+  closeModal();
+  // §6.3: on confirm, navigate back to TEMIS at the page for this docType.
+  location.href = "index.html#/" + (DOCTYPE_ROUTE[docType] || "dashboard");
+}
+
+/* ---- Unlock ---- normal path (DIRECTOR / permitted PRINCIPAL, already
+   gated into this page by canEditTemplates()) vs. ADMIN emergency
+   override, which per §5 must never be silent -- it always requires and
+   records a reason. */
+function promptUnlock(){
+  if (!isLocked()) return;
+  if (session.role === "ADMIN"){
+    // Placeholder example uses this school's own head title (Director /
+    // Principal / Gwani / Sheikh, headTitle() in temis-shared.js) rather
+    // than a hardcoded "Principal" -- it's only ever illustrative copy,
+    // never a permission check, so it's fine for it to say "Gwani Bello"
+    // on an Almajiri school's template.
+    const exampleTitle = headTitle("PRINCIPAL", school && school.ownership);
+    openModal(`
+      <h3>Unlock as ADMIN (emergency override)</h3>
+      <p>This bypasses the normal DIRECTOR/PRINCIPAL unlock path. It must be justified -- the reason below is recorded in the audit log and is never silent.</p>
+      <label style="display:block;font-size:11.5px;color:var(--muted);margin:8px 0 3px">Who requested this, and why</label>
+      <input id="overrideReason" placeholder="${escAttr('e.g. requested by ' + exampleTitle + ' Bello, wrong logo needs correcting before Monday assembly')}">
+      <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:14px">
+        <button id="modalCancel">Cancel</button>
+        <button id="modalConfirmUnlock" class="primary">Unlock (override)</button>
+      </div>`);
+    document.getElementById("modalCancel").addEventListener("click", closeModal);
+    document.getElementById("modalConfirmUnlock").addEventListener("click", ()=>{
+      const reason = document.getElementById("overrideReason").value.trim();
+      if (!reason){ toast("A reason is required for an admin override unlock.", "warn"); document.getElementById("overrideReason").focus(); return; }
+      confirmUnlock(true, reason);
+    });
+    return;
+  }
+  openModal(`
+    <h3>Unlock this template?</h3>
+    <p>This template is currently locked and is the official template used for newly generated documents. Unlocking lets you edit it again -- until it's locked again, document generation falls back to today's default rendering for this doc type.</p>
+    <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:14px">
+      <button id="modalCancel">Cancel</button>
+      <button id="modalConfirmUnlock" class="primary">Unlock template</button>
+    </div>`);
+  document.getElementById("modalCancel").addEventListener("click", closeModal);
+  document.getElementById("modalConfirmUnlock").addEventListener("click", ()=> confirmUnlock(false));
+}
+async function confirmUnlock(isAdminOverride, reason){
+  template.status = "draft";
+  template.lockedBy = null; template.lockedAt = null;
+  await persistTemplate();
+  // Human-readable part says "Gwani"/"Sheikh" where applicable (headTitle(),
+  // temis-shared.js); the raw role is never lost from the audit trail --
+  // sharedAudit()'s own `actor` field is built from session.role directly.
+  const who = session.user + " (" + headTitle(session.role, school && school.ownership) + ")";
+  if (isAdminOverride){
+    await sharedAudit(session, "TEMPLATE_UNLOCKED_ADMIN_OVERRIDE",
+      who + " · " + (school&&school.name||schoolId) + " · " + docType + " · " + template.name + " · reason: " + reason);
+  } else {
+    await sharedAudit(session, "TEMPLATE_UNLOCKED",
+      who + " · " + (school&&school.name||schoolId) + " · " + docType + " · " + template.name);
+  }
+  closeModal();
+  refreshLockUI();
+  refreshDefaultUI();
+  setSaveStatus("Unlocked \u00b7 " + new Date().toLocaleTimeString(), "saved");
+}
+
+/* =================================================================
+   Phase 4 -- Duplicate + default templates (CHANGELOG §7, §9)
+   ================================================================= */
+
+/* Only meaningful once the template has an actual row to copy --
+   duplicating a still-unsaved "new" draft would just reproduce the
+   same blank/starter state a second time, so this is disabled until
+   the current template exists in DB.templates (i.e. has been through
+   at least one Save Draft, Lock, etc.). */
+function existsInDB(){ return DB.templates.some(t=>t.id===template.id); }
+
+function promptDuplicate(){
+  if (!existsInDB()){
+    toast("Save this template at least once (Save draft, or lock it) before duplicating it.", "warn");
+    return;
+  }
+  openModal(`
+    <h3>Duplicate this template?</h3>
+    <p>Creates a new, independent draft copy named "${escSchema(template.name)} (copy)" that you can edit without affecting this one. ${isLocked() ? "The original stays locked and unaffected." : ""}</p>
+    <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:14px">
+      <button id="modalCancel">Cancel</button>
+      <button id="modalConfirmDup" class="primary">Duplicate</button>
+    </div>`);
+  document.getElementById("modalCancel").addEventListener("click", closeModal);
+  document.getElementById("modalConfirmDup").addEventListener("click", confirmDuplicate);
+}
+async function confirmDuplicate(){
+  // Persist whatever's on the canvas first so the copy reflects the
+  // latest draft state, not a stale in-memory one -- same reasoning as
+  // confirmLock()'s persist-before-mutate step.
+  if (!isLocked()) await persistTemplate();
+  const copy = cloneTemplateForSchool(template, schoolId);
+  DB.templates.push(copy);
+  await saveTemplatesToSharedDB(DB.templates, DB.templateVersions);
+  await sharedAudit(session, "TEMPLATE_DUPLICATED",
+    (school&&school.name||schoolId) + " \u00b7 " + docType + " \u00b7 \"" + template.name + "\" \u2192 \"" + copy.name + "\"");
+  closeModal();
+  // Open the new copy directly, same pattern as confirmLock()'s
+  // navigate-away-on-confirm -- a duplicate the user can't immediately
+  // see/edit isn't a finished action.
+  location.href = "template-designer.html?doc=" + encodeURIComponent(docType) + "&school=" + encodeURIComponent(schoolId) + "&template=" + encodeURIComponent(copy.id);
+}
+
+/* Only a locked template is eligible to become the live default per
+   ADR-2 ("its status is locked AND it's flagged isDefaultForDocType") --
+   flagging a draft as default would be meaningless since document
+   generation would never pick it up anyway, and would just invite the
+   confusing state of a "default" that silently isn't live. */
+function promptSetDefault(){
+  if (!isLocked() || template.isDefaultForDocType) return;
+  const currentDefault = DB.templates.find(t=>t.schoolId===schoolId && t.docType===docType && t.isDefaultForDocType && t.id!==template.id);
+  openModal(`
+    <h3>Set as default template?</h3>
+    <p>This becomes the official ${escSchema(DOCTYPE_LABEL[docType]||docType)} template used for all newly generated documents at ${escSchema(school&&school.name||schoolId)}.
+    ${currentDefault ? `"${escSchema(currentDefault.name)}" is currently the default and will stop being used.` : "No other template is currently set as default for this document type."}</p>
+    <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:14px">
+      <button id="modalCancel">Cancel</button>
+      <button id="modalConfirmDefault" class="primary">Set as default</button>
+    </div>`);
+  document.getElementById("modalCancel").addEventListener("click", closeModal);
+  document.getElementById("modalConfirmDefault").addEventListener("click", ()=>confirmSetDefault(currentDefault));
+}
+async function confirmSetDefault(previousDefault){
+  // Only one isDefaultForDocType:true per schoolId+docType, per §4 --
+  // clear every other match before setting this one, not just the one
+  // `previousDefault` happened to find, in case data ever drifted to
+  // have more than one (defense in depth, same spirit as isLocked()
+  // being re-checked at every mutation point rather than trusted once).
+  DB.templates.forEach(t=>{
+    if (t.schoolId===schoolId && t.docType===docType && t.id!==template.id) t.isDefaultForDocType = false;
+  });
+  template.isDefaultForDocType = true;
+  await persistTemplate();
+  await sharedAudit(session, "TEMPLATE_SET_DEFAULT",
+    (school&&school.name||schoolId) + " \u00b7 " + docType + " \u00b7 \"" + template.name + "\" is now default" +
+    (previousDefault ? " (replacing \"" + previousDefault.name + "\")" : ""));
+  closeModal();
+  refreshDefaultUI();
+  setSaveStatus("Set as default \u00b7 " + new Date().toLocaleTimeString(), "saved");
+}
+
+/* Swaps the Set-default button for a plain "already default" badge,
+   same "don't offer an action that wouldn't do anything" pattern
+   refreshLockUI() already uses for locked-state buttons. */
+function refreshDefaultUI(){
+  const eligible = isLocked();
+  document.getElementById("setDefaultBtn").style.display = (eligible && !template.isDefaultForDocType) ? "inline-block" : "none";
+  document.getElementById("defaultBadge").style.display = (eligible && template.isDefaultForDocType) ? "inline-block" : "none";
+}
+
+/* Same contract as before (#zoomIn / #zoomOut / #zoomLabel scaling
+   #canvasWrap via a CSS transform, clamped 0.3x-2x) plus fit-to-screen,
+   100%, centre, grid toggle and pinch-zoom. applyZoom() is hoisted to
+   module scope so the pinch handler and fitToScreen() reuse the one
+   implementation instead of a second, divergent one. */
+function applyZoom(){
+  const wrap = document.getElementById("canvasWrap");
+  if (wrap) wrap.style.transform = "scale(" + zoom + ")";
+  const label = document.getElementById("zoomLabel");
+  if (label) label.textContent = Math.round(zoom*100) + "%";
+  syncCanvasWrapSpacing();
+}
+function setZoom(z){ zoom = Math.min(2, Math.max(0.3, z)); applyZoom(); }
+function fitToScreen(){
+  const area = document.getElementById("canvasArea");
+  const wrap = document.getElementById("canvasWrap");
+  if (!area || !wrap || !canvas) return;
+  const padding = window.innerWidth <= 900 ? 28 : 72;
+  const availW = Math.max(80, area.clientWidth  - padding);
+  const availH = Math.max(80, area.clientHeight - padding);
+  setZoom(Math.min(availW / canvas.getWidth(), availH / canvas.getHeight(), 2));
+  centerCanvasView();
+}
+function centerCanvasView(){
+  const area = document.getElementById("canvasArea");
+  if (!area) return;
+  area.scrollLeft = Math.max(0, (area.scrollWidth - area.clientWidth) / 2);
+  area.scrollTop  = 0;
+}
+
+/* BUGFIX (pre-existing): both the orientation toggle and Version Restore
+   re-lay-out the canvas with location.reload(). That is still the simplest
+   correct approach -- but a plain reload re-runs boot() against the
+   ORIGINAL query string. When the designer was opened with template=new
+   (the normal path for a template created in this session), boot() then
+   took the "new template" branch again and built a fresh blank draft:
+   the orientation change and the just-restored version were both written
+   to the shared DB correctly, yet the editor came back empty and pointing
+   at a different template id, so the next Save Draft wrote a SECOND row.
+   Fixed by reloading the designer at the template's real id once it has
+   one, which is exactly the URL Duplicate already navigates to. Behavior
+   is otherwise identical -- same full re-boot, same re-layout. */
+function reloadDesigner(){
+  try{
+    if (template && template.id && DB && DB.templates && DB.templates.some(t=>t.id===template.id)){
+      const url = new URL(location.href);
+      url.searchParams.set("template", template.id);
+      if (url.href !== location.href){ location.replace(url.href); return; }
+    }
+  }catch(e){}
+  location.reload();
+}
+
+/* Rebuilds the Fabric canvas from the current in-memory schema without a
+   page reload. Used only for the never-been-saved case above, where a
+   reload would have nothing to load. Disposes the old Fabric instance
+   first so listeners are not registered twice. */
+function rebuildCanvasInPlace(){
+  try{
+    const wrap = document.getElementById("canvasWrap");
+    if (canvas){ canvas.dispose(); }
+    const old = document.getElementById("fcanvas");
+    const fresh = document.createElement("canvas");
+    fresh.id = "fcanvas";
+    old.replaceWith(fresh);
+    setupCanvas();
+    refreshLockUI();
+    syncEditorChrome();
+    fitToScreen();
+  }catch(e){ location.reload(); }
+}
+
+function wireZoom(){
+  document.getElementById("zoomIn").addEventListener("click", ()=> setZoom(zoom + 0.1));
+  document.getElementById("zoomOut").addEventListener("click", ()=> setZoom(zoom - 0.1));
+  const on = (id, fn) => { const el = document.getElementById(id); if (el) el.addEventListener("click", fn); };
+  on("zoomFit",   fitToScreen);
+  on("zoomReset", ()=>{ setZoom(1); centerCanvasView(); });
+  on("zoomCenter", centerCanvasView);
+  on("gridToggle", toggleGrid);
+  on("mFit", fitToScreen);
+  let resizeTimer = null;
+  window.addEventListener("resize", ()=>{
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(()=>{ syncCanvasWrapSpacing(); syncEditorChrome(); }, 150);
+  });
+  applyZoom();
+}
+
+// Warn before navigating away with unsaved changes.
+window.addEventListener("beforeunload", e=>{ if (dirty){ e.preventDefault(); e.returnValue=""; } });
+
+boot();
+</script>
+</body>
+</html>

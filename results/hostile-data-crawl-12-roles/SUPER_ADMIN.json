@@ -1,0 +1,1089 @@
+{
+  "summary": {
+    "total": 149,
+    "pass": 149,
+    "fail": 0,
+    "byArea": {
+      "crawl-hostile": {
+        "pass": 149,
+        "fail": 0
+      }
+    }
+  },
+  "results": [
+    {
+      "area": "crawl-hostile",
+      "name": "SUPER_ADMIN #/dashboard: no injected script ran on render",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "SUPER_ADMIN #/dashboard: hostile data did not execute script (window.__xss===0)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "SUPER_ADMIN #/dashboard: every rendered on* handler compiles",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "SUPER_ADMIN #/dashboard: every handler calls only defined functions",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "SUPER_ADMIN #/dashboard: no malformed attribute names (broken quoting)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "SUPER_ADMIN #/nationalAdmin: no injected script ran on render",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "SUPER_ADMIN #/nationalAdmin: hostile data did not execute script (window.__xss===0)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "SUPER_ADMIN #/nationalAdmin: every rendered on* handler compiles",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "SUPER_ADMIN #/nationalAdmin: every handler calls only defined functions",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "SUPER_ADMIN #/nationalAdmin: no malformed attribute names (broken quoting)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "SUPER_ADMIN #/stateDashboard: no injected script ran on render",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "SUPER_ADMIN #/stateDashboard: hostile data did not execute script (window.__xss===0)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "SUPER_ADMIN #/stateDashboard: every rendered on* handler compiles",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "SUPER_ADMIN #/stateDashboard: every handler calls only defined functions",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "SUPER_ADMIN #/stateDashboard: no malformed attribute names (broken quoting)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "SUPER_ADMIN #/schools: no injected script ran on render",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "SUPER_ADMIN #/schools: hostile data did not execute script (window.__xss===0)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "SUPER_ADMIN #/schools: every rendered on* handler compiles",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "SUPER_ADMIN #/schools: every handler calls only defined functions",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "SUPER_ADMIN #/schools: no malformed attribute names (broken quoting)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "SUPER_ADMIN #/students: no injected script ran on render",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "SUPER_ADMIN #/students: hostile data did not execute script (window.__xss===0)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "SUPER_ADMIN #/students: every rendered on* handler compiles",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "SUPER_ADMIN #/students: every handler calls only defined functions",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "SUPER_ADMIN #/students: no malformed attribute names (broken quoting)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "SUPER_ADMIN #/teachers: no injected script ran on render",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "SUPER_ADMIN #/teachers: hostile data did not execute script (window.__xss===0)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "SUPER_ADMIN #/teachers: every rendered on* handler compiles",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "SUPER_ADMIN #/teachers: every handler calls only defined functions",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "SUPER_ADMIN #/teachers: no malformed attribute names (broken quoting)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "SUPER_ADMIN #/subjects: no injected script ran on render",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "SUPER_ADMIN #/subjects: hostile data did not execute script (window.__xss===0)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "SUPER_ADMIN #/subjects: every rendered on* handler compiles",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "SUPER_ADMIN #/subjects: every handler calls only defined functions",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "SUPER_ADMIN #/subjects: no malformed attribute names (broken quoting)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "SUPER_ADMIN #/academicSessions: no injected script ran on render",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "SUPER_ADMIN #/academicSessions: hostile data did not execute script (window.__xss===0)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "SUPER_ADMIN #/academicSessions: every rendered on* handler compiles",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "SUPER_ADMIN #/academicSessions: every handler calls only defined functions",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "SUPER_ADMIN #/academicSessions: no malformed attribute names (broken quoting)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "SUPER_ADMIN #/idCards: no injected script ran on render",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "SUPER_ADMIN #/idCards: hostile data did not execute script (window.__xss===0)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "SUPER_ADMIN #/idCards: every rendered on* handler compiles",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "SUPER_ADMIN #/idCards: every handler calls only defined functions",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "SUPER_ADMIN #/idCards: no malformed attribute names (broken quoting)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "SUPER_ADMIN #/idCards: link \"template-designer.html?doc=idCard&school=null\" resolves",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "SUPER_ADMIN #/staffIdCards: no injected script ran on render",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "SUPER_ADMIN #/staffIdCards: hostile data did not execute script (window.__xss===0)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "SUPER_ADMIN #/staffIdCards: every rendered on* handler compiles",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "SUPER_ADMIN #/staffIdCards: every handler calls only defined functions",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "SUPER_ADMIN #/staffIdCards: no malformed attribute names (broken quoting)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "SUPER_ADMIN #/staffIdCards: link \"template-designer.html?doc=staffIdCard&school=null\" resolves",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "SUPER_ADMIN #/examSlips: no injected script ran on render",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "SUPER_ADMIN #/examSlips: hostile data did not execute script (window.__xss===0)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "SUPER_ADMIN #/examSlips: every rendered on* handler compiles",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "SUPER_ADMIN #/examSlips: every handler calls only defined functions",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "SUPER_ADMIN #/examSlips: no malformed attribute names (broken quoting)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "SUPER_ADMIN #/examSlips: link \"template-designer.html?doc=examSlip&school=null\" resolves",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "SUPER_ADMIN #/attendance: no injected script ran on render",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "SUPER_ADMIN #/attendance: hostile data did not execute script (window.__xss===0)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "SUPER_ADMIN #/attendance: every rendered on* handler compiles",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "SUPER_ADMIN #/attendance: every handler calls only defined functions",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "SUPER_ADMIN #/attendance: no malformed attribute names (broken quoting)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "SUPER_ADMIN #/academicRecord: no injected script ran on render",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "SUPER_ADMIN #/academicRecord: hostile data did not execute script (window.__xss===0)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "SUPER_ADMIN #/academicRecord: every rendered on* handler compiles",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "SUPER_ADMIN #/academicRecord: every handler calls only defined functions",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "SUPER_ADMIN #/academicRecord: no malformed attribute names (broken quoting)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "SUPER_ADMIN #/examOffice: no injected script ran on render",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "SUPER_ADMIN #/examOffice: hostile data did not execute script (window.__xss===0)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "SUPER_ADMIN #/examOffice: every rendered on* handler compiles",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "SUPER_ADMIN #/examOffice: every handler calls only defined functions",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "SUPER_ADMIN #/examOffice: no malformed attribute names (broken quoting)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "SUPER_ADMIN #/transfers: no injected script ran on render",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "SUPER_ADMIN #/transfers: hostile data did not execute script (window.__xss===0)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "SUPER_ADMIN #/transfers: every rendered on* handler compiles",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "SUPER_ADMIN #/transfers: every handler calls only defined functions",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "SUPER_ADMIN #/transfers: no malformed attribute names (broken quoting)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "SUPER_ADMIN #/inspections: no injected script ran on render",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "SUPER_ADMIN #/inspections: hostile data did not execute script (window.__xss===0)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "SUPER_ADMIN #/inspections: every rendered on* handler compiles",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "SUPER_ADMIN #/inspections: every handler calls only defined functions",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "SUPER_ADMIN #/inspections: no malformed attribute names (broken quoting)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "SUPER_ADMIN #/qaConsole: no injected script ran on render",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "SUPER_ADMIN #/qaConsole: hostile data did not execute script (window.__xss===0)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "SUPER_ADMIN #/qaConsole: every rendered on* handler compiles",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "SUPER_ADMIN #/qaConsole: every handler calls only defined functions",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "SUPER_ADMIN #/qaConsole: no malformed attribute names (broken quoting)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "SUPER_ADMIN #/accounts: no injected script ran on render",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "SUPER_ADMIN #/accounts: hostile data did not execute script (window.__xss===0)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "SUPER_ADMIN #/accounts: every rendered on* handler compiles",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "SUPER_ADMIN #/accounts: every handler calls only defined functions",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "SUPER_ADMIN #/accounts: no malformed attribute names (broken quoting)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "SUPER_ADMIN #/materials: no injected script ran on render",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "SUPER_ADMIN #/materials: hostile data did not execute script (window.__xss===0)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "SUPER_ADMIN #/materials: every rendered on* handler compiles",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "SUPER_ADMIN #/materials: every handler calls only defined functions",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "SUPER_ADMIN #/materials: no malformed attribute names (broken quoting)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "SUPER_ADMIN #/aiQuestions: no injected script ran on render",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "SUPER_ADMIN #/aiQuestions: hostile data did not execute script (window.__xss===0)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "SUPER_ADMIN #/aiQuestions: every rendered on* handler compiles",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "SUPER_ADMIN #/aiQuestions: every handler calls only defined functions",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "SUPER_ADMIN #/aiQuestions: no malformed attribute names (broken quoting)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "SUPER_ADMIN #/aiQuestions: link \"exam-editor.html\" resolves",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "SUPER_ADMIN #/questionBank: no injected script ran on render",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "SUPER_ADMIN #/questionBank: hostile data did not execute script (window.__xss===0)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "SUPER_ADMIN #/questionBank: every rendered on* handler compiles",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "SUPER_ADMIN #/questionBank: every handler calls only defined functions",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "SUPER_ADMIN #/questionBank: no malformed attribute names (broken quoting)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "SUPER_ADMIN #/subscriptions: no injected script ran on render",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "SUPER_ADMIN #/subscriptions: hostile data did not execute script (window.__xss===0)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "SUPER_ADMIN #/subscriptions: every rendered on* handler compiles",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "SUPER_ADMIN #/subscriptions: every handler calls only defined functions",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "SUPER_ADMIN #/subscriptions: no malformed attribute names (broken quoting)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "SUPER_ADMIN #/letterhead: no injected script ran on render",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "SUPER_ADMIN #/letterhead: hostile data did not execute script (window.__xss===0)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "SUPER_ADMIN #/letterhead: every rendered on* handler compiles",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "SUPER_ADMIN #/letterhead: every handler calls only defined functions",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "SUPER_ADMIN #/letterhead: no malformed attribute names (broken quoting)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "SUPER_ADMIN #/branding: no injected script ran on render",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "SUPER_ADMIN #/branding: hostile data did not execute script (window.__xss===0)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "SUPER_ADMIN #/branding: every rendered on* handler compiles",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "SUPER_ADMIN #/branding: every handler calls only defined functions",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "SUPER_ADMIN #/branding: no malformed attribute names (broken quoting)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "SUPER_ADMIN #/reports: no injected script ran on render",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "SUPER_ADMIN #/reports: hostile data did not execute script (window.__xss===0)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "SUPER_ADMIN #/reports: every rendered on* handler compiles",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "SUPER_ADMIN #/reports: every handler calls only defined functions",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "SUPER_ADMIN #/reports: no malformed attribute names (broken quoting)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "SUPER_ADMIN #/documents: no injected script ran on render",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "SUPER_ADMIN #/documents: hostile data did not execute script (window.__xss===0)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "SUPER_ADMIN #/documents: every rendered on* handler compiles",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "SUPER_ADMIN #/documents: every handler calls only defined functions",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "SUPER_ADMIN #/documents: no malformed attribute names (broken quoting)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "SUPER_ADMIN #/notifications: no injected script ran on render",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "SUPER_ADMIN #/notifications: hostile data did not execute script (window.__xss===0)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "SUPER_ADMIN #/notifications: every rendered on* handler compiles",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "SUPER_ADMIN #/notifications: every handler calls only defined functions",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "SUPER_ADMIN #/notifications: no malformed attribute names (broken quoting)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "SUPER_ADMIN #/audit: no injected script ran on render",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "SUPER_ADMIN #/audit: hostile data did not execute script (window.__xss===0)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "SUPER_ADMIN #/audit: every rendered on* handler compiles",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "SUPER_ADMIN #/audit: every handler calls only defined functions",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "SUPER_ADMIN #/audit: no malformed attribute names (broken quoting)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "SUPER_ADMIN #/maintenance: no injected script ran on render",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "SUPER_ADMIN #/maintenance: hostile data did not execute script (window.__xss===0)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "SUPER_ADMIN #/maintenance: every rendered on* handler compiles",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "SUPER_ADMIN #/maintenance: every handler calls only defined functions",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "SUPER_ADMIN #/maintenance: no malformed attribute names (broken quoting)",
+      "ok": true
+    }
+  ],
+  "findings": [
+    {
+      "area": "crawl-hostile",
+      "sev": "summary",
+      "title": "crawl SUPER_ADMIN #/dashboard",
+      "detail": "6 clicked, 0 skipped, 0 with errors",
+      "role": "SUPER_ADMIN",
+      "mod": "dashboard",
+      "clicked": 6,
+      "skipped": 0,
+      "errs": 0
+    },
+    {
+      "area": "crawl-hostile",
+      "sev": "summary",
+      "title": "crawl SUPER_ADMIN #/nationalAdmin",
+      "detail": "4 clicked, 0 skipped, 0 with errors",
+      "role": "SUPER_ADMIN",
+      "mod": "nationalAdmin",
+      "clicked": 4,
+      "skipped": 0,
+      "errs": 0
+    },
+    {
+      "area": "crawl-hostile",
+      "sev": "summary",
+      "title": "crawl SUPER_ADMIN #/stateDashboard",
+      "detail": "1 clicked, 0 skipped, 0 with errors",
+      "role": "SUPER_ADMIN",
+      "mod": "stateDashboard",
+      "clicked": 1,
+      "skipped": 0,
+      "errs": 0
+    },
+    {
+      "area": "crawl-hostile",
+      "sev": "summary",
+      "title": "crawl SUPER_ADMIN #/schools",
+      "detail": "9 clicked, 0 skipped, 0 with errors",
+      "role": "SUPER_ADMIN",
+      "mod": "schools",
+      "clicked": 9,
+      "skipped": 0,
+      "errs": 0
+    },
+    {
+      "area": "crawl-hostile",
+      "sev": "summary",
+      "title": "crawl SUPER_ADMIN #/students",
+      "detail": "24 clicked, 1 skipped, 0 with errors",
+      "role": "SUPER_ADMIN",
+      "mod": "students",
+      "clicked": 24,
+      "skipped": 1,
+      "errs": 0
+    },
+    {
+      "area": "crawl-hostile",
+      "sev": "summary",
+      "title": "crawl SUPER_ADMIN #/teachers",
+      "detail": "24 clicked, 0 skipped, 0 with errors",
+      "role": "SUPER_ADMIN",
+      "mod": "teachers",
+      "clicked": 24,
+      "skipped": 0,
+      "errs": 0
+    },
+    {
+      "area": "crawl-hostile",
+      "sev": "summary",
+      "title": "crawl SUPER_ADMIN #/subjects",
+      "detail": "1 clicked, 0 skipped, 0 with errors",
+      "role": "SUPER_ADMIN",
+      "mod": "subjects",
+      "clicked": 1,
+      "skipped": 0,
+      "errs": 0
+    },
+    {
+      "area": "crawl-hostile",
+      "sev": "summary",
+      "title": "crawl SUPER_ADMIN #/academicSessions",
+      "detail": "11 clicked, 0 skipped, 0 with errors",
+      "role": "SUPER_ADMIN",
+      "mod": "academicSessions",
+      "clicked": 11,
+      "skipped": 0,
+      "errs": 0
+    },
+    {
+      "area": "crawl-hostile",
+      "sev": "summary",
+      "title": "crawl SUPER_ADMIN #/idCards",
+      "detail": "3 clicked, 0 skipped, 0 with errors",
+      "role": "SUPER_ADMIN",
+      "mod": "idCards",
+      "clicked": 3,
+      "skipped": 0,
+      "errs": 0
+    },
+    {
+      "area": "crawl-hostile",
+      "sev": "summary",
+      "title": "crawl SUPER_ADMIN #/staffIdCards",
+      "detail": "2 clicked, 0 skipped, 0 with errors",
+      "role": "SUPER_ADMIN",
+      "mod": "staffIdCards",
+      "clicked": 2,
+      "skipped": 0,
+      "errs": 0
+    },
+    {
+      "area": "crawl-hostile",
+      "sev": "summary",
+      "title": "crawl SUPER_ADMIN #/examSlips",
+      "detail": "6 clicked, 0 skipped, 0 with errors",
+      "role": "SUPER_ADMIN",
+      "mod": "examSlips",
+      "clicked": 6,
+      "skipped": 0,
+      "errs": 0
+    },
+    {
+      "area": "crawl-hostile",
+      "sev": "summary",
+      "title": "crawl SUPER_ADMIN #/attendance",
+      "detail": "4 clicked, 0 skipped, 0 with errors",
+      "role": "SUPER_ADMIN",
+      "mod": "attendance",
+      "clicked": 4,
+      "skipped": 0,
+      "errs": 0
+    },
+    {
+      "area": "crawl-hostile",
+      "sev": "summary",
+      "title": "crawl SUPER_ADMIN #/academicRecord",
+      "detail": "1 clicked, 0 skipped, 0 with errors",
+      "role": "SUPER_ADMIN",
+      "mod": "academicRecord",
+      "clicked": 1,
+      "skipped": 0,
+      "errs": 0
+    },
+    {
+      "area": "crawl-hostile",
+      "sev": "summary",
+      "title": "crawl SUPER_ADMIN #/examOffice",
+      "detail": "1 clicked, 0 skipped, 0 with errors",
+      "role": "SUPER_ADMIN",
+      "mod": "examOffice",
+      "clicked": 1,
+      "skipped": 0,
+      "errs": 0
+    },
+    {
+      "area": "crawl-hostile",
+      "sev": "summary",
+      "title": "crawl SUPER_ADMIN #/transfers",
+      "detail": "8 clicked, 0 skipped, 0 with errors",
+      "role": "SUPER_ADMIN",
+      "mod": "transfers",
+      "clicked": 8,
+      "skipped": 0,
+      "errs": 0
+    },
+    {
+      "area": "crawl-hostile",
+      "sev": "summary",
+      "title": "crawl SUPER_ADMIN #/inspections",
+      "detail": "5 clicked, 0 skipped, 0 with errors",
+      "role": "SUPER_ADMIN",
+      "mod": "inspections",
+      "clicked": 5,
+      "skipped": 0,
+      "errs": 0
+    },
+    {
+      "area": "crawl-hostile",
+      "sev": "summary",
+      "title": "crawl SUPER_ADMIN #/qaConsole",
+      "detail": "2 clicked, 0 skipped, 0 with errors",
+      "role": "SUPER_ADMIN",
+      "mod": "qaConsole",
+      "clicked": 2,
+      "skipped": 0,
+      "errs": 0
+    },
+    {
+      "area": "crawl-hostile",
+      "sev": "summary",
+      "title": "crawl SUPER_ADMIN #/accounts",
+      "detail": "19 clicked, 0 skipped, 0 with errors",
+      "role": "SUPER_ADMIN",
+      "mod": "accounts",
+      "clicked": 19,
+      "skipped": 0,
+      "errs": 0
+    },
+    {
+      "area": "crawl-hostile",
+      "sev": "summary",
+      "title": "crawl SUPER_ADMIN #/materials",
+      "detail": "11 clicked, 0 skipped, 0 with errors",
+      "role": "SUPER_ADMIN",
+      "mod": "materials",
+      "clicked": 11,
+      "skipped": 0,
+      "errs": 0
+    },
+    {
+      "area": "crawl-hostile",
+      "sev": "summary",
+      "title": "crawl SUPER_ADMIN #/aiQuestions",
+      "detail": "4 clicked, 0 skipped, 0 with errors",
+      "role": "SUPER_ADMIN",
+      "mod": "aiQuestions",
+      "clicked": 4,
+      "skipped": 0,
+      "errs": 0
+    },
+    {
+      "area": "crawl-hostile",
+      "sev": "summary",
+      "title": "crawl SUPER_ADMIN #/questionBank",
+      "detail": "0 clicked, 0 skipped, 0 with errors",
+      "role": "SUPER_ADMIN",
+      "mod": "questionBank",
+      "clicked": 0,
+      "skipped": 0,
+      "errs": 0
+    },
+    {
+      "area": "crawl-hostile",
+      "sev": "summary",
+      "title": "crawl SUPER_ADMIN #/subscriptions",
+      "detail": "11 clicked, 0 skipped, 0 with errors",
+      "role": "SUPER_ADMIN",
+      "mod": "subscriptions",
+      "clicked": 11,
+      "skipped": 0,
+      "errs": 0
+    },
+    {
+      "area": "crawl-hostile",
+      "sev": "summary",
+      "title": "crawl SUPER_ADMIN #/letterhead",
+      "detail": "0 clicked, 0 skipped, 0 with errors",
+      "role": "SUPER_ADMIN",
+      "mod": "letterhead",
+      "clicked": 0,
+      "skipped": 0,
+      "errs": 0
+    },
+    {
+      "area": "crawl-hostile",
+      "sev": "summary",
+      "title": "crawl SUPER_ADMIN #/branding",
+      "detail": "3 clicked, 0 skipped, 0 with errors",
+      "role": "SUPER_ADMIN",
+      "mod": "branding",
+      "clicked": 3,
+      "skipped": 0,
+      "errs": 0
+    },
+    {
+      "area": "crawl-hostile",
+      "sev": "summary",
+      "title": "crawl SUPER_ADMIN #/reports",
+      "detail": "6 clicked, 2 skipped, 0 with errors",
+      "role": "SUPER_ADMIN",
+      "mod": "reports",
+      "clicked": 6,
+      "skipped": 2,
+      "errs": 0
+    },
+    {
+      "area": "crawl-hostile",
+      "sev": "info",
+      "title": "Clicking \"🔍 Verify\" on SUPER_ADMIN #/documents navigates away from the SPA",
+      "detail": "/verify.html?return=http%3A%2F%2F127.0.0.1%3A38985%2Findex.html",
+      "role": "SUPER_ADMIN",
+      "mod": "documents"
+    },
+    {
+      "area": "crawl-hostile",
+      "sev": "summary",
+      "title": "crawl SUPER_ADMIN #/documents",
+      "detail": "5 clicked, 1 skipped, 0 with errors",
+      "role": "SUPER_ADMIN",
+      "mod": "documents",
+      "clicked": 5,
+      "skipped": 1,
+      "errs": 0
+    },
+    {
+      "area": "crawl-hostile",
+      "sev": "summary",
+      "title": "crawl SUPER_ADMIN #/notifications",
+      "detail": "6 clicked, 0 skipped, 0 with errors",
+      "role": "SUPER_ADMIN",
+      "mod": "notifications",
+      "clicked": 6,
+      "skipped": 0,
+      "errs": 0
+    },
+    {
+      "area": "crawl-hostile",
+      "sev": "summary",
+      "title": "crawl SUPER_ADMIN #/audit",
+      "detail": "0 clicked, 0 skipped, 0 with errors",
+      "role": "SUPER_ADMIN",
+      "mod": "audit",
+      "clicked": 0,
+      "skipped": 0,
+      "errs": 0
+    },
+    {
+      "area": "crawl-hostile",
+      "sev": "summary",
+      "title": "crawl SUPER_ADMIN #/maintenance",
+      "detail": "2 clicked, 0 skipped, 0 with errors",
+      "role": "SUPER_ADMIN",
+      "mod": "maintenance",
+      "clicked": 2,
+      "skipped": 0,
+      "errs": 0
+    }
+  ]
+}

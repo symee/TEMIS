@@ -1,0 +1,53 @@
+{
+  "summary": {
+    "total": 5,
+    "pass": 5,
+    "fail": 0,
+    "byArea": {
+      "crawl-hostile": {
+        "pass": 5,
+        "fail": 0
+      }
+    }
+  },
+  "results": [
+    {
+      "area": "crawl-hostile",
+      "name": "STUDENT #/myChild: no injected script ran on render",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "STUDENT #/myChild: hostile data did not execute script (window.__xss===0)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "STUDENT #/myChild: every rendered on* handler compiles",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "STUDENT #/myChild: every handler calls only defined functions",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "STUDENT #/myChild: no malformed attribute names (broken quoting)",
+      "ok": true
+    }
+  ],
+  "findings": [
+    {
+      "area": "crawl-hostile",
+      "sev": "summary",
+      "title": "crawl STUDENT #/myChild",
+      "detail": "0 clicked, 0 skipped, 0 with errors",
+      "role": "STUDENT",
+      "mod": "myChild",
+      "clicked": 0,
+      "skipped": 0,
+      "errs": 0
+    }
+  ]
+}

@@ -1,0 +1,5138 @@
+{
+  "summary": {
+    "total": 990,
+    "pass": 983,
+    "fail": 7,
+    "byArea": {
+      "page-sweep": {
+        "pass": 702,
+        "fail": 2
+      },
+      "academic-sessions": {
+        "pass": 48,
+        "fail": 0
+      },
+      "regress-national-admin": {
+        "pass": 6,
+        "fail": 0
+      },
+      "regress-exam-office-bulk": {
+        "pass": 18,
+        "fail": 0
+      },
+      "regress-welcome-dialog": {
+        "pass": 8,
+        "fail": 0
+      },
+      "regress-stored-xss": {
+        "pass": 2,
+        "fail": 0
+      },
+      "pattern-jsStr-vs-manual-replace": {
+        "pass": 4,
+        "fail": 0
+      },
+      "academic-header": {
+        "pass": 31,
+        "fail": 0
+      },
+      "service-worker": {
+        "pass": 1,
+        "fail": 0
+      },
+      "welcome-dialog": {
+        "pass": 45,
+        "fail": 0
+      },
+      "standalone-pages": {
+        "pass": 31,
+        "fail": 1
+      },
+      "offline": {
+        "pass": 10,
+        "fail": 1
+      },
+      "security-headers": {
+        "pass": 3,
+        "fail": 0
+      },
+      "accessibility": {
+        "pass": 7,
+        "fail": 3
+      },
+      "responsive": {
+        "pass": 12,
+        "fail": 0
+      },
+      "performance": {
+        "pass": 8,
+        "fail": 0
+      },
+      "regression": {
+        "pass": 22,
+        "fail": 0
+      },
+      "hostile-api-pages": {
+        "pass": 17,
+        "fail": 0
+      },
+      "no-school-robustness": {
+        "pass": 8,
+        "fail": 0
+      }
+    }
+  },
+  "results": [
+    {
+      "area": "page-sweep",
+      "name": "login DIRECTOR: app shell shown, no page errors",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "DIRECTOR: NAV has entries",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "login ADMIN: app shell shown, no page errors",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "ADMIN: NAV has entries",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "login SUPER_ADMIN: app shell shown, no page errors",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "SUPER_ADMIN: NAV has entries",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "DIRECTOR -> #/dashboard: main thread stays responsive",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "DIRECTOR -> #/dashboard: no uncaught exception",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "DIRECTOR -> #/dashboard: no console errors/warnings",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "DIRECTOR -> #/dashboard: stays on route (no ACCESS_DENIED bounce)",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "DIRECTOR -> #/dashboard: renders content",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "ADMIN -> #/dashboard: main thread stays responsive",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "ADMIN -> #/dashboard: no uncaught exception",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "ADMIN -> #/dashboard: no console errors/warnings",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "ADMIN -> #/dashboard: stays on route (no ACCESS_DENIED bounce)",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "ADMIN -> #/dashboard: renders content",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "SUPER_ADMIN -> #/dashboard: main thread stays responsive",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "SUPER_ADMIN -> #/dashboard: no uncaught exception",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "SUPER_ADMIN -> #/dashboard: no console errors/warnings",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "SUPER_ADMIN -> #/dashboard: stays on route (no ACCESS_DENIED bounce)",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "SUPER_ADMIN -> #/dashboard: renders content",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "DIRECTOR -> #/students: main thread stays responsive",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "DIRECTOR -> #/students: no uncaught exception",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "DIRECTOR -> #/students: no console errors/warnings",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "DIRECTOR -> #/students: stays on route (no ACCESS_DENIED bounce)",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "DIRECTOR -> #/students: renders content",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "ADMIN -> #/nationalAdmin: main thread stays responsive",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "ADMIN -> #/nationalAdmin: no uncaught exception",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "ADMIN -> #/nationalAdmin: no console errors/warnings",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "ADMIN -> #/nationalAdmin: stays on route (no ACCESS_DENIED bounce)",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "ADMIN -> #/nationalAdmin: renders content",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "SUPER_ADMIN -> #/nationalAdmin: main thread stays responsive",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "SUPER_ADMIN -> #/nationalAdmin: no uncaught exception",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "SUPER_ADMIN -> #/nationalAdmin: no console errors/warnings",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "SUPER_ADMIN -> #/nationalAdmin: stays on route (no ACCESS_DENIED bounce)",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "SUPER_ADMIN -> #/nationalAdmin: renders content",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "DIRECTOR -> #/teachers: main thread stays responsive",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "DIRECTOR -> #/teachers: no uncaught exception",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "DIRECTOR -> #/teachers: no console errors/warnings",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "DIRECTOR -> #/teachers: stays on route (no ACCESS_DENIED bounce)",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "DIRECTOR -> #/teachers: renders content",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "ADMIN -> #/stateDashboard: main thread stays responsive",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "ADMIN -> #/stateDashboard: no uncaught exception",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "ADMIN -> #/stateDashboard: no console errors/warnings",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "ADMIN -> #/stateDashboard: stays on route (no ACCESS_DENIED bounce)",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "ADMIN -> #/stateDashboard: renders content",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "SUPER_ADMIN -> #/stateDashboard: main thread stays responsive",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "SUPER_ADMIN -> #/stateDashboard: no uncaught exception",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "SUPER_ADMIN -> #/stateDashboard: no console errors/warnings",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "SUPER_ADMIN -> #/stateDashboard: stays on route (no ACCESS_DENIED bounce)",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "SUPER_ADMIN -> #/stateDashboard: renders content",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "DIRECTOR -> #/subjects: main thread stays responsive",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "DIRECTOR -> #/subjects: no uncaught exception",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "DIRECTOR -> #/subjects: no console errors/warnings",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "DIRECTOR -> #/subjects: stays on route (no ACCESS_DENIED bounce)",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "DIRECTOR -> #/subjects: renders content",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "ADMIN -> #/schools: main thread stays responsive",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "ADMIN -> #/schools: no uncaught exception",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "ADMIN -> #/schools: no console errors/warnings",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "ADMIN -> #/schools: stays on route (no ACCESS_DENIED bounce)",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "ADMIN -> #/schools: renders content",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "SUPER_ADMIN -> #/schools: main thread stays responsive",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "SUPER_ADMIN -> #/schools: no uncaught exception",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "SUPER_ADMIN -> #/schools: no console errors/warnings",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "SUPER_ADMIN -> #/schools: stays on route (no ACCESS_DENIED bounce)",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "SUPER_ADMIN -> #/schools: renders content",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "DIRECTOR -> #/academicSessions: main thread stays responsive",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "DIRECTOR -> #/academicSessions: no uncaught exception",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "DIRECTOR -> #/academicSessions: no console errors/warnings",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "DIRECTOR -> #/academicSessions: stays on route (no ACCESS_DENIED bounce)",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "DIRECTOR -> #/academicSessions: renders content",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "ADMIN -> #/students: main thread stays responsive",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "ADMIN -> #/students: no uncaught exception",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "ADMIN -> #/students: no console errors/warnings",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "ADMIN -> #/students: stays on route (no ACCESS_DENIED bounce)",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "ADMIN -> #/students: renders content",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "SUPER_ADMIN -> #/students: main thread stays responsive",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "SUPER_ADMIN -> #/students: no uncaught exception",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "SUPER_ADMIN -> #/students: no console errors/warnings",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "SUPER_ADMIN -> #/students: stays on route (no ACCESS_DENIED bounce)",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "SUPER_ADMIN -> #/students: renders content",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "DIRECTOR -> #/leadership: main thread stays responsive",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "DIRECTOR -> #/leadership: no uncaught exception",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "DIRECTOR -> #/leadership: no console errors/warnings",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "DIRECTOR -> #/leadership: stays on route (no ACCESS_DENIED bounce)",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "DIRECTOR -> #/leadership: renders content",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "ADMIN -> #/teachers: main thread stays responsive",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "ADMIN -> #/teachers: no uncaught exception",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "ADMIN -> #/teachers: no console errors/warnings",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "ADMIN -> #/teachers: stays on route (no ACCESS_DENIED bounce)",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "ADMIN -> #/teachers: renders content",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "SUPER_ADMIN -> #/teachers: main thread stays responsive",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "SUPER_ADMIN -> #/teachers: no uncaught exception",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "SUPER_ADMIN -> #/teachers: no console errors/warnings",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "SUPER_ADMIN -> #/teachers: stays on route (no ACCESS_DENIED bounce)",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "SUPER_ADMIN -> #/teachers: renders content",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "DIRECTOR -> #/idCards: main thread stays responsive",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "DIRECTOR -> #/idCards: no uncaught exception",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "DIRECTOR -> #/idCards: no console errors/warnings",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "DIRECTOR -> #/idCards: stays on route (no ACCESS_DENIED bounce)",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "DIRECTOR -> #/idCards: renders content",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "ADMIN -> #/subjects: main thread stays responsive",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "ADMIN -> #/subjects: no uncaught exception",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "ADMIN -> #/subjects: no console errors/warnings",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "ADMIN -> #/subjects: stays on route (no ACCESS_DENIED bounce)",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "ADMIN -> #/subjects: renders content",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "SUPER_ADMIN -> #/subjects: main thread stays responsive",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "SUPER_ADMIN -> #/subjects: no uncaught exception",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "SUPER_ADMIN -> #/subjects: no console errors/warnings",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "SUPER_ADMIN -> #/subjects: stays on route (no ACCESS_DENIED bounce)",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "SUPER_ADMIN -> #/subjects: renders content",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "DIRECTOR -> #/staffIdCards: main thread stays responsive",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "DIRECTOR -> #/staffIdCards: no uncaught exception",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "DIRECTOR -> #/staffIdCards: no console errors/warnings",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "DIRECTOR -> #/staffIdCards: stays on route (no ACCESS_DENIED bounce)",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "DIRECTOR -> #/staffIdCards: renders content",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "ADMIN -> #/academicSessions: main thread stays responsive",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "ADMIN -> #/academicSessions: no uncaught exception",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "ADMIN -> #/academicSessions: no console errors/warnings",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "ADMIN -> #/academicSessions: stays on route (no ACCESS_DENIED bounce)",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "ADMIN -> #/academicSessions: renders content",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "SUPER_ADMIN -> #/academicSessions: main thread stays responsive",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "SUPER_ADMIN -> #/academicSessions: no uncaught exception",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "SUPER_ADMIN -> #/academicSessions: no console errors/warnings",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "SUPER_ADMIN -> #/academicSessions: stays on route (no ACCESS_DENIED bounce)",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "SUPER_ADMIN -> #/academicSessions: renders content",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "DIRECTOR -> #/examSlips: main thread stays responsive",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "DIRECTOR -> #/examSlips: no uncaught exception",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "DIRECTOR -> #/examSlips: no console errors/warnings",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "DIRECTOR -> #/examSlips: stays on route (no ACCESS_DENIED bounce)",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "DIRECTOR -> #/examSlips: renders content",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "ADMIN -> #/idCards: main thread stays responsive",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "ADMIN -> #/idCards: no uncaught exception",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "ADMIN -> #/idCards: no console errors/warnings",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "ADMIN -> #/idCards: stays on route (no ACCESS_DENIED bounce)",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "ADMIN -> #/idCards: renders content",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "SUPER_ADMIN -> #/idCards: main thread stays responsive",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "SUPER_ADMIN -> #/idCards: no uncaught exception",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "SUPER_ADMIN -> #/idCards: no console errors/warnings",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "SUPER_ADMIN -> #/idCards: stays on route (no ACCESS_DENIED bounce)",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "SUPER_ADMIN -> #/idCards: renders content",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "DIRECTOR -> #/attendance: main thread stays responsive",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "DIRECTOR -> #/attendance: no uncaught exception",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "DIRECTOR -> #/attendance: no console errors/warnings",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "DIRECTOR -> #/attendance: stays on route (no ACCESS_DENIED bounce)",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "DIRECTOR -> #/attendance: renders content",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "ADMIN -> #/staffIdCards: main thread stays responsive",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "ADMIN -> #/staffIdCards: no uncaught exception",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "ADMIN -> #/staffIdCards: no console errors/warnings",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "ADMIN -> #/staffIdCards: stays on route (no ACCESS_DENIED bounce)",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "ADMIN -> #/staffIdCards: renders content",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "SUPER_ADMIN -> #/staffIdCards: main thread stays responsive",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "SUPER_ADMIN -> #/staffIdCards: no uncaught exception",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "SUPER_ADMIN -> #/staffIdCards: no console errors/warnings",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "SUPER_ADMIN -> #/staffIdCards: stays on route (no ACCESS_DENIED bounce)",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "SUPER_ADMIN -> #/staffIdCards: renders content",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "DIRECTOR -> #/academicRecord: main thread stays responsive",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "DIRECTOR -> #/academicRecord: no uncaught exception",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "DIRECTOR -> #/academicRecord: no console errors/warnings",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "DIRECTOR -> #/academicRecord: stays on route (no ACCESS_DENIED bounce)",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "DIRECTOR -> #/academicRecord: renders content",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "ADMIN -> #/examSlips: main thread stays responsive",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "ADMIN -> #/examSlips: no uncaught exception",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "ADMIN -> #/examSlips: no console errors/warnings",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "ADMIN -> #/examSlips: stays on route (no ACCESS_DENIED bounce)",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "ADMIN -> #/examSlips: renders content",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "SUPER_ADMIN -> #/examSlips: main thread stays responsive",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "SUPER_ADMIN -> #/examSlips: no uncaught exception",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "SUPER_ADMIN -> #/examSlips: no console errors/warnings",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "SUPER_ADMIN -> #/examSlips: stays on route (no ACCESS_DENIED bounce)",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "SUPER_ADMIN -> #/examSlips: renders content",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "DIRECTOR -> #/examOffice: main thread stays responsive",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "DIRECTOR -> #/examOffice: no uncaught exception",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "DIRECTOR -> #/examOffice: no console errors/warnings",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "DIRECTOR -> #/examOffice: stays on route (no ACCESS_DENIED bounce)",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "DIRECTOR -> #/examOffice: renders content",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "ADMIN -> #/attendance: main thread stays responsive",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "ADMIN -> #/attendance: no uncaught exception",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "ADMIN -> #/attendance: no console errors/warnings",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "ADMIN -> #/attendance: stays on route (no ACCESS_DENIED bounce)",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "ADMIN -> #/attendance: renders content",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "SUPER_ADMIN -> #/attendance: main thread stays responsive",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "SUPER_ADMIN -> #/attendance: no uncaught exception",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "SUPER_ADMIN -> #/attendance: no console errors/warnings",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "SUPER_ADMIN -> #/attendance: stays on route (no ACCESS_DENIED bounce)",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "SUPER_ADMIN -> #/attendance: renders content",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "DIRECTOR -> #/transfers: main thread stays responsive",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "DIRECTOR -> #/transfers: no uncaught exception",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "DIRECTOR -> #/transfers: no console errors/warnings",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "DIRECTOR -> #/transfers: stays on route (no ACCESS_DENIED bounce)",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "DIRECTOR -> #/transfers: renders content",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "ADMIN -> #/results: main thread stays responsive",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "ADMIN -> #/results: no uncaught exception",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "ADMIN -> #/results: no console errors/warnings",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "ADMIN -> #/results: stays on route (no ACCESS_DENIED bounce)",
+      "ok": false,
+      "detail": "landed on #/dashboard"
+    },
+    {
+      "area": "page-sweep",
+      "name": "ADMIN -> #/results: renders content",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "SUPER_ADMIN -> #/academicRecord: main thread stays responsive",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "SUPER_ADMIN -> #/academicRecord: no uncaught exception",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "SUPER_ADMIN -> #/academicRecord: no console errors/warnings",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "SUPER_ADMIN -> #/academicRecord: stays on route (no ACCESS_DENIED bounce)",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "SUPER_ADMIN -> #/academicRecord: renders content",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "DIRECTOR -> #/accounts: main thread stays responsive",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "DIRECTOR -> #/accounts: no uncaught exception",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "DIRECTOR -> #/accounts: no console errors/warnings",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "DIRECTOR -> #/accounts: stays on route (no ACCESS_DENIED bounce)",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "DIRECTOR -> #/accounts: renders content",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "ADMIN -> #/resultsV2: main thread stays responsive",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "ADMIN -> #/resultsV2: no uncaught exception",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "ADMIN -> #/resultsV2: no console errors/warnings",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "ADMIN -> #/resultsV2: stays on route (no ACCESS_DENIED bounce)",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "ADMIN -> #/resultsV2: renders content",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "SUPER_ADMIN -> #/examOffice: main thread stays responsive",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "SUPER_ADMIN -> #/examOffice: no uncaught exception",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "SUPER_ADMIN -> #/examOffice: no console errors/warnings",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "SUPER_ADMIN -> #/examOffice: stays on route (no ACCESS_DENIED bounce)",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "SUPER_ADMIN -> #/examOffice: renders content",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "DIRECTOR -> #/materials: main thread stays responsive",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "DIRECTOR -> #/materials: no uncaught exception",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "DIRECTOR -> #/materials: no console errors/warnings",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "DIRECTOR -> #/materials: stays on route (no ACCESS_DENIED bounce)",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "DIRECTOR -> #/materials: renders content",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "ADMIN -> #/assessments: main thread stays responsive",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "ADMIN -> #/assessments: no uncaught exception",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "ADMIN -> #/assessments: no console errors/warnings",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "ADMIN -> #/assessments: stays on route (no ACCESS_DENIED bounce)",
+      "ok": false,
+      "detail": "landed on #/dashboard"
+    },
+    {
+      "area": "page-sweep",
+      "name": "ADMIN -> #/assessments: renders content",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "SUPER_ADMIN -> #/transfers: main thread stays responsive",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "SUPER_ADMIN -> #/transfers: no uncaught exception",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "SUPER_ADMIN -> #/transfers: no console errors/warnings",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "SUPER_ADMIN -> #/transfers: stays on route (no ACCESS_DENIED bounce)",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "SUPER_ADMIN -> #/transfers: renders content",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "DIRECTOR -> #/aiQuestions: main thread stays responsive",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "DIRECTOR -> #/aiQuestions: no uncaught exception",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "DIRECTOR -> #/aiQuestions: no console errors/warnings",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "DIRECTOR -> #/aiQuestions: stays on route (no ACCESS_DENIED bounce)",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "DIRECTOR -> #/aiQuestions: renders content",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "ADMIN -> #/transfers: main thread stays responsive",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "ADMIN -> #/transfers: no uncaught exception",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "ADMIN -> #/transfers: no console errors/warnings",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "ADMIN -> #/transfers: stays on route (no ACCESS_DENIED bounce)",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "ADMIN -> #/transfers: renders content",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "SUPER_ADMIN -> #/inspections: main thread stays responsive",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "SUPER_ADMIN -> #/inspections: no uncaught exception",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "SUPER_ADMIN -> #/inspections: no console errors/warnings",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "SUPER_ADMIN -> #/inspections: stays on route (no ACCESS_DENIED bounce)",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "SUPER_ADMIN -> #/inspections: renders content",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "DIRECTOR -> #/questionBank: main thread stays responsive",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "DIRECTOR -> #/questionBank: no uncaught exception",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "DIRECTOR -> #/questionBank: no console errors/warnings",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "DIRECTOR -> #/questionBank: stays on route (no ACCESS_DENIED bounce)",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "DIRECTOR -> #/questionBank: renders content",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "ADMIN -> #/inspections: main thread stays responsive",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "ADMIN -> #/inspections: no uncaught exception",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "ADMIN -> #/inspections: no console errors/warnings",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "ADMIN -> #/inspections: stays on route (no ACCESS_DENIED bounce)",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "ADMIN -> #/inspections: renders content",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "SUPER_ADMIN -> #/qaConsole: main thread stays responsive",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "SUPER_ADMIN -> #/qaConsole: no uncaught exception",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "SUPER_ADMIN -> #/qaConsole: no console errors/warnings",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "SUPER_ADMIN -> #/qaConsole: stays on route (no ACCESS_DENIED bounce)",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "SUPER_ADMIN -> #/qaConsole: renders content",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "DIRECTOR -> #/subscriptions: main thread stays responsive",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "DIRECTOR -> #/subscriptions: no uncaught exception",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "DIRECTOR -> #/subscriptions: no console errors/warnings",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "DIRECTOR -> #/subscriptions: stays on route (no ACCESS_DENIED bounce)",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "DIRECTOR -> #/subscriptions: renders content",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "ADMIN -> #/qaConsole: main thread stays responsive",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "ADMIN -> #/qaConsole: no uncaught exception",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "ADMIN -> #/qaConsole: no console errors/warnings",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "ADMIN -> #/qaConsole: stays on route (no ACCESS_DENIED bounce)",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "ADMIN -> #/qaConsole: renders content",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "SUPER_ADMIN -> #/accounts: main thread stays responsive",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "SUPER_ADMIN -> #/accounts: no uncaught exception",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "SUPER_ADMIN -> #/accounts: no console errors/warnings",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "SUPER_ADMIN -> #/accounts: stays on route (no ACCESS_DENIED bounce)",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "SUPER_ADMIN -> #/accounts: renders content",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "DIRECTOR -> #/letterhead: main thread stays responsive",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "DIRECTOR -> #/letterhead: no uncaught exception",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "DIRECTOR -> #/letterhead: no console errors/warnings",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "DIRECTOR -> #/letterhead: stays on route (no ACCESS_DENIED bounce)",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "DIRECTOR -> #/letterhead: renders content",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "ADMIN -> #/accounts: main thread stays responsive",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "ADMIN -> #/accounts: no uncaught exception",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "ADMIN -> #/accounts: no console errors/warnings",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "ADMIN -> #/accounts: stays on route (no ACCESS_DENIED bounce)",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "ADMIN -> #/accounts: renders content",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "SUPER_ADMIN -> #/materials: main thread stays responsive",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "SUPER_ADMIN -> #/materials: no uncaught exception",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "SUPER_ADMIN -> #/materials: no console errors/warnings",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "SUPER_ADMIN -> #/materials: stays on route (no ACCESS_DENIED bounce)",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "SUPER_ADMIN -> #/materials: renders content",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "DIRECTOR -> #/reports: main thread stays responsive",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "DIRECTOR -> #/reports: no uncaught exception",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "DIRECTOR -> #/reports: no console errors/warnings",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "DIRECTOR -> #/reports: stays on route (no ACCESS_DENIED bounce)",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "DIRECTOR -> #/reports: renders content",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "ADMIN -> #/materials: main thread stays responsive",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "ADMIN -> #/materials: no uncaught exception",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "ADMIN -> #/materials: no console errors/warnings",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "ADMIN -> #/materials: stays on route (no ACCESS_DENIED bounce)",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "ADMIN -> #/materials: renders content",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "SUPER_ADMIN -> #/aiQuestions: main thread stays responsive",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "SUPER_ADMIN -> #/aiQuestions: no uncaught exception",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "SUPER_ADMIN -> #/aiQuestions: no console errors/warnings",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "SUPER_ADMIN -> #/aiQuestions: stays on route (no ACCESS_DENIED bounce)",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "SUPER_ADMIN -> #/aiQuestions: renders content",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "DIRECTOR -> #/documents: main thread stays responsive",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "DIRECTOR -> #/documents: no uncaught exception",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "DIRECTOR -> #/documents: no console errors/warnings",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "DIRECTOR -> #/documents: stays on route (no ACCESS_DENIED bounce)",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "DIRECTOR -> #/documents: renders content",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "ADMIN -> #/aiQuestions: main thread stays responsive",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "ADMIN -> #/aiQuestions: no uncaught exception",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "ADMIN -> #/aiQuestions: no console errors/warnings",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "ADMIN -> #/aiQuestions: stays on route (no ACCESS_DENIED bounce)",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "ADMIN -> #/aiQuestions: renders content",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "SUPER_ADMIN -> #/questionBank: main thread stays responsive",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "SUPER_ADMIN -> #/questionBank: no uncaught exception",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "SUPER_ADMIN -> #/questionBank: no console errors/warnings",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "SUPER_ADMIN -> #/questionBank: stays on route (no ACCESS_DENIED bounce)",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "SUPER_ADMIN -> #/questionBank: renders content",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "ADMIN -> #/questionBank: main thread stays responsive",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "ADMIN -> #/questionBank: no uncaught exception",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "ADMIN -> #/questionBank: no console errors/warnings",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "ADMIN -> #/questionBank: stays on route (no ACCESS_DENIED bounce)",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "ADMIN -> #/questionBank: renders content",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "SUPER_ADMIN -> #/subscriptions: main thread stays responsive",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "SUPER_ADMIN -> #/subscriptions: no uncaught exception",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "SUPER_ADMIN -> #/subscriptions: no console errors/warnings",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "SUPER_ADMIN -> #/subscriptions: stays on route (no ACCESS_DENIED bounce)",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "SUPER_ADMIN -> #/subscriptions: renders content",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "ADMIN -> #/subscriptions: main thread stays responsive",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "ADMIN -> #/subscriptions: no uncaught exception",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "ADMIN -> #/subscriptions: no console errors/warnings",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "ADMIN -> #/subscriptions: stays on route (no ACCESS_DENIED bounce)",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "ADMIN -> #/subscriptions: renders content",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "SUPER_ADMIN -> #/letterhead: main thread stays responsive",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "SUPER_ADMIN -> #/letterhead: no uncaught exception",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "SUPER_ADMIN -> #/letterhead: no console errors/warnings",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "SUPER_ADMIN -> #/letterhead: stays on route (no ACCESS_DENIED bounce)",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "SUPER_ADMIN -> #/letterhead: renders content",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "ADMIN -> #/letterhead: main thread stays responsive",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "ADMIN -> #/letterhead: no uncaught exception",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "ADMIN -> #/letterhead: no console errors/warnings",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "ADMIN -> #/letterhead: stays on route (no ACCESS_DENIED bounce)",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "ADMIN -> #/letterhead: renders content",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "SUPER_ADMIN -> #/branding: main thread stays responsive",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "SUPER_ADMIN -> #/branding: no uncaught exception",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "SUPER_ADMIN -> #/branding: no console errors/warnings",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "SUPER_ADMIN -> #/branding: stays on route (no ACCESS_DENIED bounce)",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "SUPER_ADMIN -> #/branding: renders content",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "ADMIN -> #/branding: main thread stays responsive",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "ADMIN -> #/branding: no uncaught exception",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "ADMIN -> #/branding: no console errors/warnings",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "ADMIN -> #/branding: stays on route (no ACCESS_DENIED bounce)",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "ADMIN -> #/branding: renders content",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "SUPER_ADMIN -> #/reports: main thread stays responsive",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "SUPER_ADMIN -> #/reports: no uncaught exception",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "SUPER_ADMIN -> #/reports: no console errors/warnings",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "SUPER_ADMIN -> #/reports: stays on route (no ACCESS_DENIED bounce)",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "SUPER_ADMIN -> #/reports: renders content",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "ADMIN -> #/reports: main thread stays responsive",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "ADMIN -> #/reports: no uncaught exception",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "ADMIN -> #/reports: no console errors/warnings",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "ADMIN -> #/reports: stays on route (no ACCESS_DENIED bounce)",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "ADMIN -> #/reports: renders content",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "SUPER_ADMIN -> #/documents: main thread stays responsive",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "SUPER_ADMIN -> #/documents: no uncaught exception",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "SUPER_ADMIN -> #/documents: no console errors/warnings",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "SUPER_ADMIN -> #/documents: stays on route (no ACCESS_DENIED bounce)",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "SUPER_ADMIN -> #/documents: renders content",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "ADMIN -> #/documents: main thread stays responsive",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "ADMIN -> #/documents: no uncaught exception",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "ADMIN -> #/documents: no console errors/warnings",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "ADMIN -> #/documents: stays on route (no ACCESS_DENIED bounce)",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "ADMIN -> #/documents: renders content",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "SUPER_ADMIN -> #/notifications: main thread stays responsive",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "SUPER_ADMIN -> #/notifications: no uncaught exception",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "SUPER_ADMIN -> #/notifications: no console errors/warnings",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "SUPER_ADMIN -> #/notifications: stays on route (no ACCESS_DENIED bounce)",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "SUPER_ADMIN -> #/notifications: renders content",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "ADMIN -> #/notifications: main thread stays responsive",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "ADMIN -> #/notifications: no uncaught exception",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "ADMIN -> #/notifications: no console errors/warnings",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "ADMIN -> #/notifications: stays on route (no ACCESS_DENIED bounce)",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "ADMIN -> #/notifications: renders content",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "SUPER_ADMIN -> #/audit: main thread stays responsive",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "SUPER_ADMIN -> #/audit: no uncaught exception",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "SUPER_ADMIN -> #/audit: no console errors/warnings",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "SUPER_ADMIN -> #/audit: stays on route (no ACCESS_DENIED bounce)",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "SUPER_ADMIN -> #/audit: renders content",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "ADMIN -> #/audit: main thread stays responsive",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "ADMIN -> #/audit: no uncaught exception",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "ADMIN -> #/audit: no console errors/warnings",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "ADMIN -> #/audit: stays on route (no ACCESS_DENIED bounce)",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "ADMIN -> #/audit: renders content",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "SUPER_ADMIN -> #/maintenance: main thread stays responsive",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "SUPER_ADMIN -> #/maintenance: no uncaught exception",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "SUPER_ADMIN -> #/maintenance: no console errors/warnings",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "SUPER_ADMIN -> #/maintenance: stays on route (no ACCESS_DENIED bounce)",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "SUPER_ADMIN -> #/maintenance: renders content",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "login PRINCIPAL: app shell shown, no page errors",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "PRINCIPAL: NAV has entries",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "PRINCIPAL -> #/dashboard: main thread stays responsive",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "PRINCIPAL -> #/dashboard: no uncaught exception",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "PRINCIPAL -> #/dashboard: no console errors/warnings",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "PRINCIPAL -> #/dashboard: stays on route (no ACCESS_DENIED bounce)",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "PRINCIPAL -> #/dashboard: renders content",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "PRINCIPAL -> #/students: main thread stays responsive",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "PRINCIPAL -> #/students: no uncaught exception",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "PRINCIPAL -> #/students: no console errors/warnings",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "PRINCIPAL -> #/students: stays on route (no ACCESS_DENIED bounce)",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "PRINCIPAL -> #/students: renders content",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "PRINCIPAL -> #/teachers: main thread stays responsive",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "PRINCIPAL -> #/teachers: no uncaught exception",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "PRINCIPAL -> #/teachers: no console errors/warnings",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "PRINCIPAL -> #/teachers: stays on route (no ACCESS_DENIED bounce)",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "PRINCIPAL -> #/teachers: renders content",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "PRINCIPAL -> #/subjects: main thread stays responsive",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "PRINCIPAL -> #/subjects: no uncaught exception",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "PRINCIPAL -> #/subjects: no console errors/warnings",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "PRINCIPAL -> #/subjects: stays on route (no ACCESS_DENIED bounce)",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "PRINCIPAL -> #/subjects: renders content",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "PRINCIPAL -> #/academicSessions: main thread stays responsive",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "PRINCIPAL -> #/academicSessions: no uncaught exception",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "PRINCIPAL -> #/academicSessions: no console errors/warnings",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "PRINCIPAL -> #/academicSessions: stays on route (no ACCESS_DENIED bounce)",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "PRINCIPAL -> #/academicSessions: renders content",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "PRINCIPAL -> #/leadership: main thread stays responsive",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "PRINCIPAL -> #/leadership: no uncaught exception",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "PRINCIPAL -> #/leadership: no console errors/warnings",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "PRINCIPAL -> #/leadership: stays on route (no ACCESS_DENIED bounce)",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "PRINCIPAL -> #/leadership: renders content",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "PRINCIPAL -> #/idCards: main thread stays responsive",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "PRINCIPAL -> #/idCards: no uncaught exception",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "PRINCIPAL -> #/idCards: no console errors/warnings",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "PRINCIPAL -> #/idCards: stays on route (no ACCESS_DENIED bounce)",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "PRINCIPAL -> #/idCards: renders content",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "PRINCIPAL -> #/staffIdCards: main thread stays responsive",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "PRINCIPAL -> #/staffIdCards: no uncaught exception",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "PRINCIPAL -> #/staffIdCards: no console errors/warnings",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "PRINCIPAL -> #/staffIdCards: stays on route (no ACCESS_DENIED bounce)",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "PRINCIPAL -> #/staffIdCards: renders content",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "PRINCIPAL -> #/examSlips: main thread stays responsive",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "PRINCIPAL -> #/examSlips: no uncaught exception",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "PRINCIPAL -> #/examSlips: no console errors/warnings",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "PRINCIPAL -> #/examSlips: stays on route (no ACCESS_DENIED bounce)",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "PRINCIPAL -> #/examSlips: renders content",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "login FORMMASTER: app shell shown, no page errors",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "FORMMASTER: NAV has entries",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "login TEACHER: app shell shown, no page errors",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "TEACHER: NAV has entries",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "PRINCIPAL -> #/attendance: main thread stays responsive",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "PRINCIPAL -> #/attendance: no uncaught exception",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "PRINCIPAL -> #/attendance: no console errors/warnings",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "PRINCIPAL -> #/attendance: stays on route (no ACCESS_DENIED bounce)",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "PRINCIPAL -> #/attendance: renders content",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "FORMMASTER -> #/dashboard: main thread stays responsive",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "FORMMASTER -> #/dashboard: no uncaught exception",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "FORMMASTER -> #/dashboard: no console errors/warnings",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "FORMMASTER -> #/dashboard: stays on route (no ACCESS_DENIED bounce)",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "FORMMASTER -> #/dashboard: renders content",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "TEACHER -> #/dashboard: main thread stays responsive",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "TEACHER -> #/dashboard: no uncaught exception",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "TEACHER -> #/dashboard: no console errors/warnings",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "TEACHER -> #/dashboard: stays on route (no ACCESS_DENIED bounce)",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "TEACHER -> #/dashboard: renders content",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "PRINCIPAL -> #/academicRecord: main thread stays responsive",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "PRINCIPAL -> #/academicRecord: no uncaught exception",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "PRINCIPAL -> #/academicRecord: no console errors/warnings",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "PRINCIPAL -> #/academicRecord: stays on route (no ACCESS_DENIED bounce)",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "PRINCIPAL -> #/academicRecord: renders content",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "FORMMASTER -> #/students: main thread stays responsive",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "FORMMASTER -> #/students: no uncaught exception",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "FORMMASTER -> #/students: no console errors/warnings",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "FORMMASTER -> #/students: stays on route (no ACCESS_DENIED bounce)",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "FORMMASTER -> #/students: renders content",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "TEACHER -> #/students: main thread stays responsive",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "TEACHER -> #/students: no uncaught exception",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "TEACHER -> #/students: no console errors/warnings",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "TEACHER -> #/students: stays on route (no ACCESS_DENIED bounce)",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "TEACHER -> #/students: renders content",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "PRINCIPAL -> #/examOffice: main thread stays responsive",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "PRINCIPAL -> #/examOffice: no uncaught exception",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "PRINCIPAL -> #/examOffice: no console errors/warnings",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "PRINCIPAL -> #/examOffice: stays on route (no ACCESS_DENIED bounce)",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "PRINCIPAL -> #/examOffice: renders content",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "FORMMASTER -> #/attendance: main thread stays responsive",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "FORMMASTER -> #/attendance: no uncaught exception",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "FORMMASTER -> #/attendance: no console errors/warnings",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "FORMMASTER -> #/attendance: stays on route (no ACCESS_DENIED bounce)",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "FORMMASTER -> #/attendance: renders content",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "TEACHER -> #/attendance: main thread stays responsive",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "TEACHER -> #/attendance: no uncaught exception",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "TEACHER -> #/attendance: no console errors/warnings",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "TEACHER -> #/attendance: stays on route (no ACCESS_DENIED bounce)",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "TEACHER -> #/attendance: renders content",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "PRINCIPAL -> #/transfers: main thread stays responsive",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "PRINCIPAL -> #/transfers: no uncaught exception",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "PRINCIPAL -> #/transfers: no console errors/warnings",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "PRINCIPAL -> #/transfers: stays on route (no ACCESS_DENIED bounce)",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "PRINCIPAL -> #/transfers: renders content",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "FORMMASTER -> #/academicRecord: main thread stays responsive",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "FORMMASTER -> #/academicRecord: no uncaught exception",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "FORMMASTER -> #/academicRecord: no console errors/warnings",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "FORMMASTER -> #/academicRecord: stays on route (no ACCESS_DENIED bounce)",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "FORMMASTER -> #/academicRecord: renders content",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "TEACHER -> #/academicRecord: main thread stays responsive",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "TEACHER -> #/academicRecord: no uncaught exception",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "TEACHER -> #/academicRecord: no console errors/warnings",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "TEACHER -> #/academicRecord: stays on route (no ACCESS_DENIED bounce)",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "TEACHER -> #/academicRecord: renders content",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "PRINCIPAL -> #/accounts: main thread stays responsive",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "PRINCIPAL -> #/accounts: no uncaught exception",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "PRINCIPAL -> #/accounts: no console errors/warnings",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "PRINCIPAL -> #/accounts: stays on route (no ACCESS_DENIED bounce)",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "PRINCIPAL -> #/accounts: renders content",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "FORMMASTER -> #/leadership: main thread stays responsive",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "FORMMASTER -> #/leadership: no uncaught exception",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "FORMMASTER -> #/leadership: no console errors/warnings",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "FORMMASTER -> #/leadership: stays on route (no ACCESS_DENIED bounce)",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "FORMMASTER -> #/leadership: renders content",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "TEACHER -> #/materials: main thread stays responsive",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "TEACHER -> #/materials: no uncaught exception",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "TEACHER -> #/materials: no console errors/warnings",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "TEACHER -> #/materials: stays on route (no ACCESS_DENIED bounce)",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "TEACHER -> #/materials: renders content",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "PRINCIPAL -> #/materials: main thread stays responsive",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "PRINCIPAL -> #/materials: no uncaught exception",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "PRINCIPAL -> #/materials: no console errors/warnings",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "PRINCIPAL -> #/materials: stays on route (no ACCESS_DENIED bounce)",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "PRINCIPAL -> #/materials: renders content",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "FORMMASTER -> #/materials: main thread stays responsive",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "FORMMASTER -> #/materials: no uncaught exception",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "FORMMASTER -> #/materials: no console errors/warnings",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "FORMMASTER -> #/materials: stays on route (no ACCESS_DENIED bounce)",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "FORMMASTER -> #/materials: renders content",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "TEACHER -> #/aiQuestions: main thread stays responsive",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "TEACHER -> #/aiQuestions: no uncaught exception",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "TEACHER -> #/aiQuestions: no console errors/warnings",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "TEACHER -> #/aiQuestions: stays on route (no ACCESS_DENIED bounce)",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "TEACHER -> #/aiQuestions: renders content",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "PRINCIPAL -> #/aiQuestions: main thread stays responsive",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "PRINCIPAL -> #/aiQuestions: no uncaught exception",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "PRINCIPAL -> #/aiQuestions: no console errors/warnings",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "PRINCIPAL -> #/aiQuestions: stays on route (no ACCESS_DENIED bounce)",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "PRINCIPAL -> #/aiQuestions: renders content",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "FORMMASTER -> #/aiQuestions: main thread stays responsive",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "FORMMASTER -> #/aiQuestions: no uncaught exception",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "FORMMASTER -> #/aiQuestions: no console errors/warnings",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "FORMMASTER -> #/aiQuestions: stays on route (no ACCESS_DENIED bounce)",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "FORMMASTER -> #/aiQuestions: renders content",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "TEACHER -> #/questionBank: main thread stays responsive",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "TEACHER -> #/questionBank: no uncaught exception",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "TEACHER -> #/questionBank: no console errors/warnings",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "TEACHER -> #/questionBank: stays on route (no ACCESS_DENIED bounce)",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "TEACHER -> #/questionBank: renders content",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "PRINCIPAL -> #/questionBank: main thread stays responsive",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "PRINCIPAL -> #/questionBank: no uncaught exception",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "PRINCIPAL -> #/questionBank: no console errors/warnings",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "PRINCIPAL -> #/questionBank: stays on route (no ACCESS_DENIED bounce)",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "PRINCIPAL -> #/questionBank: renders content",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "FORMMASTER -> #/questionBank: main thread stays responsive",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "FORMMASTER -> #/questionBank: no uncaught exception",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "FORMMASTER -> #/questionBank: no console errors/warnings",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "FORMMASTER -> #/questionBank: stays on route (no ACCESS_DENIED bounce)",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "FORMMASTER -> #/questionBank: renders content",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "PRINCIPAL -> #/letterhead: main thread stays responsive",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "PRINCIPAL -> #/letterhead: no uncaught exception",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "PRINCIPAL -> #/letterhead: no console errors/warnings",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "PRINCIPAL -> #/letterhead: stays on route (no ACCESS_DENIED bounce)",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "PRINCIPAL -> #/letterhead: renders content",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "PRINCIPAL -> #/reports: main thread stays responsive",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "PRINCIPAL -> #/reports: no uncaught exception",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "PRINCIPAL -> #/reports: no console errors/warnings",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "PRINCIPAL -> #/reports: stays on route (no ACCESS_DENIED bounce)",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "PRINCIPAL -> #/reports: renders content",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "PRINCIPAL -> #/documents: main thread stays responsive",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "PRINCIPAL -> #/documents: no uncaught exception",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "PRINCIPAL -> #/documents: no console errors/warnings",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "PRINCIPAL -> #/documents: stays on route (no ACCESS_DENIED bounce)",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "PRINCIPAL -> #/documents: renders content",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "login EXAM: app shell shown, no page errors",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "EXAM: NAV has entries",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "login GUIDANCE: app shell shown, no page errors",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "GUIDANCE: NAV has entries",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "EXAM -> #/dashboard: main thread stays responsive",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "EXAM -> #/dashboard: no uncaught exception",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "EXAM -> #/dashboard: no console errors/warnings",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "EXAM -> #/dashboard: stays on route (no ACCESS_DENIED bounce)",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "EXAM -> #/dashboard: renders content",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "GUIDANCE -> #/dashboard: main thread stays responsive",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "GUIDANCE -> #/dashboard: no uncaught exception",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "GUIDANCE -> #/dashboard: no console errors/warnings",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "GUIDANCE -> #/dashboard: stays on route (no ACCESS_DENIED bounce)",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "GUIDANCE -> #/dashboard: renders content",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "EXAM -> #/examOffice: main thread stays responsive",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "EXAM -> #/examOffice: no uncaught exception",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "EXAM -> #/examOffice: no console errors/warnings",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "EXAM -> #/examOffice: stays on route (no ACCESS_DENIED bounce)",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "EXAM -> #/examOffice: renders content",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "GUIDANCE -> #/students: main thread stays responsive",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "GUIDANCE -> #/students: no uncaught exception",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "GUIDANCE -> #/students: no console errors/warnings",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "GUIDANCE -> #/students: stays on route (no ACCESS_DENIED bounce)",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "GUIDANCE -> #/students: renders content",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "EXAM -> #/academicRecord: main thread stays responsive",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "EXAM -> #/academicRecord: no uncaught exception",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "EXAM -> #/academicRecord: no console errors/warnings",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "EXAM -> #/academicRecord: stays on route (no ACCESS_DENIED bounce)",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "EXAM -> #/academicRecord: renders content",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "login INSPECTOR: app shell shown, no page errors",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "INSPECTOR: NAV has entries",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "GUIDANCE -> #/leadership: main thread stays responsive",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "GUIDANCE -> #/leadership: no uncaught exception",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "GUIDANCE -> #/leadership: no console errors/warnings",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "GUIDANCE -> #/leadership: stays on route (no ACCESS_DENIED bounce)",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "GUIDANCE -> #/leadership: renders content",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "EXAM -> #/reports: main thread stays responsive",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "EXAM -> #/reports: no uncaught exception",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "EXAM -> #/reports: no console errors/warnings",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "EXAM -> #/reports: stays on route (no ACCESS_DENIED bounce)",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "EXAM -> #/reports: renders content",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "INSPECTOR -> #/dashboard: main thread stays responsive",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "INSPECTOR -> #/dashboard: no uncaught exception",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "INSPECTOR -> #/dashboard: no console errors/warnings",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "INSPECTOR -> #/dashboard: stays on route (no ACCESS_DENIED bounce)",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "INSPECTOR -> #/dashboard: renders content",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "GUIDANCE -> #/reports: main thread stays responsive",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "GUIDANCE -> #/reports: no uncaught exception",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "GUIDANCE -> #/reports: no console errors/warnings",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "GUIDANCE -> #/reports: stays on route (no ACCESS_DENIED bounce)",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "GUIDANCE -> #/reports: renders content",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "INSPECTOR -> #/schools: main thread stays responsive",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "INSPECTOR -> #/schools: no uncaught exception",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "INSPECTOR -> #/schools: no console errors/warnings",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "INSPECTOR -> #/schools: stays on route (no ACCESS_DENIED bounce)",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "INSPECTOR -> #/schools: renders content",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "INSPECTOR -> #/inspections: main thread stays responsive",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "INSPECTOR -> #/inspections: no uncaught exception",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "INSPECTOR -> #/inspections: no console errors/warnings",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "INSPECTOR -> #/inspections: stays on route (no ACCESS_DENIED bounce)",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "INSPECTOR -> #/inspections: renders content",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "INSPECTOR -> #/teacherEval: main thread stays responsive",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "INSPECTOR -> #/teacherEval: no uncaught exception",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "INSPECTOR -> #/teacherEval: no console errors/warnings",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "INSPECTOR -> #/teacherEval: stays on route (no ACCESS_DENIED bounce)",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "INSPECTOR -> #/teacherEval: renders content",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "INSPECTOR -> #/compliance: main thread stays responsive",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "INSPECTOR -> #/compliance: no uncaught exception",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "INSPECTOR -> #/compliance: no console errors/warnings",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "INSPECTOR -> #/compliance: stays on route (no ACCESS_DENIED bounce)",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "INSPECTOR -> #/compliance: renders content",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "INSPECTOR -> #/actions: main thread stays responsive",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "INSPECTOR -> #/actions: no uncaught exception",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "INSPECTOR -> #/actions: no console errors/warnings",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "INSPECTOR -> #/actions: stays on route (no ACCESS_DENIED bounce)",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "INSPECTOR -> #/actions: renders content",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "login AUDITOR: app shell shown, no page errors",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "AUDITOR: NAV has entries",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "login STUDENT: app shell shown, no page errors",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "STUDENT: NAV has entries",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "AUDITOR -> #/dashboard: main thread stays responsive",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "AUDITOR -> #/dashboard: no uncaught exception",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "AUDITOR -> #/dashboard: no console errors/warnings",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "AUDITOR -> #/dashboard: stays on route (no ACCESS_DENIED bounce)",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "AUDITOR -> #/dashboard: renders content",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "STUDENT -> #/myChild: main thread stays responsive",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "STUDENT -> #/myChild: no uncaught exception",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "STUDENT -> #/myChild: no console errors/warnings",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "STUDENT -> #/myChild: stays on route (no ACCESS_DENIED bounce)",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "STUDENT -> #/myChild: renders content",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "AUDITOR -> #/schools: main thread stays responsive",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "AUDITOR -> #/schools: no uncaught exception",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "AUDITOR -> #/schools: no console errors/warnings",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "AUDITOR -> #/schools: stays on route (no ACCESS_DENIED bounce)",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "AUDITOR -> #/schools: renders content",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "AUDITOR -> #/inspections: main thread stays responsive",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "AUDITOR -> #/inspections: no uncaught exception",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "AUDITOR -> #/inspections: no console errors/warnings",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "AUDITOR -> #/inspections: stays on route (no ACCESS_DENIED bounce)",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "AUDITOR -> #/inspections: renders content",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "AUDITOR -> #/teacherEval: main thread stays responsive",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "AUDITOR -> #/teacherEval: no uncaught exception",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "AUDITOR -> #/teacherEval: no console errors/warnings",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "AUDITOR -> #/teacherEval: stays on route (no ACCESS_DENIED bounce)",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "AUDITOR -> #/teacherEval: renders content",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "login PARENT: app shell shown, no page errors",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "PARENT: NAV has entries",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "AUDITOR -> #/compliance: main thread stays responsive",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "AUDITOR -> #/compliance: no uncaught exception",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "AUDITOR -> #/compliance: no console errors/warnings",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "AUDITOR -> #/compliance: stays on route (no ACCESS_DENIED bounce)",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "AUDITOR -> #/compliance: renders content",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "PARENT -> #/myChild: main thread stays responsive",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "PARENT -> #/myChild: no uncaught exception",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "PARENT -> #/myChild: no console errors/warnings",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "PARENT -> #/myChild: stays on route (no ACCESS_DENIED bounce)",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "PARENT -> #/myChild: renders content",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "AUDITOR -> #/actions: main thread stays responsive",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "AUDITOR -> #/actions: no uncaught exception",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "AUDITOR -> #/actions: no console errors/warnings",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "AUDITOR -> #/actions: stays on route (no ACCESS_DENIED bounce)",
+      "ok": true
+    },
+    {
+      "area": "page-sweep",
+      "name": "AUDITOR -> #/actions: renders content",
+      "ok": true
+    },
+    {
+      "area": "academic-sessions",
+      "name": "header [current period T2 picked]: visible text matches",
+      "ok": true
+    },
+    {
+      "area": "academic-sessions",
+      "name": "header [current period T2 picked]: no undefined/null/NaN in header",
+      "ok": true
+    },
+    {
+      "area": "academic-sessions",
+      "name": "header [current period T2 picked]: no uncaught exception",
+      "ok": true
+    },
+    {
+      "area": "academic-sessions",
+      "name": "header [current_period_id missing -> falls back to the ACTIVE period]: visible text matches",
+      "ok": true
+    },
+    {
+      "area": "academic-sessions",
+      "name": "header [current_period_id missing -> falls back to the ACTIVE period]: no undefined/null/NaN in header",
+      "ok": true
+    },
+    {
+      "area": "academic-sessions",
+      "name": "header [current_period_id missing -> falls back to the ACTIVE period]: no uncaught exception",
+      "ok": true
+    },
+    {
+      "area": "academic-sessions",
+      "name": "header [periods endpoint fails -> degrades without crashing, no fabricated T3]: visible text matches",
+      "ok": true
+    },
+    {
+      "area": "academic-sessions",
+      "name": "header [periods endpoint fails -> degrades without crashing, no fabricated T3]: no undefined/null/NaN in header",
+      "ok": true
+    },
+    {
+      "area": "academic-sessions",
+      "name": "header [periods endpoint fails -> degrades without crashing, no fabricated T3]: no uncaught exception",
+      "ok": true
+    },
+    {
+      "area": "academic-sessions",
+      "name": "SUPER_ADMIN: periods modal lists all 3 periods",
+      "ok": true
+    },
+    {
+      "area": "academic-sessions",
+      "name": "SUPER_ADMIN: Edit button shown per period (SUPER_ADMIN may edit)",
+      "ok": true
+    },
+    {
+      "area": "academic-sessions",
+      "name": "SUPER_ADMIN: edit modal pre-fills the real code/status",
+      "ok": true
+    },
+    {
+      "area": "academic-sessions",
+      "name": "SUPER_ADMIN: code/name/date inputs enabled",
+      "ok": true
+    },
+    {
+      "area": "academic-sessions",
+      "name": "SUPER_ADMIN: status select enabled",
+      "ok": true
+    },
+    {
+      "area": "academic-sessions",
+      "name": "SUPER_ADMIN: start>end shows validation error",
+      "ok": true
+    },
+    {
+      "area": "academic-sessions",
+      "name": "SUPER_ADMIN: start>end sends no PATCH",
+      "ok": true
+    },
+    {
+      "area": "academic-sessions",
+      "name": "SUPER_ADMIN: status change PATCHes /academic-periods/per-3/status {status:\"ACTIVE\"}",
+      "ok": true
+    },
+    {
+      "area": "academic-sessions",
+      "name": "SUPER_ADMIN: code change PATCHes /academic-periods/per-3 {code:\"T3-REV\"}",
+      "ok": true
+    },
+    {
+      "area": "academic-sessions",
+      "name": "SUPER_ADMIN: periods modal re-opens after save",
+      "ok": true
+    },
+    {
+      "area": "academic-sessions",
+      "name": "SUPER_ADMIN: no uncaught exception through the whole flow",
+      "ok": true
+    },
+    {
+      "area": "academic-sessions",
+      "name": "DIRECTOR: periods modal lists all 3 periods",
+      "ok": true
+    },
+    {
+      "area": "academic-sessions",
+      "name": "DIRECTOR: Edit button shown per period (DIRECTOR may edit)",
+      "ok": true
+    },
+    {
+      "area": "academic-sessions",
+      "name": "DIRECTOR: edit modal pre-fills the real code/status",
+      "ok": true
+    },
+    {
+      "area": "academic-sessions",
+      "name": "DIRECTOR: code/name/date inputs locked",
+      "ok": true
+    },
+    {
+      "area": "academic-sessions",
+      "name": "DIRECTOR: status select enabled",
+      "ok": true
+    },
+    {
+      "area": "academic-sessions",
+      "name": "DIRECTOR: status change PATCHes /academic-periods/per-3/status {status:\"ACTIVE\"}",
+      "ok": true
+    },
+    {
+      "area": "academic-sessions",
+      "name": "DIRECTOR: locked user sends NO detail PATCH",
+      "ok": true
+    },
+    {
+      "area": "academic-sessions",
+      "name": "DIRECTOR: periods modal re-opens after save",
+      "ok": true
+    },
+    {
+      "area": "academic-sessions",
+      "name": "DIRECTOR: no uncaught exception through the whole flow",
+      "ok": true
+    },
+    {
+      "area": "academic-sessions",
+      "name": "PRINCIPAL: periods modal lists all 3 periods",
+      "ok": true
+    },
+    {
+      "area": "academic-sessions",
+      "name": "PRINCIPAL: Edit button shown per period (PRINCIPAL may edit)",
+      "ok": true
+    },
+    {
+      "area": "academic-sessions",
+      "name": "PRINCIPAL: edit modal pre-fills the real code/status",
+      "ok": true
+    },
+    {
+      "area": "academic-sessions",
+      "name": "PRINCIPAL: code/name/date inputs locked",
+      "ok": true
+    },
+    {
+      "area": "academic-sessions",
+      "name": "PRINCIPAL: status select enabled",
+      "ok": true
+    },
+    {
+      "area": "academic-sessions",
+      "name": "PRINCIPAL: status change PATCHes /academic-periods/per-3/status {status:\"ACTIVE\"}",
+      "ok": true
+    },
+    {
+      "area": "academic-sessions",
+      "name": "PRINCIPAL: locked user sends NO detail PATCH",
+      "ok": true
+    },
+    {
+      "area": "academic-sessions",
+      "name": "PRINCIPAL: periods modal re-opens after save",
+      "ok": true
+    },
+    {
+      "area": "academic-sessions",
+      "name": "PRINCIPAL: no uncaught exception through the whole flow",
+      "ok": true
+    },
+    {
+      "area": "academic-sessions",
+      "name": "hostile: code/name rendered as literal text (not interpreted as HTML)",
+      "ok": true
+    },
+    {
+      "area": "academic-sessions",
+      "name": "hostile: no injected elements in the periods table (only the app's own <b> per row, no <img>/onerror)",
+      "ok": true
+    },
+    {
+      "area": "academic-sessions",
+      "name": "hostile: Edit button opened the modal for the hostile-id period (id round-tripped)",
+      "ok": true
+    },
+    {
+      "area": "academic-sessions",
+      "name": "hostile: name with quotes/tags survives into the input value intact",
+      "ok": true
+    },
+    {
+      "area": "academic-sessions",
+      "name": "hostile: Save PATCHes the URL-encoded hostile id (no injection into the path)",
+      "ok": true
+    },
+    {
+      "area": "academic-sessions",
+      "name": "hostile: no script executed anywhere in the flow",
+      "ok": true
+    },
+    {
+      "area": "academic-sessions",
+      "name": "hostile: no uncaught exception",
+      "ok": true
+    },
+    {
+      "area": "academic-sessions",
+      "name": "periods 500: modal shows \"Could not load periods.\" with Retry",
+      "ok": true
+    },
+    {
+      "area": "academic-sessions",
+      "name": "periods 500 -> Retry after recovery renders the table",
+      "ok": true
+    },
+    {
+      "area": "academic-sessions",
+      "name": "failure/retry: no uncaught exception",
+      "ok": true
+    },
+    {
+      "area": "regress-national-admin",
+      "name": "SUPER_ADMIN: #/nationalAdmin keeps the tab responsive after a successful load",
+      "ok": true
+    },
+    {
+      "area": "regress-national-admin",
+      "name": "SUPER_ADMIN: #/nationalAdmin settles (<= 5 renders, not an endless loop)",
+      "ok": true
+    },
+    {
+      "area": "regress-national-admin",
+      "name": "SUPER_ADMIN: #/nationalAdmin shows the aggregates",
+      "ok": true
+    },
+    {
+      "area": "regress-national-admin",
+      "name": "ADMIN: #/nationalAdmin keeps the tab responsive after a successful load",
+      "ok": true
+    },
+    {
+      "area": "regress-national-admin",
+      "name": "ADMIN: #/nationalAdmin settles (<= 5 renders, not an endless loop)",
+      "ok": true
+    },
+    {
+      "area": "regress-national-admin",
+      "name": "ADMIN: #/nationalAdmin shows the aggregates",
+      "ok": true
+    },
+    {
+      "area": "regress-exam-office-bulk",
+      "name": "Exam Office [ordinary]: \"Approve all submitted\" exists and calls the handler with the exact session/term",
+      "ok": true
+    },
+    {
+      "area": "regress-exam-office-bulk",
+      "name": "Exam Office [ordinary]: \"Publish all approved\" exists and calls the handler with the exact session/term",
+      "ok": true
+    },
+    {
+      "area": "regress-exam-office-bulk",
+      "name": "Exam Office [ordinary]: \"Lock all published\" exists and calls the handler with the exact session/term",
+      "ok": true
+    },
+    {
+      "area": "regress-exam-office-bulk",
+      "name": "Exam Office [ordinary]: \"Approve selected\" exists and calls the handler with the exact session/term",
+      "ok": true
+    },
+    {
+      "area": "regress-exam-office-bulk",
+      "name": "Exam Office [ordinary]: \"Publish selected\" exists and calls the handler with the exact session/term",
+      "ok": true
+    },
+    {
+      "area": "regress-exam-office-bulk",
+      "name": "Exam Office [ordinary]: no injected script ran",
+      "ok": true
+    },
+    {
+      "area": "regress-exam-office-bulk",
+      "name": "Exam Office [apostrophe in session]: \"Approve all submitted\" exists and calls the handler with the exact session/term",
+      "ok": true
+    },
+    {
+      "area": "regress-exam-office-bulk",
+      "name": "Exam Office [apostrophe in session]: \"Publish all approved\" exists and calls the handler with the exact session/term",
+      "ok": true
+    },
+    {
+      "area": "regress-exam-office-bulk",
+      "name": "Exam Office [apostrophe in session]: \"Lock all published\" exists and calls the handler with the exact session/term",
+      "ok": true
+    },
+    {
+      "area": "regress-exam-office-bulk",
+      "name": "Exam Office [apostrophe in session]: \"Approve selected\" exists and calls the handler with the exact session/term",
+      "ok": true
+    },
+    {
+      "area": "regress-exam-office-bulk",
+      "name": "Exam Office [apostrophe in session]: \"Publish selected\" exists and calls the handler with the exact session/term",
+      "ok": true
+    },
+    {
+      "area": "regress-exam-office-bulk",
+      "name": "Exam Office [apostrophe in session]: no injected script ran",
+      "ok": true
+    },
+    {
+      "area": "regress-exam-office-bulk",
+      "name": "Exam Office [entity-smuggled term]: \"Approve all submitted\" exists and calls the handler with the exact session/term",
+      "ok": true
+    },
+    {
+      "area": "regress-exam-office-bulk",
+      "name": "Exam Office [entity-smuggled term]: \"Publish all approved\" exists and calls the handler with the exact session/term",
+      "ok": true
+    },
+    {
+      "area": "regress-exam-office-bulk",
+      "name": "Exam Office [entity-smuggled term]: \"Lock all published\" exists and calls the handler with the exact session/term",
+      "ok": true
+    },
+    {
+      "area": "regress-exam-office-bulk",
+      "name": "Exam Office [entity-smuggled term]: \"Approve selected\" exists and calls the handler with the exact session/term",
+      "ok": true
+    },
+    {
+      "area": "regress-exam-office-bulk",
+      "name": "Exam Office [entity-smuggled term]: \"Publish selected\" exists and calls the handler with the exact session/term",
+      "ok": true
+    },
+    {
+      "area": "regress-exam-office-bulk",
+      "name": "Exam Office [entity-smuggled term]: no injected script ran",
+      "ok": true
+    },
+    {
+      "area": "regress-welcome-dialog",
+      "name": "u_teacher: Welcome dialog is shown on first run",
+      "ok": true
+    },
+    {
+      "area": "regress-welcome-dialog",
+      "name": "u_teacher: primary button closes the dialog and navigates",
+      "ok": true
+    },
+    {
+      "area": "regress-welcome-dialog",
+      "name": "u_teacher: primary button records first-run as done",
+      "ok": true
+    },
+    {
+      "area": "regress-welcome-dialog",
+      "name": "u_teacher: primary button raises no error",
+      "ok": true
+    },
+    {
+      "area": "regress-welcome-dialog",
+      "name": "u_admin: Welcome dialog is shown on first run",
+      "ok": true
+    },
+    {
+      "area": "regress-welcome-dialog",
+      "name": "u_admin: primary button closes the dialog and navigates",
+      "ok": true
+    },
+    {
+      "area": "regress-welcome-dialog",
+      "name": "u_admin: primary button records first-run as done",
+      "ok": true
+    },
+    {
+      "area": "regress-welcome-dialog",
+      "name": "u_admin: primary button raises no error",
+      "ok": true
+    },
+    {
+      "area": "regress-stored-xss",
+      "name": "no data field on teachers/schools/subjects/inspections/accounts/students pages renders as live HTML",
+      "ok": true
+    },
+    {
+      "area": "regress-stored-xss",
+      "name": "geoScopeLabel() returns HTML-safe text for hostile lga/state",
+      "ok": true
+    },
+    {
+      "area": "pattern-jsStr-vs-manual-replace",
+      "name": "jsStr() round-trips \"plain\" intact with no injection (single-quoted attribute)",
+      "ok": true
+    },
+    {
+      "area": "pattern-jsStr-vs-manual-replace",
+      "name": "jsStr() round-trips \"apostrophe\" intact with no injection (single-quoted attribute)",
+      "ok": true
+    },
+    {
+      "area": "pattern-jsStr-vs-manual-replace",
+      "name": "jsStr() round-trips \"entity_quot\" intact with no injection (single-quoted attribute)",
+      "ok": true
+    },
+    {
+      "area": "pattern-jsStr-vs-manual-replace",
+      "name": "jsStr() round-trips \"entity_num\" intact with no injection (single-quoted attribute)",
+      "ok": true
+    },
+    {
+      "area": "academic-header",
+      "name": "header: current_period_id points at a COMPLETED period -> that period wins — no exception",
+      "ok": true
+    },
+    {
+      "area": "academic-header",
+      "name": "header: current_period_id points at a COMPLETED period -> that period wins — .sess element exists",
+      "ok": true
+    },
+    {
+      "area": "academic-header",
+      "name": "header: current_period_id points at a COMPLETED period -> that period wins — term=T1",
+      "ok": true
+    },
+    {
+      "area": "academic-header",
+      "name": "header: current_period_id points at a COMPLETED period -> that period wins — session shown in header",
+      "ok": true
+    },
+    {
+      "area": "academic-header",
+      "name": "header: current_period_id points at a COMPLETED period -> that period wins — term shown in header",
+      "ok": true
+    },
+    {
+      "area": "academic-header",
+      "name": "header: no current_period_id -> the ACTIVE period is used — no exception",
+      "ok": true
+    },
+    {
+      "area": "academic-header",
+      "name": "header: no current_period_id -> the ACTIVE period is used — .sess element exists",
+      "ok": true
+    },
+    {
+      "area": "academic-header",
+      "name": "header: no current_period_id -> the ACTIVE period is used — term=T2",
+      "ok": true
+    },
+    {
+      "area": "academic-header",
+      "name": "header: no current_period_id -> the ACTIVE period is used — session shown in header",
+      "ok": true
+    },
+    {
+      "area": "academic-header",
+      "name": "header: no current_period_id -> the ACTIVE period is used — term shown in header",
+      "ok": true
+    },
+    {
+      "area": "academic-header",
+      "name": "header: stale current_period_id (not in list) -> falls to ACTIVE — no exception",
+      "ok": true
+    },
+    {
+      "area": "academic-header",
+      "name": "header: stale current_period_id (not in list) -> falls to ACTIVE — .sess element exists",
+      "ok": true
+    },
+    {
+      "area": "academic-header",
+      "name": "header: stale current_period_id (not in list) -> falls to ACTIVE — term=T2",
+      "ok": true
+    },
+    {
+      "area": "academic-header",
+      "name": "header: stale current_period_id (not in list) -> falls to ACTIVE — session shown in header",
+      "ok": true
+    },
+    {
+      "area": "academic-header",
+      "name": "header: stale current_period_id (not in list) -> falls to ACTIVE — term shown in header",
+      "ok": true
+    },
+    {
+      "area": "academic-header",
+      "name": "header: nothing ACTIVE -> last period in list — no exception",
+      "ok": true
+    },
+    {
+      "area": "academic-header",
+      "name": "header: nothing ACTIVE -> last period in list — .sess element exists",
+      "ok": true
+    },
+    {
+      "area": "academic-header",
+      "name": "header: nothing ACTIVE -> last period in list — term=T2",
+      "ok": true
+    },
+    {
+      "area": "academic-header",
+      "name": "header: nothing ACTIVE -> last period in list — session shown in header",
+      "ok": true
+    },
+    {
+      "area": "academic-header",
+      "name": "header: nothing ACTIVE -> last period in list — term shown in header",
+      "ok": true
+    },
+    {
+      "area": "academic-header",
+      "name": "header: periods endpoint returns 500 -> degrades, session still shown, no crash — no exception",
+      "ok": true
+    },
+    {
+      "area": "academic-header",
+      "name": "header: periods endpoint returns 500 -> degrades, session still shown, no crash — .sess element exists",
+      "ok": true
+    },
+    {
+      "area": "academic-header",
+      "name": "header: periods endpoint returns 500 -> degrades, session still shown, no crash — session shown in header",
+      "ok": true
+    },
+    {
+      "area": "academic-header",
+      "name": "header: no assignment -> fallback, no crash — no exception",
+      "ok": true
+    },
+    {
+      "area": "academic-header",
+      "name": "header: no assignment -> fallback, no crash — .sess element exists",
+      "ok": true
+    },
+    {
+      "area": "academic-header",
+      "name": "header: period code with apostrophe/markup is shown as TEXT, not interpreted — no exception",
+      "ok": true
+    },
+    {
+      "area": "academic-header",
+      "name": "header: period code with apostrophe/markup is shown as TEXT, not interpreted — .sess element exists",
+      "ok": true
+    },
+    {
+      "area": "academic-header",
+      "name": "header: period code with apostrophe/markup is shown as TEXT, not interpreted — term=T'1 \"<b>x</b>\" &quot;",
+      "ok": true
+    },
+    {
+      "area": "academic-header",
+      "name": "header: period code with apostrophe/markup is shown as TEXT, not interpreted — session shown in header",
+      "ok": true
+    },
+    {
+      "area": "academic-header",
+      "name": "header: period code with apostrophe/markup is shown as TEXT, not interpreted — no markup injected into header",
+      "ok": true
+    },
+    {
+      "area": "academic-header",
+      "name": "header: aggregate scope (no school) does not fabricate a term",
+      "ok": true
+    },
+    {
+      "area": "service-worker",
+      "name": "SW precache list: all 42 entries exist on disk",
+      "ok": true
+    },
+    {
+      "area": "welcome-dialog",
+      "name": "welcome SUPER_ADMIN: dialog appears on first run",
+      "ok": true
+    },
+    {
+      "area": "welcome-dialog",
+      "name": "welcome SUPER_ADMIN: primary button closes dialog & records first-run",
+      "ok": true
+    },
+    {
+      "area": "welcome-dialog",
+      "name": "welcome SUPER_ADMIN: not shown again after completion",
+      "ok": true
+    },
+    {
+      "area": "welcome-dialog",
+      "name": "welcome ADMIN: dialog appears on first run",
+      "ok": true
+    },
+    {
+      "area": "welcome-dialog",
+      "name": "welcome ADMIN: primary button closes dialog & records first-run",
+      "ok": true
+    },
+    {
+      "area": "welcome-dialog",
+      "name": "welcome ADMIN: primary button navigates to #/dashboard",
+      "ok": true
+    },
+    {
+      "area": "welcome-dialog",
+      "name": "welcome ADMIN: not shown again after completion",
+      "ok": true
+    },
+    {
+      "area": "welcome-dialog",
+      "name": "welcome DIRECTOR: dialog appears on first run",
+      "ok": true
+    },
+    {
+      "area": "welcome-dialog",
+      "name": "welcome DIRECTOR: primary button closes dialog & records first-run",
+      "ok": true
+    },
+    {
+      "area": "welcome-dialog",
+      "name": "welcome DIRECTOR: primary button navigates to #/dashboard",
+      "ok": true
+    },
+    {
+      "area": "welcome-dialog",
+      "name": "welcome DIRECTOR: not shown again after completion",
+      "ok": true
+    },
+    {
+      "area": "welcome-dialog",
+      "name": "welcome PRINCIPAL: dialog appears on first run",
+      "ok": true
+    },
+    {
+      "area": "welcome-dialog",
+      "name": "welcome PRINCIPAL: primary button closes dialog & records first-run",
+      "ok": true
+    },
+    {
+      "area": "welcome-dialog",
+      "name": "welcome PRINCIPAL: not shown again after completion",
+      "ok": true
+    },
+    {
+      "area": "welcome-dialog",
+      "name": "welcome TEACHER: dialog appears on first run",
+      "ok": true
+    },
+    {
+      "area": "welcome-dialog",
+      "name": "welcome TEACHER: primary button closes dialog & records first-run",
+      "ok": true
+    },
+    {
+      "area": "welcome-dialog",
+      "name": "welcome TEACHER: primary button navigates to #/students",
+      "ok": true
+    },
+    {
+      "area": "welcome-dialog",
+      "name": "welcome TEACHER: not shown again after completion",
+      "ok": true
+    },
+    {
+      "area": "welcome-dialog",
+      "name": "welcome TEACHER: Close button closes dialog",
+      "ok": true
+    },
+    {
+      "area": "welcome-dialog",
+      "name": "welcome TEACHER: ✕ button closes dialog",
+      "ok": true
+    },
+    {
+      "area": "welcome-dialog",
+      "name": "welcome FORMMASTER: dialog appears on first run",
+      "ok": true
+    },
+    {
+      "area": "welcome-dialog",
+      "name": "welcome FORMMASTER: primary button closes dialog & records first-run",
+      "ok": true
+    },
+    {
+      "area": "welcome-dialog",
+      "name": "welcome FORMMASTER: primary button navigates to #/students",
+      "ok": true
+    },
+    {
+      "area": "welcome-dialog",
+      "name": "welcome FORMMASTER: not shown again after completion",
+      "ok": true
+    },
+    {
+      "area": "welcome-dialog",
+      "name": "welcome EXAM: dialog appears on first run",
+      "ok": true
+    },
+    {
+      "area": "welcome-dialog",
+      "name": "welcome EXAM: primary button closes dialog & records first-run",
+      "ok": true
+    },
+    {
+      "area": "welcome-dialog",
+      "name": "welcome EXAM: not shown again after completion",
+      "ok": true
+    },
+    {
+      "area": "welcome-dialog",
+      "name": "welcome GUIDANCE: dialog appears on first run",
+      "ok": true
+    },
+    {
+      "area": "welcome-dialog",
+      "name": "welcome GUIDANCE: primary button closes dialog & records first-run",
+      "ok": true
+    },
+    {
+      "area": "welcome-dialog",
+      "name": "welcome GUIDANCE: not shown again after completion",
+      "ok": true
+    },
+    {
+      "area": "welcome-dialog",
+      "name": "welcome INSPECTOR: dialog appears on first run",
+      "ok": true
+    },
+    {
+      "area": "welcome-dialog",
+      "name": "welcome INSPECTOR: primary button closes dialog & records first-run",
+      "ok": true
+    },
+    {
+      "area": "welcome-dialog",
+      "name": "welcome INSPECTOR: primary button navigates to #/inspections",
+      "ok": true
+    },
+    {
+      "area": "welcome-dialog",
+      "name": "welcome INSPECTOR: not shown again after completion",
+      "ok": true
+    },
+    {
+      "area": "welcome-dialog",
+      "name": "welcome AUDITOR: dialog appears on first run",
+      "ok": true
+    },
+    {
+      "area": "welcome-dialog",
+      "name": "welcome AUDITOR: primary button closes dialog & records first-run",
+      "ok": true
+    },
+    {
+      "area": "welcome-dialog",
+      "name": "welcome AUDITOR: not shown again after completion",
+      "ok": true
+    },
+    {
+      "area": "welcome-dialog",
+      "name": "welcome STUDENT: dialog appears on first run",
+      "ok": true
+    },
+    {
+      "area": "welcome-dialog",
+      "name": "welcome STUDENT: primary button closes dialog & records first-run",
+      "ok": true
+    },
+    {
+      "area": "welcome-dialog",
+      "name": "welcome STUDENT: primary button navigates to #/myChild",
+      "ok": true
+    },
+    {
+      "area": "welcome-dialog",
+      "name": "welcome STUDENT: not shown again after completion",
+      "ok": true
+    },
+    {
+      "area": "welcome-dialog",
+      "name": "welcome PARENT: dialog appears on first run",
+      "ok": true
+    },
+    {
+      "area": "welcome-dialog",
+      "name": "welcome PARENT: primary button closes dialog & records first-run",
+      "ok": true
+    },
+    {
+      "area": "welcome-dialog",
+      "name": "welcome PARENT: primary button navigates to #/myChild",
+      "ok": true
+    },
+    {
+      "area": "welcome-dialog",
+      "name": "welcome PARENT: not shown again after completion",
+      "ok": true
+    },
+    {
+      "area": "standalone-pages",
+      "name": "exam-editor.html: loads (HTTP 200)",
+      "ok": true
+    },
+    {
+      "area": "standalone-pages",
+      "name": "exam-editor.html: page stays responsive after load",
+      "ok": true
+    },
+    {
+      "area": "standalone-pages",
+      "name": "exam-editor.html: renders visible content",
+      "ok": true
+    },
+    {
+      "area": "standalone-pages",
+      "name": "exam-editor.html: no duplicate ids in live DOM",
+      "ok": true
+    },
+    {
+      "area": "standalone-pages",
+      "name": "exam-editor.html: all inline handlers compile",
+      "ok": true
+    },
+    {
+      "area": "standalone-pages",
+      "name": "exam-editor.html: no uncaught exceptions when CDN libraries are unreachable (offline condition)",
+      "ok": false,
+      "detail": "ReferenceError: Quill is not defined"
+    },
+    {
+      "area": "standalone-pages",
+      "name": "template-designer.html: loads (HTTP 200)",
+      "ok": true
+    },
+    {
+      "area": "standalone-pages",
+      "name": "template-designer.html: page stays responsive after load",
+      "ok": true
+    },
+    {
+      "area": "standalone-pages",
+      "name": "template-designer.html: renders visible content",
+      "ok": true
+    },
+    {
+      "area": "standalone-pages",
+      "name": "template-designer.html: no duplicate ids in live DOM",
+      "ok": true
+    },
+    {
+      "area": "standalone-pages",
+      "name": "template-designer.html: all inline handlers compile",
+      "ok": true
+    },
+    {
+      "area": "standalone-pages",
+      "name": "template-designer.html: no uncaught exceptions when CDN libraries are unreachable (offline condition)",
+      "ok": true
+    },
+    {
+      "area": "standalone-pages",
+      "name": "verify.html: loads (HTTP 200)",
+      "ok": true
+    },
+    {
+      "area": "standalone-pages",
+      "name": "verify.html: page stays responsive after load",
+      "ok": true
+    },
+    {
+      "area": "standalone-pages",
+      "name": "verify.html: renders visible content",
+      "ok": true
+    },
+    {
+      "area": "standalone-pages",
+      "name": "verify.html: no duplicate ids in live DOM",
+      "ok": true
+    },
+    {
+      "area": "standalone-pages",
+      "name": "verify.html: all inline handlers compile",
+      "ok": true
+    },
+    {
+      "area": "standalone-pages",
+      "name": "verify.html: no uncaught exceptions when CDN libraries are unreachable (offline condition)",
+      "ok": true
+    },
+    {
+      "area": "standalone-pages",
+      "name": "verify.html [valid document with hostile fields]: no uncaught exception",
+      "ok": true
+    },
+    {
+      "area": "standalone-pages",
+      "name": "verify.html [valid document with hostile fields]: shows a result state",
+      "ok": true
+    },
+    {
+      "area": "standalone-pages",
+      "name": "verify.html [valid document with hostile fields]: injected script did not run",
+      "ok": true
+    },
+    {
+      "area": "standalone-pages",
+      "name": "verify.html [valid document with hostile fields]: no raw <img>/<svg>/<script> from data in DOM",
+      "ok": true
+    },
+    {
+      "area": "standalone-pages",
+      "name": "verify.html [revoked with hostile reason]: no uncaught exception",
+      "ok": true
+    },
+    {
+      "area": "standalone-pages",
+      "name": "verify.html [revoked with hostile reason]: shows a result state",
+      "ok": true
+    },
+    {
+      "area": "standalone-pages",
+      "name": "verify.html [revoked with hostile reason]: injected script did not run",
+      "ok": true
+    },
+    {
+      "area": "standalone-pages",
+      "name": "verify.html [revoked with hostile reason]: no raw <img>/<svg>/<script> from data in DOM",
+      "ok": true
+    },
+    {
+      "area": "standalone-pages",
+      "name": "verify.html [404 not found]: no uncaught exception",
+      "ok": true
+    },
+    {
+      "area": "standalone-pages",
+      "name": "verify.html [404 not found]: shows a result state",
+      "ok": true
+    },
+    {
+      "area": "standalone-pages",
+      "name": "verify.html [429 rate limited]: no uncaught exception",
+      "ok": true
+    },
+    {
+      "area": "standalone-pages",
+      "name": "verify.html [429 rate limited]: shows a result state",
+      "ok": true
+    },
+    {
+      "area": "standalone-pages",
+      "name": "verify.html [500 server error]: no uncaught exception",
+      "ok": true
+    },
+    {
+      "area": "standalone-pages",
+      "name": "verify.html [500 server error]: shows a result state",
+      "ok": true
+    },
+    {
+      "area": "offline",
+      "name": "service worker registers and activates",
+      "ok": true
+    },
+    {
+      "area": "offline",
+      "name": "page is controlled by the service worker after reload",
+      "ok": true
+    },
+    {
+      "area": "offline",
+      "name": "shell assets are cached by the SW",
+      "ok": true
+    },
+    {
+      "area": "offline",
+      "name": "index.html loads from cache while offline",
+      "ok": true
+    },
+    {
+      "area": "offline",
+      "name": "login form is present while offline",
+      "ok": true
+    },
+    {
+      "area": "offline",
+      "name": "verify.html shell loads from cache while offline",
+      "ok": true
+    },
+    {
+      "area": "offline",
+      "name": "exam-editor.html shell loads from cache while offline",
+      "ok": true
+    },
+    {
+      "area": "offline",
+      "name": "template-designer.html shell loads from cache while offline",
+      "ok": true
+    },
+    {
+      "area": "offline",
+      "name": "offline sign-in works with credentials cached from a previous online sign-in",
+      "ok": true
+    },
+    {
+      "area": "offline",
+      "name": "every TEACHER page renders while offline",
+      "ok": true
+    },
+    {
+      "area": "offline",
+      "name": "no uncaught exceptions during offline scenarios",
+      "ok": false,
+      "detail": "ReferenceError: Quill is not defined"
+    },
+    {
+      "area": "security-headers",
+      "name": "index.html declares a CSP",
+      "ok": true
+    },
+    {
+      "area": "security-headers",
+      "name": "CSP has no wildcard script-src",
+      "ok": true
+    },
+    {
+      "area": "security-headers",
+      "name": "CSP script-src does not allow 'unsafe-eval'",
+      "ok": true
+    },
+    {
+      "area": "accessibility",
+      "name": "document has a lang attribute",
+      "ok": true
+    },
+    {
+      "area": "accessibility",
+      "name": "skip-to-content link present",
+      "ok": true
+    },
+    {
+      "area": "accessibility",
+      "name": "viewport meta does not disable zoom",
+      "ok": true
+    },
+    {
+      "area": "accessibility",
+      "name": "modal declares role=dialog / aria-modal",
+      "ok": true
+    },
+    {
+      "area": "accessibility",
+      "name": "modal moves keyboard focus inside on open",
+      "ok": false,
+      "detail": "{\"role\":\"dialog\",\"ariaModal\":\"true\",\"focusInside\":false}"
+    },
+    {
+      "area": "accessibility",
+      "name": "Escape closes the modal",
+      "ok": true
+    },
+    {
+      "area": "accessibility",
+      "name": "interactive controls all have an accessible name",
+      "ok": true
+    },
+    {
+      "area": "accessibility",
+      "name": "images all have alt attributes",
+      "ok": false,
+      "detail": "1: <img src=\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' (ADMIN:branding)"
+    },
+    {
+      "area": "accessibility",
+      "name": "form fields all have a label / aria-label",
+      "ok": false,
+      "detail": "48 distinct unlabeled fields: INPUT[ph=Search…] (ADMIN:schools) ; SELECT (ADMIN:schools,ADMIN:students,ADMIN:teachers,ADMIN:subjects…) ; INPUT[ph=🔍 Search students b] (ADMIN:students,TEACHER:students) ; INPUT[ph=Search… (name / code] (ADMIN:teachers) ; SELECT#exs-subject (ADMIN:examSlips) ; INPUT#exs-date (ADMIN:examSlips) ; INPUT#exs-time (ADMIN:examSlips) ; INPUT#exs-venue[ph=Venue] (ADMIN:examSlips)"
+    },
+    {
+      "area": "accessibility",
+      "name": "no duplicate ids in rendered pages",
+      "ok": true
+    },
+    {
+      "area": "responsive",
+      "name": "TEACHER @ phone 360x640: no page has horizontal page-level overflow",
+      "ok": true
+    },
+    {
+      "area": "responsive",
+      "name": "TEACHER @ phone: navigation toggle exists (sidebar not permanently covering content)",
+      "ok": true
+    },
+    {
+      "area": "responsive",
+      "name": "TEACHER @ tablet 768x1024: no page has horizontal page-level overflow",
+      "ok": true
+    },
+    {
+      "area": "responsive",
+      "name": "TEACHER @ desktop 1280x800: no page has horizontal page-level overflow",
+      "ok": true
+    },
+    {
+      "area": "responsive",
+      "name": "ADMIN @ phone 360x640: no page has horizontal page-level overflow",
+      "ok": true
+    },
+    {
+      "area": "responsive",
+      "name": "ADMIN @ phone: navigation toggle exists (sidebar not permanently covering content)",
+      "ok": true
+    },
+    {
+      "area": "responsive",
+      "name": "ADMIN @ tablet 768x1024: no page has horizontal page-level overflow",
+      "ok": true
+    },
+    {
+      "area": "responsive",
+      "name": "ADMIN @ desktop 1280x800: no page has horizontal page-level overflow",
+      "ok": true
+    },
+    {
+      "area": "responsive",
+      "name": "PARENT @ phone 360x640: no page has horizontal page-level overflow",
+      "ok": true
+    },
+    {
+      "area": "responsive",
+      "name": "PARENT @ phone: navigation toggle exists (sidebar not permanently covering content)",
+      "ok": true
+    },
+    {
+      "area": "responsive",
+      "name": "PARENT @ tablet 768x1024: no page has horizontal page-level overflow",
+      "ok": true
+    },
+    {
+      "area": "responsive",
+      "name": "PARENT @ desktop 1280x800: no page has horizontal page-level overflow",
+      "ok": true
+    },
+    {
+      "area": "performance",
+      "name": "cold load: DOMContentLoaded < 2500ms (measured 221ms)",
+      "ok": true
+    },
+    {
+      "area": "performance",
+      "name": "render(dashboard) with 3000 students < 1500ms (measured 5ms; seeded baseline 2ms)",
+      "ok": true
+    },
+    {
+      "area": "performance",
+      "name": "render(students) with 3000 students < 1500ms (measured 198ms; seeded baseline 2ms)",
+      "ok": true
+    },
+    {
+      "area": "performance",
+      "name": "render(attendance) with 3000 students < 1500ms (measured 0ms; seeded baseline 0ms)",
+      "ok": true
+    },
+    {
+      "area": "performance",
+      "name": "render(idCards) with 3000 students < 1500ms (measured 0ms; seeded baseline 0ms)",
+      "ok": true
+    },
+    {
+      "area": "performance",
+      "name": "render(examSlips) with 3000 students < 1500ms (measured 2ms; seeded baseline 1ms)",
+      "ok": true
+    },
+    {
+      "area": "performance",
+      "name": "render(reports) with 3000 students < 1500ms (measured 1ms; seeded baseline 2ms)",
+      "ok": true
+    },
+    {
+      "area": "performance",
+      "name": "render(audit) with 3000 students < 1500ms (measured 0ms; seeded baseline 1ms)",
+      "ok": true
+    },
+    {
+      "area": "regression",
+      "name": "National Administration (SUPER_ADMIN): tab stays responsive after data loads",
+      "ok": true
+    },
+    {
+      "area": "regression",
+      "name": "National Administration (SUPER_ADMIN): render count settles (<=4, measured 2)",
+      "ok": true
+    },
+    {
+      "area": "regression",
+      "name": "National Administration (SUPER_ADMIN): shows the aggregates",
+      "ok": true
+    },
+    {
+      "area": "regression",
+      "name": "National Administration (SUPER_ADMIN): no request storm while idle",
+      "ok": true
+    },
+    {
+      "area": "regression",
+      "name": "National Administration (ADMIN): tab stays responsive after data loads",
+      "ok": true
+    },
+    {
+      "area": "regression",
+      "name": "National Administration (ADMIN): render count settles (<=4, measured 2)",
+      "ok": true
+    },
+    {
+      "area": "regression",
+      "name": "National Administration (ADMIN): shows the aggregates",
+      "ok": true
+    },
+    {
+      "area": "regression",
+      "name": "National Administration (ADMIN): no request storm while idle",
+      "ok": true
+    },
+    {
+      "area": "regression",
+      "name": "National Administration: backend 503 -> responsive error state",
+      "ok": true
+    },
+    {
+      "area": "regression",
+      "name": "National Administration: recovers after backend returns (retry/refresh)",
+      "ok": true
+    },
+    {
+      "area": "regression",
+      "name": "Exam Office panel [ordinary]: test roster present",
+      "ok": true
+    },
+    {
+      "area": "regression",
+      "name": "Exam Office panel [ordinary]: all 5 bulk buttons fire on a real click with intact arguments",
+      "ok": true
+    },
+    {
+      "area": "regression",
+      "name": "Exam Office panel [ordinary]: no injected script ran",
+      "ok": true
+    },
+    {
+      "area": "regression",
+      "name": "Exam Office panel [ordinary]: no uncaught exceptions",
+      "ok": true
+    },
+    {
+      "area": "regression",
+      "name": "Exam Office panel [apostrophe]: test roster present",
+      "ok": true
+    },
+    {
+      "area": "regression",
+      "name": "Exam Office panel [apostrophe]: all 5 bulk buttons fire on a real click with intact arguments",
+      "ok": true
+    },
+    {
+      "area": "regression",
+      "name": "Exam Office panel [apostrophe]: no injected script ran",
+      "ok": true
+    },
+    {
+      "area": "regression",
+      "name": "Exam Office panel [apostrophe]: no uncaught exceptions",
+      "ok": true
+    },
+    {
+      "area": "regression",
+      "name": "Exam Office panel [entity]: test roster present",
+      "ok": true
+    },
+    {
+      "area": "regression",
+      "name": "Exam Office panel [entity]: all 5 bulk buttons fire on a real click with intact arguments",
+      "ok": true
+    },
+    {
+      "area": "regression",
+      "name": "Exam Office panel [entity]: no injected script ran",
+      "ok": true
+    },
+    {
+      "area": "regression",
+      "name": "Exam Office panel [entity]: no uncaught exceptions",
+      "ok": true
+    },
+    {
+      "area": "hostile-api-pages",
+      "name": "nationalAdmin (server data): hostile state name shown as literal text",
+      "ok": true
+    },
+    {
+      "area": "hostile-api-pages",
+      "name": "nationalAdmin (server data): every rendered handler compiles",
+      "ok": true
+    },
+    {
+      "area": "hostile-api-pages",
+      "name": "nationalAdmin (server data): clicking every control raises no error and runs no injected script",
+      "ok": true
+    },
+    {
+      "area": "hostile-api-pages",
+      "name": "stateAdmin (server data): every rendered handler compiles",
+      "ok": true
+    },
+    {
+      "area": "hostile-api-pages",
+      "name": "stateAdmin (server data): clicking every control raises no error and runs no injected script",
+      "ok": true
+    },
+    {
+      "area": "hostile-api-pages",
+      "name": "school/state screens: no state-name link was dropped by the fix",
+      "ok": true
+    },
+    {
+      "area": "hostile-api-pages",
+      "name": "hostile-api-pages (server data): no injected script ever ran",
+      "ok": true
+    },
+    {
+      "area": "hostile-api-pages",
+      "name": "hostile-api-pages (server data): no uncaught exceptions overall",
+      "ok": true
+    },
+    {
+      "area": "hostile-api-pages",
+      "name": "nationalAdmin (server errors -> Retry buttons): hostile state name shown as literal text",
+      "ok": true
+    },
+    {
+      "area": "hostile-api-pages",
+      "name": "nationalAdmin (server errors -> Retry buttons): every rendered handler compiles",
+      "ok": true
+    },
+    {
+      "area": "hostile-api-pages",
+      "name": "nationalAdmin (server errors -> Retry buttons): clicking every control raises no error and runs no injected script",
+      "ok": true
+    },
+    {
+      "area": "hostile-api-pages",
+      "name": "stateAdmin (server errors -> Retry buttons): every rendered handler compiles",
+      "ok": true
+    },
+    {
+      "area": "hostile-api-pages",
+      "name": "stateAdmin (server errors -> Retry buttons): clicking every control raises no error and runs no injected script",
+      "ok": true
+    },
+    {
+      "area": "hostile-api-pages",
+      "name": "hostile-api-pages (server errors -> Retry buttons): no injected script ever ran",
+      "ok": true
+    },
+    {
+      "area": "hostile-api-pages",
+      "name": "hostile-api-pages (server errors -> Retry buttons): no uncaught exceptions overall",
+      "ok": true
+    },
+    {
+      "area": "hostile-api-pages",
+      "name": "handler round-trip: hostile state name reaches location.hash intact",
+      "ok": true
+    },
+    {
+      "area": "hostile-api-pages",
+      "name": "handler round-trip: cache key handler runs with the exact hostile key and executes nothing",
+      "ok": true
+    },
+    {
+      "area": "no-school-robustness",
+      "name": "DIRECTOR with no resolvable school: all 21 pages render without an uncaught exception",
+      "ok": true
+    },
+    {
+      "area": "no-school-robustness",
+      "name": "PRINCIPAL with no resolvable school: all 20 pages render without an uncaught exception",
+      "ok": true
+    },
+    {
+      "area": "no-school-robustness",
+      "name": "TEACHER with no resolvable school: all 7 pages render without an uncaught exception",
+      "ok": true
+    },
+    {
+      "area": "no-school-robustness",
+      "name": "FORMMASTER with no resolvable school: all 8 pages render without an uncaught exception",
+      "ok": true
+    },
+    {
+      "area": "no-school-robustness",
+      "name": "EXAM with no resolvable school: all 4 pages render without an uncaught exception",
+      "ok": true
+    },
+    {
+      "area": "no-school-robustness",
+      "name": "GUIDANCE with no resolvable school: all 4 pages render without an uncaught exception",
+      "ok": true
+    },
+    {
+      "area": "no-school-robustness",
+      "name": "STUDENT with no resolvable school: all 1 pages render without an uncaught exception",
+      "ok": true
+    },
+    {
+      "area": "no-school-robustness",
+      "name": "PARENT with no resolvable school: all 1 pages render without an uncaught exception",
+      "ok": true
+    }
+  ],
+  "findings": [
+    {
+      "area": "page-sweep",
+      "sev": "low",
+      "title": "Junk text \"undefined\" rendered on ADMIN -> #/schools",
+      "detail": "GPS-HTR\tGPS Hotoro\tGOVERNMENT\t—\tundefined\t612\tACTIVE\tPENDING\t📍 undefined, undefined",
+      "role": "ADMIN",
+      "mod": "schools"
+    },
+    {
+      "area": "page-sweep",
+      "sev": "low",
+      "title": "Junk text \"undefined\" rendered on SUPER_ADMIN -> #/schools",
+      "detail": "GPS-HTR\tGPS Hotoro\tGOVERNMENT\t—\tundefined\t612\tACTIVE\tPENDING\t📍 undefined, undefined",
+      "role": "SUPER_ADMIN",
+      "mod": "schools"
+    },
+    {
+      "area": "page-sweep",
+      "sev": "low",
+      "title": "Junk text \"undefined\" rendered on INSPECTOR -> #/schools",
+      "detail": "GPS-HTR\tGPS Hotoro\tGOVERNMENT\t—\tundefined\t612\tACTIVE\tPENDING\t📍 undefined, undefined",
+      "role": "INSPECTOR",
+      "mod": "schools"
+    },
+    {
+      "area": "page-sweep",
+      "sev": "low",
+      "title": "Junk text \"undefined\" rendered on AUDITOR -> #/schools",
+      "detail": "GPS-HTR\tGPS Hotoro\tGOVERNMENT\t—\tundefined\t612\tACTIVE\tPENDING\t📍 undefined, undefined",
+      "role": "AUDITOR",
+      "mod": "schools"
+    },
+    {
+      "area": "service-worker",
+      "sev": "medium",
+      "title": "Service worker never caches cross-origin requests",
+      "detail": "sw.js ignores non-same-origin fetches, so CDN libraries used by exam-editor.html (Quill, KaTeX, MathLive, docx from jsdelivr) and template-designer.html (Fabric.js from cdnjs) are never cached; those tools cannot run offline in an offline-first app. vendor/katex is already self-hosted but exam-editor loads KaTeX from the CDN anyway."
+    },
+    {
+      "area": "standalone-pages",
+      "sev": "info",
+      "title": "exam-editor.html: 6 CDN resource(s) unavailable in this run",
+      "detail": "https://cdn.jsdelivr.net/npm/quill@2.0.2/dist/quill.snow.css, https://cdn.jsdelivr.net/npm/quill@2.0.2/dist/quill.js, https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css, https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js, https://cdn.jsdelivr.net/npm/mathlive@0.98.6/dist/mathlive.min.js, https://cdn.jsdelivr.net/npm/docx@8.5.0/build/index.js"
+    },
+    {
+      "area": "standalone-pages",
+      "sev": "info",
+      "title": "template-designer.html: 1 CDN resource(s) unavailable in this run",
+      "detail": "https://cdnjs.cloudflare.com/ajax/libs/fabric.js/5.3.0/fabric.min.js"
+    },
+    {
+      "area": "security-headers",
+      "sev": "medium",
+      "title": "CSP allows 'unsafe-inline' scripts",
+      "detail": "Required by the ~590 inline on*= handlers, but it means CSP gives no protection against injected inline script; any escaping mistake (like the ones found) is directly exploitable."
+    },
+    {
+      "area": "security-headers",
+      "sev": "medium",
+      "title": "frame-ancestors is set in a <meta> CSP",
+      "detail": "Browsers ignore frame-ancestors (and report-uri/sandbox) when delivered via <meta>; clickjacking protection only exists if the web server also sends it as an HTTP header."
+    },
+    {
+      "area": "accessibility",
+      "sev": "info",
+      "title": "Landmarks",
+      "detail": "main:1 nav:0 header:1"
+    },
+    {
+      "area": "performance",
+      "sev": "info",
+      "title": "Cold load",
+      "detail": "DCL 221ms, load 223ms, index.html 1398KB (uncompressed, local server)"
+    },
+    {
+      "area": "performance",
+      "sev": "info",
+      "title": "Long tasks (>50ms) observed during session",
+      "detail": "5 tasks; max 697ms"
+    },
+    {
+      "area": "performance",
+      "sev": "info",
+      "title": "JS heap",
+      "detail": "10MB after login -> 10MB after 3000-student render pass"
+    },
+    {
+      "area": "performance",
+      "sev": "info",
+      "title": "DOM nodes on last page rendered",
+      "detail": "329"
+    }
+  ]
+}

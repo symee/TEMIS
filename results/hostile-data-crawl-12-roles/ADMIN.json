@@ -1,0 +1,1017 @@
+{
+  "summary": {
+    "total": 139,
+    "pass": 139,
+    "fail": 0,
+    "byArea": {
+      "crawl-hostile": {
+        "pass": 139,
+        "fail": 0
+      }
+    }
+  },
+  "results": [
+    {
+      "area": "crawl-hostile",
+      "name": "ADMIN #/dashboard: no injected script ran on render",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "ADMIN #/dashboard: hostile data did not execute script (window.__xss===0)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "ADMIN #/dashboard: every rendered on* handler compiles",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "ADMIN #/dashboard: every handler calls only defined functions",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "ADMIN #/dashboard: no malformed attribute names (broken quoting)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "ADMIN #/nationalAdmin: no injected script ran on render",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "ADMIN #/nationalAdmin: hostile data did not execute script (window.__xss===0)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "ADMIN #/nationalAdmin: every rendered on* handler compiles",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "ADMIN #/nationalAdmin: every handler calls only defined functions",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "ADMIN #/nationalAdmin: no malformed attribute names (broken quoting)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "ADMIN #/stateDashboard: no injected script ran on render",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "ADMIN #/stateDashboard: hostile data did not execute script (window.__xss===0)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "ADMIN #/stateDashboard: every rendered on* handler compiles",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "ADMIN #/stateDashboard: every handler calls only defined functions",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "ADMIN #/stateDashboard: no malformed attribute names (broken quoting)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "ADMIN #/schools: no injected script ran on render",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "ADMIN #/schools: hostile data did not execute script (window.__xss===0)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "ADMIN #/schools: every rendered on* handler compiles",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "ADMIN #/schools: every handler calls only defined functions",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "ADMIN #/schools: no malformed attribute names (broken quoting)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "ADMIN #/students: no injected script ran on render",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "ADMIN #/students: hostile data did not execute script (window.__xss===0)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "ADMIN #/students: every rendered on* handler compiles",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "ADMIN #/students: every handler calls only defined functions",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "ADMIN #/students: no malformed attribute names (broken quoting)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "ADMIN #/teachers: no injected script ran on render",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "ADMIN #/teachers: hostile data did not execute script (window.__xss===0)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "ADMIN #/teachers: every rendered on* handler compiles",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "ADMIN #/teachers: every handler calls only defined functions",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "ADMIN #/teachers: no malformed attribute names (broken quoting)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "ADMIN #/subjects: no injected script ran on render",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "ADMIN #/subjects: hostile data did not execute script (window.__xss===0)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "ADMIN #/subjects: every rendered on* handler compiles",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "ADMIN #/subjects: every handler calls only defined functions",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "ADMIN #/subjects: no malformed attribute names (broken quoting)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "ADMIN #/academicSessions: no injected script ran on render",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "ADMIN #/academicSessions: hostile data did not execute script (window.__xss===0)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "ADMIN #/academicSessions: every rendered on* handler compiles",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "ADMIN #/academicSessions: every handler calls only defined functions",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "ADMIN #/academicSessions: no malformed attribute names (broken quoting)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "ADMIN #/idCards: no injected script ran on render",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "ADMIN #/idCards: hostile data did not execute script (window.__xss===0)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "ADMIN #/idCards: every rendered on* handler compiles",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "ADMIN #/idCards: every handler calls only defined functions",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "ADMIN #/idCards: no malformed attribute names (broken quoting)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "ADMIN #/idCards: link \"template-designer.html?doc=idCard&school=null\" resolves",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "ADMIN #/staffIdCards: no injected script ran on render",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "ADMIN #/staffIdCards: hostile data did not execute script (window.__xss===0)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "ADMIN #/staffIdCards: every rendered on* handler compiles",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "ADMIN #/staffIdCards: every handler calls only defined functions",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "ADMIN #/staffIdCards: no malformed attribute names (broken quoting)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "ADMIN #/staffIdCards: link \"template-designer.html?doc=staffIdCard&school=null\" resolves",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "ADMIN #/examSlips: no injected script ran on render",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "ADMIN #/examSlips: hostile data did not execute script (window.__xss===0)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "ADMIN #/examSlips: every rendered on* handler compiles",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "ADMIN #/examSlips: every handler calls only defined functions",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "ADMIN #/examSlips: no malformed attribute names (broken quoting)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "ADMIN #/examSlips: link \"template-designer.html?doc=examSlip&school=null\" resolves",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "ADMIN #/attendance: no injected script ran on render",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "ADMIN #/attendance: hostile data did not execute script (window.__xss===0)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "ADMIN #/attendance: every rendered on* handler compiles",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "ADMIN #/attendance: every handler calls only defined functions",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "ADMIN #/attendance: no malformed attribute names (broken quoting)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "ADMIN #/resultsV2: no injected script ran on render",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "ADMIN #/resultsV2: hostile data did not execute script (window.__xss===0)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "ADMIN #/resultsV2: every rendered on* handler compiles",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "ADMIN #/resultsV2: every handler calls only defined functions",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "ADMIN #/resultsV2: no malformed attribute names (broken quoting)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "ADMIN #/transfers: no injected script ran on render",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "ADMIN #/transfers: hostile data did not execute script (window.__xss===0)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "ADMIN #/transfers: every rendered on* handler compiles",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "ADMIN #/transfers: every handler calls only defined functions",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "ADMIN #/transfers: no malformed attribute names (broken quoting)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "ADMIN #/inspections: no injected script ran on render",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "ADMIN #/inspections: hostile data did not execute script (window.__xss===0)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "ADMIN #/inspections: every rendered on* handler compiles",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "ADMIN #/inspections: every handler calls only defined functions",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "ADMIN #/inspections: no malformed attribute names (broken quoting)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "ADMIN #/qaConsole: no injected script ran on render",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "ADMIN #/qaConsole: hostile data did not execute script (window.__xss===0)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "ADMIN #/qaConsole: every rendered on* handler compiles",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "ADMIN #/qaConsole: every handler calls only defined functions",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "ADMIN #/qaConsole: no malformed attribute names (broken quoting)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "ADMIN #/accounts: no injected script ran on render",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "ADMIN #/accounts: hostile data did not execute script (window.__xss===0)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "ADMIN #/accounts: every rendered on* handler compiles",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "ADMIN #/accounts: every handler calls only defined functions",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "ADMIN #/accounts: no malformed attribute names (broken quoting)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "ADMIN #/materials: no injected script ran on render",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "ADMIN #/materials: hostile data did not execute script (window.__xss===0)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "ADMIN #/materials: every rendered on* handler compiles",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "ADMIN #/materials: every handler calls only defined functions",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "ADMIN #/materials: no malformed attribute names (broken quoting)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "ADMIN #/aiQuestions: no injected script ran on render",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "ADMIN #/aiQuestions: hostile data did not execute script (window.__xss===0)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "ADMIN #/aiQuestions: every rendered on* handler compiles",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "ADMIN #/aiQuestions: every handler calls only defined functions",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "ADMIN #/aiQuestions: no malformed attribute names (broken quoting)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "ADMIN #/aiQuestions: link \"exam-editor.html\" resolves",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "ADMIN #/questionBank: no injected script ran on render",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "ADMIN #/questionBank: hostile data did not execute script (window.__xss===0)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "ADMIN #/questionBank: every rendered on* handler compiles",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "ADMIN #/questionBank: every handler calls only defined functions",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "ADMIN #/questionBank: no malformed attribute names (broken quoting)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "ADMIN #/subscriptions: no injected script ran on render",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "ADMIN #/subscriptions: hostile data did not execute script (window.__xss===0)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "ADMIN #/subscriptions: every rendered on* handler compiles",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "ADMIN #/subscriptions: every handler calls only defined functions",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "ADMIN #/subscriptions: no malformed attribute names (broken quoting)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "ADMIN #/letterhead: no injected script ran on render",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "ADMIN #/letterhead: hostile data did not execute script (window.__xss===0)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "ADMIN #/letterhead: every rendered on* handler compiles",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "ADMIN #/letterhead: every handler calls only defined functions",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "ADMIN #/letterhead: no malformed attribute names (broken quoting)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "ADMIN #/branding: no injected script ran on render",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "ADMIN #/branding: hostile data did not execute script (window.__xss===0)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "ADMIN #/branding: every rendered on* handler compiles",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "ADMIN #/branding: every handler calls only defined functions",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "ADMIN #/branding: no malformed attribute names (broken quoting)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "ADMIN #/reports: no injected script ran on render",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "ADMIN #/reports: hostile data did not execute script (window.__xss===0)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "ADMIN #/reports: every rendered on* handler compiles",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "ADMIN #/reports: every handler calls only defined functions",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "ADMIN #/reports: no malformed attribute names (broken quoting)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "ADMIN #/documents: no injected script ran on render",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "ADMIN #/documents: hostile data did not execute script (window.__xss===0)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "ADMIN #/documents: every rendered on* handler compiles",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "ADMIN #/documents: every handler calls only defined functions",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "ADMIN #/documents: no malformed attribute names (broken quoting)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "ADMIN #/notifications: no injected script ran on render",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "ADMIN #/notifications: hostile data did not execute script (window.__xss===0)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "ADMIN #/notifications: every rendered on* handler compiles",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "ADMIN #/notifications: every handler calls only defined functions",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "ADMIN #/notifications: no malformed attribute names (broken quoting)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "ADMIN #/audit: no injected script ran on render",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "ADMIN #/audit: hostile data did not execute script (window.__xss===0)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "ADMIN #/audit: every rendered on* handler compiles",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "ADMIN #/audit: every handler calls only defined functions",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "ADMIN #/audit: no malformed attribute names (broken quoting)",
+      "ok": true
+    }
+  ],
+  "findings": [
+    {
+      "area": "crawl-hostile",
+      "sev": "summary",
+      "title": "crawl ADMIN #/dashboard",
+      "detail": "6 clicked, 0 skipped, 0 with errors",
+      "role": "ADMIN",
+      "mod": "dashboard",
+      "clicked": 6,
+      "skipped": 0,
+      "errs": 0
+    },
+    {
+      "area": "crawl-hostile",
+      "sev": "summary",
+      "title": "crawl ADMIN #/nationalAdmin",
+      "detail": "4 clicked, 0 skipped, 0 with errors",
+      "role": "ADMIN",
+      "mod": "nationalAdmin",
+      "clicked": 4,
+      "skipped": 0,
+      "errs": 0
+    },
+    {
+      "area": "crawl-hostile",
+      "sev": "summary",
+      "title": "crawl ADMIN #/stateDashboard",
+      "detail": "1 clicked, 0 skipped, 0 with errors",
+      "role": "ADMIN",
+      "mod": "stateDashboard",
+      "clicked": 1,
+      "skipped": 0,
+      "errs": 0
+    },
+    {
+      "area": "crawl-hostile",
+      "sev": "summary",
+      "title": "crawl ADMIN #/schools",
+      "detail": "9 clicked, 0 skipped, 0 with errors",
+      "role": "ADMIN",
+      "mod": "schools",
+      "clicked": 9,
+      "skipped": 0,
+      "errs": 0
+    },
+    {
+      "area": "crawl-hostile",
+      "sev": "summary",
+      "title": "crawl ADMIN #/students",
+      "detail": "24 clicked, 1 skipped, 0 with errors",
+      "role": "ADMIN",
+      "mod": "students",
+      "clicked": 24,
+      "skipped": 1,
+      "errs": 0
+    },
+    {
+      "area": "crawl-hostile",
+      "sev": "summary",
+      "title": "crawl ADMIN #/teachers",
+      "detail": "24 clicked, 0 skipped, 0 with errors",
+      "role": "ADMIN",
+      "mod": "teachers",
+      "clicked": 24,
+      "skipped": 0,
+      "errs": 0
+    },
+    {
+      "area": "crawl-hostile",
+      "sev": "summary",
+      "title": "crawl ADMIN #/subjects",
+      "detail": "1 clicked, 0 skipped, 0 with errors",
+      "role": "ADMIN",
+      "mod": "subjects",
+      "clicked": 1,
+      "skipped": 0,
+      "errs": 0
+    },
+    {
+      "area": "crawl-hostile",
+      "sev": "summary",
+      "title": "crawl ADMIN #/academicSessions",
+      "detail": "11 clicked, 0 skipped, 0 with errors",
+      "role": "ADMIN",
+      "mod": "academicSessions",
+      "clicked": 11,
+      "skipped": 0,
+      "errs": 0
+    },
+    {
+      "area": "crawl-hostile",
+      "sev": "summary",
+      "title": "crawl ADMIN #/idCards",
+      "detail": "3 clicked, 0 skipped, 0 with errors",
+      "role": "ADMIN",
+      "mod": "idCards",
+      "clicked": 3,
+      "skipped": 0,
+      "errs": 0
+    },
+    {
+      "area": "crawl-hostile",
+      "sev": "summary",
+      "title": "crawl ADMIN #/staffIdCards",
+      "detail": "2 clicked, 0 skipped, 0 with errors",
+      "role": "ADMIN",
+      "mod": "staffIdCards",
+      "clicked": 2,
+      "skipped": 0,
+      "errs": 0
+    },
+    {
+      "area": "crawl-hostile",
+      "sev": "summary",
+      "title": "crawl ADMIN #/examSlips",
+      "detail": "6 clicked, 0 skipped, 0 with errors",
+      "role": "ADMIN",
+      "mod": "examSlips",
+      "clicked": 6,
+      "skipped": 0,
+      "errs": 0
+    },
+    {
+      "area": "crawl-hostile",
+      "sev": "summary",
+      "title": "crawl ADMIN #/attendance",
+      "detail": "4 clicked, 0 skipped, 0 with errors",
+      "role": "ADMIN",
+      "mod": "attendance",
+      "clicked": 4,
+      "skipped": 0,
+      "errs": 0
+    },
+    {
+      "area": "crawl-hostile",
+      "sev": "summary",
+      "title": "crawl ADMIN #/resultsV2",
+      "detail": "0 clicked, 0 skipped, 0 with errors",
+      "role": "ADMIN",
+      "mod": "resultsV2",
+      "clicked": 0,
+      "skipped": 0,
+      "errs": 0
+    },
+    {
+      "area": "crawl-hostile",
+      "sev": "summary",
+      "title": "crawl ADMIN #/transfers",
+      "detail": "8 clicked, 0 skipped, 0 with errors",
+      "role": "ADMIN",
+      "mod": "transfers",
+      "clicked": 8,
+      "skipped": 0,
+      "errs": 0
+    },
+    {
+      "area": "crawl-hostile",
+      "sev": "summary",
+      "title": "crawl ADMIN #/inspections",
+      "detail": "1 clicked, 3 skipped, 0 with errors",
+      "role": "ADMIN",
+      "mod": "inspections",
+      "clicked": 1,
+      "skipped": 3,
+      "errs": 0
+    },
+    {
+      "area": "crawl-hostile",
+      "sev": "summary",
+      "title": "crawl ADMIN #/qaConsole",
+      "detail": "2 clicked, 0 skipped, 0 with errors",
+      "role": "ADMIN",
+      "mod": "qaConsole",
+      "clicked": 2,
+      "skipped": 0,
+      "errs": 0
+    },
+    {
+      "area": "crawl-hostile",
+      "sev": "summary",
+      "title": "crawl ADMIN #/accounts",
+      "detail": "19 clicked, 0 skipped, 0 with errors",
+      "role": "ADMIN",
+      "mod": "accounts",
+      "clicked": 19,
+      "skipped": 0,
+      "errs": 0
+    },
+    {
+      "area": "crawl-hostile",
+      "sev": "summary",
+      "title": "crawl ADMIN #/materials",
+      "detail": "11 clicked, 0 skipped, 0 with errors",
+      "role": "ADMIN",
+      "mod": "materials",
+      "clicked": 11,
+      "skipped": 0,
+      "errs": 0
+    },
+    {
+      "area": "crawl-hostile",
+      "sev": "summary",
+      "title": "crawl ADMIN #/aiQuestions",
+      "detail": "4 clicked, 0 skipped, 0 with errors",
+      "role": "ADMIN",
+      "mod": "aiQuestions",
+      "clicked": 4,
+      "skipped": 0,
+      "errs": 0
+    },
+    {
+      "area": "crawl-hostile",
+      "sev": "summary",
+      "title": "crawl ADMIN #/questionBank",
+      "detail": "0 clicked, 0 skipped, 0 with errors",
+      "role": "ADMIN",
+      "mod": "questionBank",
+      "clicked": 0,
+      "skipped": 0,
+      "errs": 0
+    },
+    {
+      "area": "crawl-hostile",
+      "sev": "summary",
+      "title": "crawl ADMIN #/subscriptions",
+      "detail": "11 clicked, 0 skipped, 0 with errors",
+      "role": "ADMIN",
+      "mod": "subscriptions",
+      "clicked": 11,
+      "skipped": 0,
+      "errs": 0
+    },
+    {
+      "area": "crawl-hostile",
+      "sev": "summary",
+      "title": "crawl ADMIN #/letterhead",
+      "detail": "0 clicked, 0 skipped, 0 with errors",
+      "role": "ADMIN",
+      "mod": "letterhead",
+      "clicked": 0,
+      "skipped": 0,
+      "errs": 0
+    },
+    {
+      "area": "crawl-hostile",
+      "sev": "summary",
+      "title": "crawl ADMIN #/branding",
+      "detail": "3 clicked, 0 skipped, 0 with errors",
+      "role": "ADMIN",
+      "mod": "branding",
+      "clicked": 3,
+      "skipped": 0,
+      "errs": 0
+    },
+    {
+      "area": "crawl-hostile",
+      "sev": "summary",
+      "title": "crawl ADMIN #/reports",
+      "detail": "6 clicked, 2 skipped, 0 with errors",
+      "role": "ADMIN",
+      "mod": "reports",
+      "clicked": 6,
+      "skipped": 2,
+      "errs": 0
+    },
+    {
+      "area": "crawl-hostile",
+      "sev": "info",
+      "title": "Clicking \"🔍 Verify\" on ADMIN #/documents navigates away from the SPA",
+      "detail": "/verify.html?return=http%3A%2F%2F127.0.0.1%3A38701%2Findex.html",
+      "role": "ADMIN",
+      "mod": "documents"
+    },
+    {
+      "area": "crawl-hostile",
+      "sev": "summary",
+      "title": "crawl ADMIN #/documents",
+      "detail": "5 clicked, 1 skipped, 0 with errors",
+      "role": "ADMIN",
+      "mod": "documents",
+      "clicked": 5,
+      "skipped": 1,
+      "errs": 0
+    },
+    {
+      "area": "crawl-hostile",
+      "sev": "summary",
+      "title": "crawl ADMIN #/notifications",
+      "detail": "6 clicked, 0 skipped, 0 with errors",
+      "role": "ADMIN",
+      "mod": "notifications",
+      "clicked": 6,
+      "skipped": 0,
+      "errs": 0
+    },
+    {
+      "area": "crawl-hostile",
+      "sev": "summary",
+      "title": "crawl ADMIN #/audit",
+      "detail": "0 clicked, 0 skipped, 0 with errors",
+      "role": "ADMIN",
+      "mod": "audit",
+      "clicked": 0,
+      "skipped": 0,
+      "errs": 0
+    }
+  ]
+}

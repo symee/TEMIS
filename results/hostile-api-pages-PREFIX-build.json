@@ -1,0 +1,103 @@
+{
+  "summary": {
+    "total": 17,
+    "pass": 15,
+    "fail": 2,
+    "byArea": {
+      "hostile-api-pages": {
+        "pass": 15,
+        "fail": 2
+      }
+    }
+  },
+  "results": [
+    {
+      "area": "hostile-api-pages",
+      "name": "nationalAdmin (server data): hostile state name shown as literal text",
+      "ok": true
+    },
+    {
+      "area": "hostile-api-pages",
+      "name": "nationalAdmin (server data): every rendered handler compiles",
+      "ok": true
+    },
+    {
+      "area": "hostile-api-pages",
+      "name": "nationalAdmin (server data): clicking every control raises no error and runs no injected script",
+      "ok": false,
+      "detail": "\"Ka'no \"X\" &quot;);wi\" [location.hash=\"#/stateAdmin?state=\"+encodeURIComponent(\"Ka'n] pwn=1 err="
+    },
+    {
+      "area": "hostile-api-pages",
+      "name": "stateAdmin (server data): every rendered handler compiles",
+      "ok": true
+    },
+    {
+      "area": "hostile-api-pages",
+      "name": "stateAdmin (server data): clicking every control raises no error and runs no injected script",
+      "ok": true
+    },
+    {
+      "area": "hostile-api-pages",
+      "name": "school/state screens: no state-name link was dropped by the fix",
+      "ok": true
+    },
+    {
+      "area": "hostile-api-pages",
+      "name": "hostile-api-pages (server data): no injected script ever ran",
+      "ok": true
+    },
+    {
+      "area": "hostile-api-pages",
+      "name": "hostile-api-pages (server data): no uncaught exceptions overall",
+      "ok": true
+    },
+    {
+      "area": "hostile-api-pages",
+      "name": "nationalAdmin (server errors -> Retry buttons): hostile state name shown as literal text",
+      "ok": true
+    },
+    {
+      "area": "hostile-api-pages",
+      "name": "nationalAdmin (server errors -> Retry buttons): every rendered handler compiles",
+      "ok": true
+    },
+    {
+      "area": "hostile-api-pages",
+      "name": "nationalAdmin (server errors -> Retry buttons): clicking every control raises no error and runs no injected script",
+      "ok": false,
+      "detail": "\"Ka'no \"X\" &quot;);wi\" [location.hash=\"#/stateAdmin?state=\"+encodeURIComponent(\"Ka'n] pwn=1 err="
+    },
+    {
+      "area": "hostile-api-pages",
+      "name": "stateAdmin (server errors -> Retry buttons): every rendered handler compiles",
+      "ok": true
+    },
+    {
+      "area": "hostile-api-pages",
+      "name": "stateAdmin (server errors -> Retry buttons): clicking every control raises no error and runs no injected script",
+      "ok": true
+    },
+    {
+      "area": "hostile-api-pages",
+      "name": "hostile-api-pages (server errors -> Retry buttons): no injected script ever ran",
+      "ok": true
+    },
+    {
+      "area": "hostile-api-pages",
+      "name": "hostile-api-pages (server errors -> Retry buttons): no uncaught exceptions overall",
+      "ok": true
+    },
+    {
+      "area": "hostile-api-pages",
+      "name": "handler round-trip: hostile state name reaches location.hash intact",
+      "ok": true
+    },
+    {
+      "area": "hostile-api-pages",
+      "name": "handler round-trip: cache key handler runs with the exact hostile key and executes nothing",
+      "ok": true
+    }
+  ],
+  "findings": []
+}

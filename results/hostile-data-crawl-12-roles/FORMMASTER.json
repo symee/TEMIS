@@ -1,0 +1,310 @@
+{
+  "summary": {
+    "total": 41,
+    "pass": 41,
+    "fail": 0,
+    "byArea": {
+      "crawl-hostile": {
+        "pass": 41,
+        "fail": 0
+      }
+    }
+  },
+  "results": [
+    {
+      "area": "crawl-hostile",
+      "name": "FORMMASTER #/dashboard: no injected script ran on render",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "FORMMASTER #/dashboard: hostile data did not execute script (window.__xss===0)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "FORMMASTER #/dashboard: every rendered on* handler compiles",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "FORMMASTER #/dashboard: every handler calls only defined functions",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "FORMMASTER #/dashboard: no malformed attribute names (broken quoting)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "FORMMASTER #/students: no injected script ran on render",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "FORMMASTER #/students: hostile data did not execute script (window.__xss===0)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "FORMMASTER #/students: every rendered on* handler compiles",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "FORMMASTER #/students: every handler calls only defined functions",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "FORMMASTER #/students: no malformed attribute names (broken quoting)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "FORMMASTER #/attendance: no injected script ran on render",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "FORMMASTER #/attendance: hostile data did not execute script (window.__xss===0)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "FORMMASTER #/attendance: every rendered on* handler compiles",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "FORMMASTER #/attendance: every handler calls only defined functions",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "FORMMASTER #/attendance: no malformed attribute names (broken quoting)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "FORMMASTER #/academicRecord: no injected script ran on render",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "FORMMASTER #/academicRecord: hostile data did not execute script (window.__xss===0)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "FORMMASTER #/academicRecord: every rendered on* handler compiles",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "FORMMASTER #/academicRecord: every handler calls only defined functions",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "FORMMASTER #/academicRecord: no malformed attribute names (broken quoting)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "FORMMASTER #/leadership: no injected script ran on render",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "FORMMASTER #/leadership: hostile data did not execute script (window.__xss===0)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "FORMMASTER #/leadership: every rendered on* handler compiles",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "FORMMASTER #/leadership: every handler calls only defined functions",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "FORMMASTER #/leadership: no malformed attribute names (broken quoting)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "FORMMASTER #/materials: no injected script ran on render",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "FORMMASTER #/materials: hostile data did not execute script (window.__xss===0)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "FORMMASTER #/materials: every rendered on* handler compiles",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "FORMMASTER #/materials: every handler calls only defined functions",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "FORMMASTER #/materials: no malformed attribute names (broken quoting)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "FORMMASTER #/aiQuestions: no injected script ran on render",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "FORMMASTER #/aiQuestions: hostile data did not execute script (window.__xss===0)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "FORMMASTER #/aiQuestions: every rendered on* handler compiles",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "FORMMASTER #/aiQuestions: every handler calls only defined functions",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "FORMMASTER #/aiQuestions: no malformed attribute names (broken quoting)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "FORMMASTER #/aiQuestions: link \"exam-editor.html?schoolId=S1\" resolves",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "FORMMASTER #/questionBank: no injected script ran on render",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "FORMMASTER #/questionBank: hostile data did not execute script (window.__xss===0)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "FORMMASTER #/questionBank: every rendered on* handler compiles",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "FORMMASTER #/questionBank: every handler calls only defined functions",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "FORMMASTER #/questionBank: no malformed attribute names (broken quoting)",
+      "ok": true
+    }
+  ],
+  "findings": [
+    {
+      "area": "crawl-hostile",
+      "sev": "summary",
+      "title": "crawl FORMMASTER #/dashboard",
+      "detail": "0 clicked, 0 skipped, 0 with errors",
+      "role": "FORMMASTER",
+      "mod": "dashboard",
+      "clicked": 0,
+      "skipped": 0,
+      "errs": 0
+    },
+    {
+      "area": "crawl-hostile",
+      "sev": "summary",
+      "title": "crawl FORMMASTER #/students",
+      "detail": "6 clicked, 2 skipped, 0 with errors",
+      "role": "FORMMASTER",
+      "mod": "students",
+      "clicked": 6,
+      "skipped": 2,
+      "errs": 0
+    },
+    {
+      "area": "crawl-hostile",
+      "sev": "summary",
+      "title": "crawl FORMMASTER #/attendance",
+      "detail": "3 clicked, 3 skipped, 0 with errors",
+      "role": "FORMMASTER",
+      "mod": "attendance",
+      "clicked": 3,
+      "skipped": 3,
+      "errs": 0
+    },
+    {
+      "area": "crawl-hostile",
+      "sev": "summary",
+      "title": "crawl FORMMASTER #/academicRecord",
+      "detail": "9 clicked, 3 skipped, 0 with errors",
+      "role": "FORMMASTER",
+      "mod": "academicRecord",
+      "clicked": 9,
+      "skipped": 3,
+      "errs": 0
+    },
+    {
+      "area": "crawl-hostile",
+      "sev": "summary",
+      "title": "crawl FORMMASTER #/leadership",
+      "detail": "0 clicked, 0 skipped, 0 with errors",
+      "role": "FORMMASTER",
+      "mod": "leadership",
+      "clicked": 0,
+      "skipped": 0,
+      "errs": 0
+    },
+    {
+      "area": "crawl-hostile",
+      "sev": "summary",
+      "title": "crawl FORMMASTER #/materials",
+      "detail": "11 clicked, 0 skipped, 0 with errors",
+      "role": "FORMMASTER",
+      "mod": "materials",
+      "clicked": 11,
+      "skipped": 0,
+      "errs": 0
+    },
+    {
+      "area": "crawl-hostile",
+      "sev": "summary",
+      "title": "crawl FORMMASTER #/aiQuestions",
+      "detail": "4 clicked, 0 skipped, 0 with errors",
+      "role": "FORMMASTER",
+      "mod": "aiQuestions",
+      "clicked": 4,
+      "skipped": 0,
+      "errs": 0
+    },
+    {
+      "area": "crawl-hostile",
+      "sev": "summary",
+      "title": "crawl FORMMASTER #/questionBank",
+      "detail": "16 clicked, 0 skipped, 0 with errors",
+      "role": "FORMMASTER",
+      "mod": "questionBank",
+      "clicked": 16,
+      "skipped": 0,
+      "errs": 0
+    }
+  ]
+}

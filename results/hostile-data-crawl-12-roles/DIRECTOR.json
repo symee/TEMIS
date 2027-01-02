@@ -1,0 +1,801 @@
+{
+  "summary": {
+    "total": 109,
+    "pass": 109,
+    "fail": 0,
+    "byArea": {
+      "crawl-hostile": {
+        "pass": 109,
+        "fail": 0
+      }
+    }
+  },
+  "results": [
+    {
+      "area": "crawl-hostile",
+      "name": "DIRECTOR #/dashboard: no injected script ran on render",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "DIRECTOR #/dashboard: hostile data did not execute script (window.__xss===0)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "DIRECTOR #/dashboard: every rendered on* handler compiles",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "DIRECTOR #/dashboard: every handler calls only defined functions",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "DIRECTOR #/dashboard: no malformed attribute names (broken quoting)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "DIRECTOR #/students: no injected script ran on render",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "DIRECTOR #/students: hostile data did not execute script (window.__xss===0)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "DIRECTOR #/students: every rendered on* handler compiles",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "DIRECTOR #/students: every handler calls only defined functions",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "DIRECTOR #/students: no malformed attribute names (broken quoting)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "DIRECTOR #/teachers: no injected script ran on render",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "DIRECTOR #/teachers: hostile data did not execute script (window.__xss===0)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "DIRECTOR #/teachers: every rendered on* handler compiles",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "DIRECTOR #/teachers: every handler calls only defined functions",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "DIRECTOR #/teachers: no malformed attribute names (broken quoting)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "DIRECTOR #/subjects: no injected script ran on render",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "DIRECTOR #/subjects: hostile data did not execute script (window.__xss===0)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "DIRECTOR #/subjects: every rendered on* handler compiles",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "DIRECTOR #/subjects: every handler calls only defined functions",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "DIRECTOR #/subjects: no malformed attribute names (broken quoting)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "DIRECTOR #/academicSessions: no injected script ran on render",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "DIRECTOR #/academicSessions: hostile data did not execute script (window.__xss===0)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "DIRECTOR #/academicSessions: every rendered on* handler compiles",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "DIRECTOR #/academicSessions: every handler calls only defined functions",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "DIRECTOR #/academicSessions: no malformed attribute names (broken quoting)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "DIRECTOR #/leadership: no injected script ran on render",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "DIRECTOR #/leadership: hostile data did not execute script (window.__xss===0)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "DIRECTOR #/leadership: every rendered on* handler compiles",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "DIRECTOR #/leadership: every handler calls only defined functions",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "DIRECTOR #/leadership: no malformed attribute names (broken quoting)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "DIRECTOR #/idCards: no injected script ran on render",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "DIRECTOR #/idCards: hostile data did not execute script (window.__xss===0)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "DIRECTOR #/idCards: every rendered on* handler compiles",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "DIRECTOR #/idCards: every handler calls only defined functions",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "DIRECTOR #/idCards: no malformed attribute names (broken quoting)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "DIRECTOR #/idCards: link \"template-designer.html?doc=idCard&school=S1\" resolves",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "DIRECTOR #/staffIdCards: no injected script ran on render",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "DIRECTOR #/staffIdCards: hostile data did not execute script (window.__xss===0)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "DIRECTOR #/staffIdCards: every rendered on* handler compiles",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "DIRECTOR #/staffIdCards: every handler calls only defined functions",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "DIRECTOR #/staffIdCards: no malformed attribute names (broken quoting)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "DIRECTOR #/staffIdCards: link \"template-designer.html?doc=staffIdCard&school=S1\" resolves",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "DIRECTOR #/examSlips: no injected script ran on render",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "DIRECTOR #/examSlips: hostile data did not execute script (window.__xss===0)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "DIRECTOR #/examSlips: every rendered on* handler compiles",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "DIRECTOR #/examSlips: every handler calls only defined functions",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "DIRECTOR #/examSlips: no malformed attribute names (broken quoting)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "DIRECTOR #/examSlips: link \"template-designer.html?doc=examSlip&school=S1\" resolves",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "DIRECTOR #/attendance: no injected script ran on render",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "DIRECTOR #/attendance: hostile data did not execute script (window.__xss===0)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "DIRECTOR #/attendance: every rendered on* handler compiles",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "DIRECTOR #/attendance: every handler calls only defined functions",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "DIRECTOR #/attendance: no malformed attribute names (broken quoting)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "DIRECTOR #/academicRecord: no injected script ran on render",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "DIRECTOR #/academicRecord: hostile data did not execute script (window.__xss===0)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "DIRECTOR #/academicRecord: every rendered on* handler compiles",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "DIRECTOR #/academicRecord: every handler calls only defined functions",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "DIRECTOR #/academicRecord: no malformed attribute names (broken quoting)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "DIRECTOR #/examOffice: no injected script ran on render",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "DIRECTOR #/examOffice: hostile data did not execute script (window.__xss===0)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "DIRECTOR #/examOffice: every rendered on* handler compiles",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "DIRECTOR #/examOffice: every handler calls only defined functions",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "DIRECTOR #/examOffice: no malformed attribute names (broken quoting)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "DIRECTOR #/transfers: no injected script ran on render",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "DIRECTOR #/transfers: hostile data did not execute script (window.__xss===0)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "DIRECTOR #/transfers: every rendered on* handler compiles",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "DIRECTOR #/transfers: every handler calls only defined functions",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "DIRECTOR #/transfers: no malformed attribute names (broken quoting)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "DIRECTOR #/accounts: no injected script ran on render",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "DIRECTOR #/accounts: hostile data did not execute script (window.__xss===0)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "DIRECTOR #/accounts: every rendered on* handler compiles",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "DIRECTOR #/accounts: every handler calls only defined functions",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "DIRECTOR #/accounts: no malformed attribute names (broken quoting)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "DIRECTOR #/materials: no injected script ran on render",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "DIRECTOR #/materials: hostile data did not execute script (window.__xss===0)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "DIRECTOR #/materials: every rendered on* handler compiles",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "DIRECTOR #/materials: every handler calls only defined functions",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "DIRECTOR #/materials: no malformed attribute names (broken quoting)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "DIRECTOR #/aiQuestions: no injected script ran on render",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "DIRECTOR #/aiQuestions: hostile data did not execute script (window.__xss===0)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "DIRECTOR #/aiQuestions: every rendered on* handler compiles",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "DIRECTOR #/aiQuestions: every handler calls only defined functions",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "DIRECTOR #/aiQuestions: no malformed attribute names (broken quoting)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "DIRECTOR #/aiQuestions: link \"exam-editor.html?schoolId=S1\" resolves",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "DIRECTOR #/questionBank: no injected script ran on render",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "DIRECTOR #/questionBank: hostile data did not execute script (window.__xss===0)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "DIRECTOR #/questionBank: every rendered on* handler compiles",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "DIRECTOR #/questionBank: every handler calls only defined functions",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "DIRECTOR #/questionBank: no malformed attribute names (broken quoting)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "DIRECTOR #/subscriptions: no injected script ran on render",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "DIRECTOR #/subscriptions: hostile data did not execute script (window.__xss===0)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "DIRECTOR #/subscriptions: every rendered on* handler compiles",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "DIRECTOR #/subscriptions: every handler calls only defined functions",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "DIRECTOR #/subscriptions: no malformed attribute names (broken quoting)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "DIRECTOR #/letterhead: no injected script ran on render",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "DIRECTOR #/letterhead: hostile data did not execute script (window.__xss===0)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "DIRECTOR #/letterhead: every rendered on* handler compiles",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "DIRECTOR #/letterhead: every handler calls only defined functions",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "DIRECTOR #/letterhead: no malformed attribute names (broken quoting)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "DIRECTOR #/reports: no injected script ran on render",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "DIRECTOR #/reports: hostile data did not execute script (window.__xss===0)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "DIRECTOR #/reports: every rendered on* handler compiles",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "DIRECTOR #/reports: every handler calls only defined functions",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "DIRECTOR #/reports: no malformed attribute names (broken quoting)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "DIRECTOR #/documents: no injected script ran on render",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "DIRECTOR #/documents: hostile data did not execute script (window.__xss===0)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "DIRECTOR #/documents: every rendered on* handler compiles",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "DIRECTOR #/documents: every handler calls only defined functions",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "DIRECTOR #/documents: no malformed attribute names (broken quoting)",
+      "ok": true
+    }
+  ],
+  "findings": [
+    {
+      "area": "crawl-hostile",
+      "sev": "summary",
+      "title": "crawl DIRECTOR #/dashboard",
+      "detail": "2 clicked, 0 skipped, 0 with errors",
+      "role": "DIRECTOR",
+      "mod": "dashboard",
+      "clicked": 2,
+      "skipped": 0,
+      "errs": 0
+    },
+    {
+      "area": "crawl-hostile",
+      "sev": "summary",
+      "title": "crawl DIRECTOR #/students",
+      "detail": "23 clicked, 2 skipped, 0 with errors",
+      "role": "DIRECTOR",
+      "mod": "students",
+      "clicked": 23,
+      "skipped": 2,
+      "errs": 0
+    },
+    {
+      "area": "crawl-hostile",
+      "sev": "summary",
+      "title": "crawl DIRECTOR #/teachers",
+      "detail": "23 clicked, 0 skipped, 0 with errors",
+      "role": "DIRECTOR",
+      "mod": "teachers",
+      "clicked": 23,
+      "skipped": 0,
+      "errs": 0
+    },
+    {
+      "area": "crawl-hostile",
+      "sev": "summary",
+      "title": "crawl DIRECTOR #/subjects",
+      "detail": "16 clicked, 0 skipped, 0 with errors",
+      "role": "DIRECTOR",
+      "mod": "subjects",
+      "clicked": 16,
+      "skipped": 0,
+      "errs": 0
+    },
+    {
+      "area": "crawl-hostile",
+      "sev": "summary",
+      "title": "crawl DIRECTOR #/academicSessions",
+      "detail": "7 clicked, 0 skipped, 0 with errors",
+      "role": "DIRECTOR",
+      "mod": "academicSessions",
+      "clicked": 7,
+      "skipped": 0,
+      "errs": 0
+    },
+    {
+      "area": "crawl-hostile",
+      "sev": "summary",
+      "title": "crawl DIRECTOR #/leadership",
+      "detail": "8 clicked, 0 skipped, 0 with errors",
+      "role": "DIRECTOR",
+      "mod": "leadership",
+      "clicked": 8,
+      "skipped": 0,
+      "errs": 0
+    },
+    {
+      "area": "crawl-hostile",
+      "sev": "summary",
+      "title": "crawl DIRECTOR #/idCards",
+      "detail": "2 clicked, 1 skipped, 0 with errors",
+      "role": "DIRECTOR",
+      "mod": "idCards",
+      "clicked": 2,
+      "skipped": 1,
+      "errs": 0
+    },
+    {
+      "area": "crawl-hostile",
+      "sev": "summary",
+      "title": "crawl DIRECTOR #/staffIdCards",
+      "detail": "5 clicked, 0 skipped, 0 with errors",
+      "role": "DIRECTOR",
+      "mod": "staffIdCards",
+      "clicked": 5,
+      "skipped": 0,
+      "errs": 0
+    },
+    {
+      "area": "crawl-hostile",
+      "sev": "summary",
+      "title": "crawl DIRECTOR #/examSlips",
+      "detail": "5 clicked, 0 skipped, 0 with errors",
+      "role": "DIRECTOR",
+      "mod": "examSlips",
+      "clicked": 5,
+      "skipped": 0,
+      "errs": 0
+    },
+    {
+      "area": "crawl-hostile",
+      "sev": "summary",
+      "title": "crawl DIRECTOR #/attendance",
+      "detail": "3 clicked, 3 skipped, 0 with errors",
+      "role": "DIRECTOR",
+      "mod": "attendance",
+      "clicked": 3,
+      "skipped": 3,
+      "errs": 0
+    },
+    {
+      "area": "crawl-hostile",
+      "sev": "summary",
+      "title": "crawl DIRECTOR #/academicRecord",
+      "detail": "14 clicked, 0 skipped, 0 with errors",
+      "role": "DIRECTOR",
+      "mod": "academicRecord",
+      "clicked": 14,
+      "skipped": 0,
+      "errs": 0
+    },
+    {
+      "area": "crawl-hostile",
+      "sev": "summary",
+      "title": "crawl DIRECTOR #/examOffice",
+      "detail": "7 clicked, 0 skipped, 0 with errors",
+      "role": "DIRECTOR",
+      "mod": "examOffice",
+      "clicked": 7,
+      "skipped": 0,
+      "errs": 0
+    },
+    {
+      "area": "crawl-hostile",
+      "sev": "summary",
+      "title": "crawl DIRECTOR #/transfers",
+      "detail": "6 clicked, 0 skipped, 0 with errors",
+      "role": "DIRECTOR",
+      "mod": "transfers",
+      "clicked": 6,
+      "skipped": 0,
+      "errs": 0
+    },
+    {
+      "area": "crawl-hostile",
+      "sev": "summary",
+      "title": "crawl DIRECTOR #/accounts",
+      "detail": "13 clicked, 0 skipped, 0 with errors",
+      "role": "DIRECTOR",
+      "mod": "accounts",
+      "clicked": 13,
+      "skipped": 0,
+      "errs": 0
+    },
+    {
+      "area": "crawl-hostile",
+      "sev": "summary",
+      "title": "crawl DIRECTOR #/materials",
+      "detail": "11 clicked, 0 skipped, 0 with errors",
+      "role": "DIRECTOR",
+      "mod": "materials",
+      "clicked": 11,
+      "skipped": 0,
+      "errs": 0
+    },
+    {
+      "area": "crawl-hostile",
+      "sev": "summary",
+      "title": "crawl DIRECTOR #/aiQuestions",
+      "detail": "4 clicked, 0 skipped, 0 with errors",
+      "role": "DIRECTOR",
+      "mod": "aiQuestions",
+      "clicked": 4,
+      "skipped": 0,
+      "errs": 0
+    },
+    {
+      "area": "crawl-hostile",
+      "sev": "summary",
+      "title": "crawl DIRECTOR #/questionBank",
+      "detail": "16 clicked, 0 skipped, 0 with errors",
+      "role": "DIRECTOR",
+      "mod": "questionBank",
+      "clicked": 16,
+      "skipped": 0,
+      "errs": 0
+    },
+    {
+      "area": "crawl-hostile",
+      "sev": "summary",
+      "title": "crawl DIRECTOR #/subscriptions",
+      "detail": "11 clicked, 0 skipped, 0 with errors",
+      "role": "DIRECTOR",
+      "mod": "subscriptions",
+      "clicked": 11,
+      "skipped": 0,
+      "errs": 0
+    },
+    {
+      "area": "crawl-hostile",
+      "sev": "summary",
+      "title": "crawl DIRECTOR #/letterhead",
+      "detail": "0 clicked, 0 skipped, 0 with errors",
+      "role": "DIRECTOR",
+      "mod": "letterhead",
+      "clicked": 0,
+      "skipped": 0,
+      "errs": 0
+    },
+    {
+      "area": "crawl-hostile",
+      "sev": "summary",
+      "title": "crawl DIRECTOR #/reports",
+      "detail": "4 clicked, 0 skipped, 0 with errors",
+      "role": "DIRECTOR",
+      "mod": "reports",
+      "clicked": 4,
+      "skipped": 0,
+      "errs": 0
+    },
+    {
+      "area": "crawl-hostile",
+      "sev": "info",
+      "title": "Clicking \"🔍 Verify\" on DIRECTOR #/documents navigates away from the SPA",
+      "detail": "/verify.html?return=http%3A%2F%2F127.0.0.1%3A34711%2Findex.html",
+      "role": "DIRECTOR",
+      "mod": "documents"
+    },
+    {
+      "area": "crawl-hostile",
+      "sev": "summary",
+      "title": "crawl DIRECTOR #/documents",
+      "detail": "4 clicked, 1 skipped, 0 with errors",
+      "role": "DIRECTOR",
+      "mod": "documents",
+      "clicked": 4,
+      "skipped": 1,
+      "errs": 0
+    }
+  ]
+}

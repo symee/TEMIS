@@ -1,0 +1,1291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' http: https:; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#1A4FCC" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d1117" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Public TEMIS document verification portal — confirm the authenticity of a certificate, transcript, ID card or admission letter issued through TEMIS.">
+<meta name="referrer" content="same-origin">
+<title>TEMIS Document Verification</title>
+<script>
+/* Theme bootstrap — byte-for-byte the same contract as index.html's own tiny
+   synchronous <head> script (same "temis.theme" key, same explicit
+   data-theme="dark"|"light" always-set rule, same prefers-color-scheme
+   fallback). Must run before any CSS paints so a verifier arriving from a
+   dark-themed dashboard never gets a white flash. Deliberately duplicated
+   inline rather than imported: this page must work standalone, offline,
+   from file://, and before any other asset has loaded. */
+(function(){
+  try{
+    var saved = localStorage.getItem("temis.theme");
+    var dark = saved === "dark" || (saved !== "light" && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+    document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+  }catch(e){ document.documentElement.setAttribute("data-theme","light"); }
+})();
+</script>
+<style>
+/* =====================================================================
+   TEMIS Verification Portal — design tokens.
+   Values copied from index.html's :root / html[data-theme="dark"] blocks
+   so this standalone page is literally the same palette as the main app
+   (Royal Blue primary, Emerald success, Academic Gold accent) rather
+   than a lookalike. Variable NAMES are kept identical too (--green,
+   --ok, --gold, --ink, --muted, --card, --bg, --line, --glass-*), which
+   means any future retune of index.html's tokens can be pasted here
+   verbatim with no renaming step.
+   ===================================================================== */
+:root{
+  --green:#1A4FCC; --green-dark:#0F3494; --green-lt:#e3edf8;   /* primary (Royal Blue) */
+  --ok:#1C7A40; --ok-dark:#13522B; --ok-lt:#e9f5ef;            /* success (Emerald Green) */
+  --gold:#C8920A; --gold-bright:#FFD700; --navy:#0A2472;       /* accents (Academic Gold) */
+  --amber:#e8a020; --red:#c0392b; --blue:#1f5fa8;
+  --ink:#1f2a24; --muted:#6b7a72; --card:#fff; --bg:#eef3f0; --line:#dde6e1;
+  --glass-bg:rgba(255,255,255,0.62); --glass-border:rgba(255,255,255,0.35); --glass-blur:14px;
+  --pill-a-bg:#fdf3dd; --pill-a-fg:#9a6b0a; --pill-r-bg:#fde8e4; --pill-r-fg:#c0392b;
+  --pill-b-bg:#e3edf8; --pill-b-fg:#1f5fa8;
+  --scrim:rgba(15,52,148,.10);
+  --elev-1:0 1px 2px rgba(16,24,40,.06), 0 1px 3px rgba(16,24,40,.10);
+  --elev-2:0 4px 8px -2px rgba(16,24,40,.10), 0 2px 4px -2px rgba(16,24,40,.06);
+  --elev-3:0 12px 16px -4px rgba(16,24,40,.08), 0 4px 6px -2px rgba(16,24,40,.03);
+  --elev-4:0 24px 48px -12px rgba(16,24,40,.18);
+  --r-sm:10px; --r-md:16px; --r-lg:24px; --r-xl:28px; --r-full:999px;
+  --touch:48px;                 /* Android minimum tap target */
+  --focus:#1A4FCC;
+}
+html[data-theme="dark"]{
+  --bg:#0d1117; --card:#161b22; --ink:#e6edf3; --muted:#8b949e; --line:#30363d;
+  --green:#5B8DEF; --green-dark:#1A4FCC; --green-lt:#1a2740;
+  --ok:#3DDC84; --ok-dark:#1C7A40; --ok-lt:#142a1d;
+  --gold:#E6B91A; --gold-bright:#FFD700;
+  --glass-bg:rgba(22,27,34,0.62); --glass-border:rgba(255,255,255,0.08);
+  --pill-a-bg:#3d3015; --pill-a-fg:#f0c14b; --pill-r-bg:#3d1f1c; --pill-r-fg:#ff8a7a;
+  --pill-b-bg:#1a2740; --pill-b-fg:#8fb8e8;
+  --scrim:rgba(0,0,0,.45);
+  --elev-1:0 1px 2px rgba(0,0,0,.4);
+  --elev-2:0 4px 10px rgba(0,0,0,.45);
+  --elev-3:0 12px 22px rgba(0,0,0,.5);
+  --elev-4:0 26px 54px rgba(0,0,0,.62);
+  --focus:#8fb8e8;
+}
+/* Mirrors index.html: system preference only applies when no explicit
+   choice has been recorded. The bootstrap script above always sets
+   data-theme, so this is belt-and-braces for a no-JS/CSP-blocked load. */
+@media (prefers-color-scheme: dark){
+  html:not([data-theme]){
+    --bg:#0d1117; --card:#161b22; --ink:#e6edf3; --muted:#8b949e; --line:#30363d;
+    --green:#5B8DEF; --green-dark:#1A4FCC; --green-lt:#1a2740;
+    --ok:#3DDC84; --ok-dark:#1C7A40; --ok-lt:#142a1d;
+    --gold:#E6B91A; --gold-bright:#FFD700;
+    --pill-r-bg:#3d1f1c; --pill-r-fg:#ff8a7a; --pill-b-bg:#1a2740; --pill-b-fg:#8fb8e8;
+  }
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family:'Segoe UI',Roboto,'Helvetica Neue',Tahoma,Arial,sans-serif;
+  background:var(--bg); color:var(--ink);
+  font-size:15px; line-height:1.5;
+  -webkit-text-size-adjust:100%;
+  -webkit-tap-highlight-color:transparent;
+  overflow-x:hidden;                       /* hard guarantee: no horizontal scroll */
+  overscroll-behavior-y:none;              /* Android: no rubber-band under the app bar */
+}
+/* Ambient brand wash. Fixed (not on <body>) so it never contributes to
+   scroll height on Android, where a gradient background-attachment:fixed
+   on body is a known repaint cost. */
+.bg-wash{position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(1100px 620px at 12% -12%, rgba(26,79,204,.16), transparent 60%),
+    radial-gradient(900px 520px at 108% 6%, rgba(200,146,10,.13), transparent 58%),
+    radial-gradient(800px 700px at 50% 118%, rgba(28,122,64,.12), transparent 62%);
+}
+html[data-theme="dark"] .bg-wash{
+  background:
+    radial-gradient(1100px 620px at 12% -12%, rgba(91,141,239,.16), transparent 60%),
+    radial-gradient(900px 520px at 108% 6%, rgba(230,185,26,.10), transparent 58%),
+    radial-gradient(800px 700px at 50% 118%, rgba(61,220,132,.09), transparent 62%);
+}
+
+/* ---------------------------------------------------------------
+   APP BAR — Android/Material top app bar, mirroring index.html's
+   header.app (Royal-Blue gradient, gold-ringed circular crest,
+   translucent + backdrop blur, fixed to the top).
+   --------------------------------------------------------------- */
+.appbar{
+  position:sticky; top:0; z-index:30;
+  display:flex; align-items:center; gap:12px;
+  padding:calc(10px + env(safe-area-inset-top)) max(14px, env(safe-area-inset-right)) 10px max(14px, env(safe-area-inset-left));
+  min-height:64px;
+  background:linear-gradient(90deg,#1A4FCCe6,#0F3494e6);
+  color:#fff;
+  box-shadow:0 2px 12px rgba(0,0,0,.16);
+  backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+}
+html[data-theme="dark"] .appbar{background:linear-gradient(90deg,#5B8DEFe0,#1A4FCCe0)}
+.appbar .crest{
+  width:46px;height:46px;border-radius:50%;background:#fff;
+  border:3px solid var(--gold); overflow:hidden; flex:0 0 auto;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 2px 10px rgba(0,0,0,.22);
+}
+.appbar .crest svg,.appbar .crest img{width:36px;height:36px;object-fit:contain;display:block}
+.appbar .titles{min-width:0;flex:1}
+.appbar h1{margin:0;font-size:16px;font-weight:800;letter-spacing:.3px;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.appbar .sub{font-size:11px;color:#dbe8ff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+.appbar .actions{display:flex;align-items:center;gap:6px;flex:0 0 auto}
+.icon-btn{
+  width:40px;height:40px;min-width:40px;border-radius:50%;
+  border:1px solid rgba(255,255,255,.34); background:rgba(255,255,255,.14);
+  color:#fff; font-size:17px; line-height:1; cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  transition:background .18s ease, transform .18s ease;
+}
+.icon-btn:hover{background:rgba(255,255,255,.26)}
+.icon-btn:active{transform:scale(.94)}
+.appbar .chip{
+  border:1px solid rgba(255,255,255,.34); background:rgba(255,255,255,.14);
+  color:#fff; border-radius:var(--r-full); padding:9px 14px;
+  font-size:12.5px; font-weight:700; cursor:pointer; white-space:nowrap;
+  min-height:40px; display:inline-flex; align-items:center; gap:6px;
+  transition:background .18s ease, transform .18s ease;
+}
+.appbar .chip:hover{background:rgba(255,255,255,.26)}
+.appbar .chip:active{transform:scale(.97)}
+
+/* ---------------------------------------------------------------
+   PAGE + CARD SYSTEM
+   --------------------------------------------------------------- */
+.page{
+  position:relative; z-index:1;
+  width:100%; max-width:660px; margin:0 auto;
+  padding:18px max(16px, env(safe-area-inset-left)) 0 max(16px, env(safe-area-inset-right));
+  /* Bottom padding keeps the last control clear of the sticky action bar
+     AND of the Android gesture bar / soft-keyboard accessory row. */
+  padding-bottom:calc(150px + env(safe-area-inset-bottom));
+}
+.surface{
+  background:var(--card); border:1px solid var(--line);
+  border-radius:var(--r-lg); box-shadow:var(--elev-2);
+  padding:20px; margin-bottom:14px;
+}
+.hero{
+  border-radius:var(--r-xl);
+  background:linear-gradient(120deg,var(--green-dark),var(--green));
+  color:#fff; padding:22px 20px; margin-bottom:14px;
+  box-shadow:0 10px 26px rgba(15,52,148,.28);
+  position:relative; overflow:hidden;
+}
+.hero::after{ /* gold guilloche sheen — the Academic Gold accent */
+  content:""; position:absolute; inset:auto -30% -60% auto; width:280px; height:280px;
+  background:radial-gradient(circle, rgba(255,215,0,.24), transparent 62%);
+  pointer-events:none;
+}
+.hero .eyebrow{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:10.5px;font-weight:800;letter-spacing:.7px;text-transform:uppercase;
+  background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);
+  padding:5px 11px;border-radius:var(--r-full);margin-bottom:10px;
+}
+.hero h2{margin:0 0 6px;font-size:22px;line-height:1.2;font-weight:800}
+.hero p{margin:0;font-size:13px;color:#dbe8ff;max-width:46ch}
+
+.sec-title{
+  font-size:11px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;
+  color:var(--muted); margin:0 0 10px;
+}
+
+/* ---------------------------------------------------------------
+   INPUT — Material filled text field, 56px tall (Android comfortable)
+   --------------------------------------------------------------- */
+.field{margin-bottom:12px}
+.field > label{display:block;font-size:12.5px;font-weight:800;color:var(--green-dark);margin-bottom:7px}
+html[data-theme="dark"] .field > label{color:var(--green)}
+.input-wrap{position:relative;display:flex;align-items:center}
+.input-wrap .lead{
+  position:absolute;left:14px;font-size:18px;opacity:.6;pointer-events:none;line-height:1;
+}
+input[type="text"]{
+  width:100%; min-height:56px;
+  padding:14px 52px 14px 44px;
+  border:1.5px solid var(--line); border-radius:var(--r-md);
+  background:var(--bg); color:var(--ink);
+  font-size:16px;               /* >=16px stops iOS/Android auto-zoom on focus */
+  font-family:inherit; font-weight:600; letter-spacing:.4px;
+  transition:border-color .18s ease, box-shadow .18s ease, background .18s ease;
+}
+input[type="text"]::placeholder{color:var(--muted);font-weight:500;letter-spacing:.2px}
+input[type="text"]:hover{border-color:var(--green)}
+input[type="text"]:focus{
+  outline:none; background:var(--card);
+  border-color:var(--green); box-shadow:0 0 0 4px var(--scrim);
+}
+.clear-x{
+  position:absolute;right:8px;width:36px;height:36px;border-radius:50%;
+  border:none;background:transparent;color:var(--muted);font-size:17px;cursor:pointer;
+  display:none;align-items:center;justify-content:center;
+}
+.clear-x.show{display:flex}
+.clear-x:hover{background:var(--bg);color:var(--ink)}
+.hint{font-size:11.5px;color:var(--muted);line-height:1.5;margin-top:8px}
+
+/* Example-code suggestion chips — one-tap entry, saves typing a long
+   code on a phone keyboard. */
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+.chip-sm{
+  border:1px solid var(--line); background:var(--bg); color:var(--muted);
+  border-radius:var(--r-full); padding:7px 12px; font-size:11.5px; font-weight:700;
+  cursor:default; display:inline-flex; align-items:center; gap:5px;
+}
+
+/* ---------------------------------------------------------------
+   BUTTONS
+   --------------------------------------------------------------- */
+.btn{
+  position:relative; overflow:hidden;
+  display:inline-flex; align-items:center; justify-content:center; gap:8px;
+  min-height:var(--touch); padding:12px 20px;
+  border:none; border-radius:var(--r-full);
+  font-family:inherit; font-size:14px; font-weight:800; letter-spacing:.2px;
+  cursor:pointer; user-select:none;
+  transition:background .18s ease, box-shadow .18s ease, transform .12s ease, opacity .18s ease;
+}
+.btn:active{transform:scale(.975)}
+.btn:disabled{opacity:.6;cursor:not-allowed;transform:none}
+.btn-primary{background:var(--green);color:#fff;box-shadow:var(--elev-2)}
+.btn-primary:hover:not(:disabled){background:var(--green-dark);box-shadow:var(--elev-3)}
+html[data-theme="dark"] .btn-primary{color:#0b1220}
+.btn-outline{background:var(--card);border:1.5px solid var(--green);color:var(--green)}
+.btn-outline:hover:not(:disabled){background:var(--green-lt)}
+.btn-tonal{background:var(--green-lt);color:var(--green-dark);border:1px solid transparent}
+html[data-theme="dark"] .btn-tonal{color:var(--green)}
+.btn-tonal:hover:not(:disabled){border-color:var(--green)}
+.btn-block{width:100%}
+/* Material ripple (pure CSS/JS, no library) */
+.ripple{position:absolute;border-radius:50%;transform:scale(0);background:currentColor;opacity:.28;pointer-events:none;animation:rip .5s linear}
+@keyframes rip{to{transform:scale(2.6);opacity:0}}
+
+/* Sticky action bar — keeps Verify reachable one-handed at the bottom of
+   an Android screen, above the gesture bar, and it never overlaps content
+   because .page reserves bottom padding for it. */
+.actionbar{
+  position:fixed; left:0; right:0; bottom:0; z-index:25;
+  display:flex; gap:10px; align-items:center;
+  padding:12px max(16px, env(safe-area-inset-left)) calc(12px + env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-right));
+  background:var(--glass-bg); border-top:1px solid var(--line);
+  backdrop-filter:blur(var(--glass-blur)); -webkit-backdrop-filter:blur(var(--glass-blur));
+}
+.actionbar .inner{width:100%;max-width:660px;margin:0 auto;display:flex;gap:10px}
+.actionbar .btn-primary{flex:2 1 0}
+.actionbar .btn-outline{flex:1 1 0}
+
+/* ---------------------------------------------------------------
+   RESULT STATES
+   --------------------------------------------------------------- */
+.result{display:none}
+.result.visible{display:block;animation:rise .3s cubic-bezier(.2,.7,.3,1)}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+.state{
+  border-radius:var(--r-lg); border:1px solid var(--line);
+  background:var(--card); box-shadow:var(--elev-3); overflow:hidden;
+}
+.state-head{display:flex;align-items:center;gap:13px;padding:18px 18px 14px}
+.state-badge{
+  width:52px;height:52px;flex:0 0 auto;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;font-size:25px;line-height:1;
+}
+.state-title{font-size:17px;font-weight:800;margin:0;line-height:1.2}
+.state-sub{font-size:12px;color:var(--muted);margin:3px 0 0}
+.state-body{padding:0 18px 18px;font-size:13.5px;line-height:1.6}
+.state-foot{padding:12px 18px;border-top:1px solid var(--line);background:var(--bg);display:flex;gap:9px;flex-wrap:wrap}
+
+/* Verified — Emerald */
+.state.ok{border-color:var(--ok)}
+.state.ok .state-head{background:var(--ok-lt)}
+.state.ok .state-badge{background:var(--ok);color:#fff;box-shadow:0 0 0 6px var(--ok-lt)}
+.state.ok .state-title{color:var(--ok-dark)}
+html[data-theme="dark"] .state.ok .state-title{color:var(--ok)}
+html[data-theme="dark"] .state.ok .state-badge{color:#0b1220}
+
+/* Revoked — deliberately amber/red "issued but withdrawn", NOT "forged" */
+.state.revoked{border-color:var(--red)}
+.state.revoked .state-head{background:var(--pill-r-bg)}
+.state.revoked .state-badge{background:var(--red);color:#fff;box-shadow:0 0 0 6px var(--pill-r-bg)}
+.state.revoked .state-title{color:var(--pill-r-fg)}
+
+/* Not found — neutral/amber. Says "could not be verified", never "fake". */
+.state.notfound{border-color:var(--amber)}
+.state.notfound .state-head{background:var(--pill-a-bg)}
+.state.notfound .state-badge{background:var(--amber);color:#fff;box-shadow:0 0 0 6px var(--pill-a-bg)}
+.state.notfound .state-title{color:var(--pill-a-fg)}
+
+/* Technical failure — blue/neutral, explicitly NOT a verdict on the doc */
+.state.tech{border-color:var(--blue)}
+.state.tech .state-head{background:var(--pill-b-bg)}
+.state.tech .state-badge{background:var(--blue);color:#fff;box-shadow:0 0 0 6px var(--pill-b-bg)}
+.state.tech .state-title{color:var(--pill-b-fg)}
+
+/* Input-validation notice (empty / malformed code) */
+.state.notice{border-color:var(--line)}
+.state.notice .state-head{background:var(--bg)}
+.state.notice .state-badge{background:var(--muted);color:#fff}
+.state.notice .state-title{color:var(--ink)}
+
+/* Loading */
+.state.loading .state-head{background:var(--green-lt)}
+.state.loading .state-badge{background:var(--green);color:#fff}
+.state.loading .state-title{color:var(--green-dark)}
+html[data-theme="dark"] .state.loading .state-title{color:var(--green)}
+.spinner{
+  width:24px;height:24px;border-radius:50%;
+  border:3px solid rgba(255,255,255,.4); border-top-color:#fff;
+  animation:spin .8s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+.progress{height:4px;background:var(--green-lt);overflow:hidden}
+.progress i{display:block;height:100%;width:38%;background:var(--green);border-radius:var(--r-full);animation:indet 1.15s ease-in-out infinite}
+@keyframes indet{0%{transform:translateX(-100%)}100%{transform:translateX(330%)}}
+
+/* Verified-data table — the "this came from the record" zone, visually
+   separated from system prose so a verifier can never confuse an
+   explanatory sentence with an attested field. */
+.datalist{
+  border:1px solid var(--line); border-radius:var(--r-md);
+  background:var(--bg); overflow:hidden; margin-top:4px;
+}
+.datarow{display:flex;gap:12px;padding:11px 14px;border-bottom:1px solid var(--line);align-items:flex-start}
+.datarow:last-child{border-bottom:none}
+.datarow dt{
+  flex:0 0 34%; max-width:150px; margin:0;
+  font-size:11px; font-weight:800; letter-spacing:.4px; text-transform:uppercase; color:var(--muted);
+  padding-top:2px;
+}
+.datarow dd{margin:0;flex:1;min-width:0;font-size:14px;font-weight:700;color:var(--ink);word-break:break-word}
+.data-note{
+  font-size:11.5px;color:var(--muted);line-height:1.55;margin-top:10px;
+  padding-left:11px;border-left:3px solid var(--line);
+}
+.code-chip{
+  display:inline-block;font-family:ui-monospace,'Cascadia Mono',Consolas,monospace;
+  font-size:13px;font-weight:800;letter-spacing:.6px;
+  background:var(--pill-b-bg);color:var(--pill-b-fg);
+  padding:5px 11px;border-radius:var(--r-sm);word-break:break-all;
+}
+
+/* Trust / info strip */
+.trust{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}
+.trust-item{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);
+  padding:13px;box-shadow:var(--elev-1);
+}
+.trust-item .ti-ic{font-size:19px;display:block;margin-bottom:5px}
+.trust-item b{display:block;font-size:12.5px;color:var(--green-dark);margin-bottom:2px}
+html[data-theme="dark"] .trust-item b{color:var(--green)}
+.trust-item span{font-size:11px;color:var(--muted);line-height:1.45}
+
+.footnote{
+  font-size:11.5px;color:var(--muted);line-height:1.6;text-align:center;
+  padding:4px 6px 0;
+}
+.footnote b{color:var(--ink)}
+.brandline{
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  margin-top:14px;padding-top:14px;border-top:1px solid var(--line);
+  font-size:10.5px;color:var(--muted);letter-spacing:.3px;text-align:center;
+}
+
+/* ---------------------------------------------------------------
+   QR SCANNER — progressive enhancement only.
+   Uses the built-in BarcodeDetector API where the browser has it
+   (Chrome/Android). No CDN, no library, no build step: if the API is
+   absent the button is simply never rendered, and typing the code by
+   hand remains the full, unchanged path.
+   --------------------------------------------------------------- */
+.scanner{
+  position:fixed;inset:0;z-index:60;display:none;
+  background:#000;color:#fff;flex-direction:column;
+}
+.scanner.open{display:flex}
+.scanner video{flex:1;width:100%;object-fit:cover;background:#000}
+.scanner-top{
+  position:absolute;top:0;left:0;right:0;
+  padding:calc(12px + env(safe-area-inset-top)) 14px 12px;
+  display:flex;align-items:center;gap:10px;
+  background:linear-gradient(180deg,rgba(0,0,0,.72),transparent);
+}
+.scanner-top b{font-size:14px;flex:1}
+.scanner-hint{
+  position:absolute;left:0;right:0;bottom:0;
+  padding:16px 18px calc(22px + env(safe-area-inset-bottom));
+  background:linear-gradient(0deg,rgba(0,0,0,.78),transparent);
+  font-size:12.5px;text-align:center;color:#e8eef7;
+}
+.reticle{
+  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  width:min(66vw,260px);aspect-ratio:1;border-radius:22px;
+  box-shadow:0 0 0 100vmax rgba(0,0,0,.42);
+  border:3px solid var(--gold-bright);
+}
+
+/* ---------------------------------------------------------------
+   ACCESSIBILITY
+   --------------------------------------------------------------- */
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:6px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+/* Off-screen via clip, NOT left:-9999px: a negative offset is mirrored
+   under dir="rtl", where it lands 9999px past the right edge and creates
+   a phantom horizontal scrollbar on the whole document. */
+.skip{
+  position:absolute;left:0;top:0;z-index:100;
+  width:1px;height:1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;
+  background:var(--card);color:var(--ink);border-radius:0 0 var(--r-md) 0;font-weight:800;
+}
+.skip:focus{width:auto;height:auto;min-height:var(--touch);padding:12px 18px;display:inline-flex;align-items:center;overflow:visible;clip:auto;clip-path:none}
+.hidden{display:none!important}
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{
+    animation-duration:.001ms!important; animation-iteration-count:1!important;
+    transition-duration:.001ms!important; scroll-behavior:auto!important;
+  }
+  .progress i{width:100%;animation:none}
+}
+@media (prefers-contrast: more){
+  .surface,.state,.datalist{border-width:2px}
+}
+
+/* ---------------------------------------------------------------
+   RESPONSIVE — small Android phone → large phone → tablet → desktop
+   --------------------------------------------------------------- */
+@media (max-width:400px){                 /* small Android phone (≤360dp) */
+  body{font-size:14.5px}
+  .appbar{gap:9px;min-height:58px}
+  .appbar .crest{width:38px;height:38px}
+  .appbar .crest svg,.appbar .crest img{width:30px;height:30px}
+  .appbar h1{font-size:14.5px}
+  .appbar .sub{display:none}
+  .appbar .chip{padding:8px 11px;font-size:11.5px}
+  .page{padding-left:12px;padding-right:12px}
+  .surface,.hero{padding:16px;border-radius:var(--r-md)}
+  .hero h2{font-size:19px}
+  .state-head{padding:15px 14px 12px;gap:11px}
+  .state-badge{width:44px;height:44px;font-size:21px}
+  .state-title{font-size:15.5px}
+  .state-body,.state-foot{padding-left:14px;padding-right:14px}
+  .datarow{flex-direction:column;gap:3px}   /* stacked, so long names never overflow */
+  .datarow dt{max-width:none;flex:none}
+  .trust{grid-template-columns:1fr}
+  .actionbar .inner{flex-direction:column}
+  .actionbar .btn{width:100%}
+}
+@media (min-width:768px){                  /* tablet */
+  .page{max-width:720px;padding-top:26px}
+  .hero{padding:26px 24px}
+  .hero h2{font-size:25px}
+  .surface{padding:24px}
+}
+@media (min-width:1024px){                 /* desktop: action bar rejoins flow */
+  .page{max-width:760px;padding-bottom:40px}
+  .actionbar{
+    position:static;background:none;border-top:none;backdrop-filter:none;-webkit-backdrop-filter:none;
+    padding:0;margin-bottom:14px;
+  }
+  .actionbar .inner{max-width:none}
+}
+/* Landscape phone: shrink vertical chrome so the input + button still fit
+   above the on-screen keyboard. */
+@media (max-height:480px) and (orientation:landscape){
+  .hero{padding:14px 16px;margin-bottom:10px}
+  .hero p,.trust{display:none}
+  .appbar{min-height:52px}
+}
+
+/* RTL — index.html supports Arabic (dir="rtl"); mirror the few
+   direction-sensitive rules on this page too. */
+html[dir="rtl"] .input-wrap .lead{left:auto;right:14px}
+html[dir="rtl"] input[type="text"]{padding:14px 44px 14px 52px}
+html[dir="rtl"] .clear-x{right:auto;left:8px}
+html[dir="rtl"] .data-note{border-left:none;border-right:3px solid var(--line);padding-left:0;padding-right:11px}
+html[dir="rtl"] .skip{border-radius:0 0 0 var(--r-md)}
+
+@media print{
+  .appbar,.actionbar,.trust,.scanner,.bg-wash,#verify-form,.footnote{display:none!important}
+  body{background:#fff}
+  .state{box-shadow:none;border:2px solid #000}
+}
+</style>
+</head>
+<body>
+
+<!-- TEMIS emblem: the page's own inline fallback crest. This is the SAME
+     artwork index.html inlines as #temis-emblem (and encodes into
+     SEAL_LOGO) — kept as vector markup rather than duplicating
+     index.html's multi-kilobyte base64 SEAL_LOGO string, so there is
+     exactly one large copy of the logo in the codebase and this page
+     stays small enough to load instantly on a 2G connection. -->
+<!-- overflow:hidden + explicit left/top: without them the emblem's
+     viewBox geometry still contributes to layout width, which under
+     dir="rtl" pushes documentElement.scrollWidth past the viewport and
+     creates a phantom horizontal scrollbar. -->
+<svg width="0" height="0" style="position:absolute;left:0;top:0;overflow:hidden" aria-hidden="true" focusable="false"><defs>
+<linearGradient id="em-blue" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#00509E"/><stop offset="100%" stop-color="#003F88"/></linearGradient>
+<linearGradient id="em-green" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#2E8B57"/><stop offset="100%" stop-color="#1E5935"/></linearGradient>
+<linearGradient id="em-gold" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#FFD700"/><stop offset="100%" stop-color="#DAA520"/></linearGradient>
+<g id="temis-emblem">
+  <polygon points="220,80 380,80 430,110 170,110" fill="url(#em-gold)" stroke="#B8860B" stroke-width="3"/>
+  <polygon points="220,80 380,80 400,90 200,90" fill="#FFDF00"/>
+  <circle cx="300" cy="85" r="6" fill="#B8860B"/>
+  <path d="M 380 85 Q 420 100 400 145" fill="none" stroke="#DAA520" stroke-width="4.5"/>
+  <rect x="260" y="100" width="80" height="15" fill="#B8860B" rx="2"/>
+  <path d="M 180 150 L 420 150 L 420 400 C 420 480 350 530 300 560 C 250 530 180 480 180 400 Z" fill="url(#em-blue)" stroke="#0A2472" stroke-width="5"/>
+  <polygon points="300,165 310,190 335,190 315,205 325,230 300,215 275,230 285,205 265,190 290,190" fill="#FFD700"/>
+  <g transform="translate(0, 10)">
+    <path d="M 210 300 L 230 290 L 260 295 L 280 280 L 295 290 L 290 310 L 300 320 L 285 340 L 260 345 L 230 330 Z" fill="url(#em-green)" opacity="0.8" stroke="#1E5935" stroke-width="3"/>
+    <path d="M 240 300 L 260 295 L 275 305 L 265 320 L 245 315 Z" fill="#DAA520" opacity="0.9"/>
+    <circle cx="230" cy="325" r="6" fill="#FFD700" stroke="#B8860B" stroke-width="1.5"/>
+  </g>
+  <path d="M 200 280 C 230 260 270 260 300 280 L 300 420 C 270 400 230 400 200 420 Z" fill="#3CB371" stroke="#1E5935" stroke-width="2"/>
+  <path d="M 400 280 C 370 260 330 260 300 280 L 300 420 C 330 400 370 400 400 420 Z" fill="#3CB371" stroke="#1E5935" stroke-width="2"/>
+  <path d="M 210 290 C 240 275 270 275 295 290 L 295 410 C 270 395 240 395 210 410 Z" fill="#FFFFFF"/>
+  <path d="M 390 290 C 360 275 330 275 305 290 L 305 410 C 330 395 360 395 390 410 Z" fill="#FFFFFF"/>
+  <rect x="290" y="280" width="20" height="130" fill="#1E5935" rx="3"/>
+  <line x1="300" y1="415" x2="300" y2="470" stroke="#FFD700" stroke-width="5" stroke-dasharray="8,6"/>
+  <ellipse cx="300" cy="480" rx="80" ry="15" fill="#0A2472"/>
+  <rect x="220" y="480" width="160" height="40" fill="#00509E"/>
+  <line x1="240" y1="490" x2="360" y2="490" stroke="#8DB3E2" stroke-width="2.5"/>
+  <line x1="240" y1="505" x2="360" y2="505" stroke="#8DB3E2" stroke-width="2.5"/>
+  <ellipse cx="300" cy="520" rx="80" ry="15" fill="#003F88"/>
+</g>
+</defs></svg>
+
+<a class="skip" href="#verify-code">Skip to verification input</a>
+<div class="bg-wash" aria-hidden="true"></div>
+
+<header class="appbar">
+  <!-- .crest is the exact hook applyBrandLogoToVerifyPage() has always
+       replaced; class name and structure preserved. -->
+  <div class="crest" id="brand-crest">
+    <svg viewBox="150 60 300 520" aria-hidden="true" focusable="false"><use href="#temis-emblem"/></svg>
+  </div>
+  <div class="titles">
+    <h1 id="brand-app-name">TEMIS</h1>
+    <div class="sub">Document Verification Portal</div>
+  </div>
+  <div class="actions">
+    <button class="icon-btn" id="theme-toggle" type="button" onclick="toggleTheme()" aria-label="Switch between light and dark theme" title="Toggle theme">🌙</button>
+    <!-- Original IDs / onclick handlers preserved verbatim. -->
+    <button class="chip hidden" id="back-dashboard" type="button" onclick="goBackDashboard()">← <span>Dashboard</span></button>
+    <button class="chip hidden" id="back-login" type="button" onclick="goBackLogin()">← <span>Sign in</span></button>
+  </div>
+</header>
+
+<main class="page" id="main">
+
+  <section class="hero">
+    <span class="eyebrow">🛡️ Official verification service</span>
+    <h2>Verify a certificate or document</h2>
+    <p>Confirm that a certificate, transcript, result slip, ID card or admission letter was genuinely issued through TEMIS — and that it is still valid today.</p>
+  </section>
+
+  <div class="trust" id="trust-strip">
+    <div class="trust-item"><span class="ti-ic" aria-hidden="true">🏛️</span><b>Issued at source</b><span>Checked directly against the issuing school's TEMIS record.</span></div>
+    <div class="trust-item"><span class="ti-ic" aria-hidden="true">🔒</span><b>No sign-in needed</b><span>Public and anonymous. Your active TEMIS session is never touched.</span></div>
+    <div class="trust-item"><span class="ti-ic" aria-hidden="true">⏱️</span><b>Live status</b><span>Revoked and withdrawn documents are reported as such.</span></div>
+  </div>
+
+  <section class="surface" id="verify-form">
+    <h3 class="sec-title">Enter the document code</h3>
+    <div class="field">
+      <label for="verify-code">Verification Code, Certificate No., USI, or DVN</label>
+      <div class="input-wrap">
+        <span class="lead" aria-hidden="true">🔍</span>
+        <!-- id, placeholder and autocomplete preserved from the original. -->
+        <input id="verify-code" type="text" inputmode="text" autocomplete="off"
+               autocapitalize="characters" autocorrect="off" spellcheck="false"
+               enterkeyhint="go" maxlength="64"
+               placeholder="e.g. RC-XXXXXXXXXXXX or KN-TRN-GRD-2027-…"
+               aria-describedby="code-hint" aria-invalid="false">
+        <button class="clear-x" id="clear-x" type="button" onclick="clearVerify()" aria-label="Clear the code">✕</button>
+      </div>
+      <p class="hint" id="code-hint">Printed on the document, usually beside or beneath the QR code. Copy it exactly, including any dashes.</p>
+      <div class="chips" aria-hidden="true">
+        <span class="chip-sm">🎓 Certificates</span>
+        <span class="chip-sm">📄 Transcripts</span>
+        <span class="chip-sm">🪪 ID cards</span>
+        <span class="chip-sm">✉️ Admission letters</span>
+      </div>
+    </div>
+    <!-- Injected only when the browser exposes BarcodeDetector. -->
+    <div id="scan-slot"></div>
+  </section>
+
+  <!-- #result preserved: showResult() still targets this exact element. -->
+  <div id="result" class="result" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <p class="footnote">
+    This page is public. If you opened it from an active dashboard session, use <b>Back to Dashboard</b> to return without signing in again.
+  </p>
+  <div class="brandline">
+    <svg viewBox="150 60 300 520" style="width:18px;height:18px" aria-hidden="true" focusable="false"><use href="#temis-emblem"/></svg>
+    <span id="brand-footer">Trusted Education Management &amp; Intelligent System (TEMIS)</span>
+  </div>
+</main>
+
+<div class="actionbar">
+  <div class="inner">
+    <!-- onclick handlers kept pointing at the same public functions. -->
+    <button class="btn btn-primary" id="verify-btn" type="button" onclick="verifyDoc()">
+      <span id="verify-btn-label">🛡️ Verify document</span>
+    </button>
+    <button class="btn btn-outline" id="clear-btn" type="button" onclick="clearVerify()">Clear</button>
+  </div>
+</div>
+
+<!-- QR scanner overlay (only ever shown when BarcodeDetector exists) -->
+<div class="scanner" id="scanner" role="dialog" aria-modal="true" aria-label="Scan the document QR code">
+  <div class="scanner-top">
+    <b>Scan the document QR code</b>
+    <button class="icon-btn" type="button" onclick="closeScanner()" aria-label="Close scanner">✕</button>
+  </div>
+  <video id="scanner-video" playsinline muted autoplay></video>
+  <div class="reticle" aria-hidden="true"></div>
+  <div class="scanner-hint" id="scanner-hint">Hold the QR code inside the frame. The code fills in automatically.</div>
+</div>
+
+<script>
+"use strict";
+/* =====================================================================
+   TEMIS — public verification module (standalone; links back to index.html)
+
+   REGRESSION CONTRACT — everything below this line existed before the UI
+   upgrade and is preserved by name and by behavior, because index.html
+   and/or the backend depend on it:
+     · getReturnUrl()                same-origin-only return URL guard
+     · getStoredSession()            reads "temis.session" (session > local)
+     · hasActiveSession()            15-minute idle window
+     · initButtons()                 shows Back-to-Dashboard OR Back-to-Login
+     · goBackDashboard() / goBackLogin()
+     · safeImageSource()             data:/http(s): allowlist for logos
+     · applyBrandLogoToVerifyPage()  reads localStorage "temis.brand".loaderLogo
+     · esc()                         HTML escaping
+     · showResult(html, ok, clear)   same 3-argument signature
+     · verifyDoc()                   same public GET, same encodeURIComponent
+     · VERIFY_API_BASE               origin + "/api/v1"
+   DOM ids preserved: verify-code, result, back-dashboard, back-login,
+   and the .crest element applyBrandLogoToVerifyPage() replaces.
+   ===================================================================== */
+
+/* ---------- Navigation contract (unchanged) ---------- */
+function getReturnUrl(){
+  const fallback = 'index.html';
+  try{
+    const value = new URL(location.href).searchParams.get('return');
+    if (!value) return fallback;
+    const target = new URL(value, window.location.origin);
+    // Same-origin only: an attacker-supplied ?return= must never be able to
+    // bounce a verifier off-site from a page that looks official.
+    return target.origin === window.location.origin ? target.href : fallback;
+  }catch(e){ return fallback; }
+}
+function getStoredSession(){
+  try{ return JSON.parse(sessionStorage.getItem('temis.session') || localStorage.getItem('temis.session') || 'null'); }
+  catch(e){ return null; }
+}
+/* 15 minutes — mirrors index.html/temis-shared.js's SESSION_IDLE_MS. This
+   page only READS the session to decide which back-button to show; it
+   never writes, refreshes, or clears it (opening verification must not
+   extend nor destroy someone's dashboard session). */
+function hasActiveSession(){
+  const s = getStoredSession();
+  return !!(s && s.user && s.token && (Date.now() - (s.lastActive||0)) < 15*60*1000);
+}
+function initButtons(){
+  document.getElementById(hasActiveSession() ? 'back-dashboard' : 'back-login').classList.remove('hidden');
+}
+function goBackDashboard(){
+  // Warm-return flag: same sessionStorage contract as
+  // template-designer.html's own matching comment -- lets index.html's
+  // runSplash() skip its fake progress-bar sequence on the way back,
+  // since an authenticated user's session was never touched by visiting
+  // this page (hasActiveSession() above only ever READS it). Deliberately
+  // NOT set in goBackLogin() below: an anonymous visitor with no session
+  // going to log in is a genuine fresh start, not a "we were already in
+  // the app" return, so the normal boot sequence is the honest one to show.
+  sessionStorage.setItem('temis.warmReturn', '1');
+  location.href = getReturnUrl();
+}
+function goBackLogin(){ location.href = 'index.html'; }
+
+/* ---------- Theme: same key + same semantics as index.html ---------- */
+const TEMIS_THEME_KEY = "temis.theme";
+function getTheme(){
+  try{
+    const saved = localStorage.getItem(TEMIS_THEME_KEY);
+    if (saved === "dark" || saved === "light") return saved;
+  }catch(e){}
+  return (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : "light";
+}
+function applyTheme(theme){
+  const dark = theme === "dark";
+  /* Always set data-theme explicitly (never remove it) — exactly the fix
+     index.html documents: removing it lets the prefers-color-scheme rule
+     take back over and the toggle looks like it does nothing. */
+  document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+  const btn = document.getElementById("theme-toggle");
+  if (btn){
+    btn.textContent = dark ? "☀️" : "🌙";
+    btn.setAttribute("aria-label", dark ? "Switch to light theme" : "Switch to dark theme");
+  }
+  const meta = document.querySelector('meta[name="theme-color"]:not([media])');
+  if (meta) meta.setAttribute("content", dark ? "#0d1117" : "#1A4FCC");
+}
+function toggleTheme(){
+  const next = getTheme() === "dark" ? "light" : "dark";
+  try{ localStorage.setItem(TEMIS_THEME_KEY, next); }catch(e){}
+  applyTheme(next);
+}
+/* Follow the OS live, but only while the user has expressed no preference —
+   same precedence order index.html uses. */
+if (window.matchMedia){
+  const mq = window.matchMedia("(prefers-color-scheme: dark)");
+  const onChange = () => { let saved=null; try{ saved = localStorage.getItem(TEMIS_THEME_KEY); }catch(e){} if (saved!=="dark" && saved!=="light") applyTheme(mq.matches?"dark":"light"); };
+  if (mq.addEventListener) mq.addEventListener("change", onChange); else if (mq.addListener) mq.addListener(onChange);
+}
+
+/* ---------- Language direction: follows index.html's own choice ----------
+   index.html persists the selected language in localStorage "temis.lang"
+   (see setLang(), which writes the key and sets documentElement.lang/dir,
+   with "ar" => rtl). This page honours the SAME key so a verifier who
+   switched TEMIS to Arabic doesn't get bounced into a left-to-right page
+   the moment they tap "Verify a certificate".
+
+   Deliberately direction + lang ONLY, not translated strings: index.html's
+   I18N table is ~200 keys living inside the main app, and copying it here
+   would create exactly the second, drifting source of truth this upgrade
+   exists to avoid. The RTL rules further up mirror the layout correctly;
+   full localisation of this page belongs in a shared i18n module, which
+   the current architecture doesn't have yet. */
+const TEMIS_LANG_KEY = "temis.lang";
+const TEMIS_RTL_LANGS = new Set(["ar"]);
+function applyStoredLangDirection(){
+  let l = "en";
+  try{ l = localStorage.getItem(TEMIS_LANG_KEY) || "en"; }catch(e){}
+  if (!/^[a-z]{2}(-[A-Za-z0-9]+)*$/.test(l)) l = "en";   // ignore junk values
+  document.documentElement.lang = l;
+  document.documentElement.dir = TEMIS_RTL_LANGS.has(l) ? "rtl" : "ltr";
+}
+applyStoredLangDirection();
+
+/* ---------- Branding: index.html is the single source of truth ----------
+   index.html owns branding through getBrand() → localStorage "temis.brand"
+   (merged over brandDefaults(): {slogan, version, splashBg, appName,
+   loaderLogo:SEAL_LOGO}). This page reads THAT structure — not a second,
+   independent branding system — so the moment an admin uploads a school
+   logo on index.html's Branding page, this portal shows it too.
+
+   Deliberate difference from index.html: index.html's getBrand() falls
+   back to its embedded SEAL_LOGO base64 constant. Copying that multi-KB
+   string here would create a second copy of the logo to keep in sync and
+   would bloat a page that a parent may load over a weak mobile link, so
+   the fallback here is the SAME emblem artwork in inline-SVG form
+   (#temis-emblem, identical to index.html's own inline emblem). Visually
+   identical, one canonical asset, no duplication of the encoded blob.
+
+   Failure modes handled: no localStorage (private mode / file://),
+   unparseable JSON, missing key, non-string value, a hostile
+   "javascript:" or "blob:" URL, and an image that 404s or is corrupt —
+   every one of them falls through to the inline emblem, and none of them
+   can leave the crest empty or the page unusable. */
+const TEMIS_BRAND_KEY = "temis.brand";
+const TEMIS_APP_NAME_FALLBACK = "TEMIS";
+const TEMIS_FULL_NAME = "Trusted Education Management & Intelligent System";
+
+function safeImageSource(value){
+  if (typeof value !== "string") return "";
+  // Inline images: only real raster/vector image data URIs, never
+  // "data:text/html" or "data:image/svg+xml" (SVG data URIs can carry
+  // script; index.html's own SEAL_LOGO is trusted app code, but a value
+  // read back out of localStorage is untrusted input).
+  if (/^data:image\/(png|jpeg|jpg|webp|gif);base64,[A-Za-z0-9+/=\s]+$/i.test(value)) return value;
+  try{
+    const url = new URL(value, window.location.href);
+    return (url.protocol === "https:" || url.protocol === "http:") ? url.href : "";
+  }catch(e){ return ""; }
+}
+function readBrand(){
+  try{
+    const raw = localStorage.getItem(TEMIS_BRAND_KEY);
+    if (!raw) return {};
+    const b = JSON.parse(raw);
+    return (b && typeof b === "object") ? b : {};
+  }catch(e){ return {}; }
+}
+function applyBrandLogoToVerifyPage(){
+  const brand = readBrand();
+
+  // App name / footer credit follow index.html's configured brand too, so a
+  // rebranded deployment doesn't say "TEMIS" here and something else there.
+  const nameEl = document.getElementById("brand-app-name");
+  if (nameEl && typeof brand.appName === "string" && brand.appName.trim()){
+    nameEl.textContent = brand.appName.trim().slice(0, 40);
+  } else if (nameEl){
+    nameEl.textContent = TEMIS_APP_NAME_FALLBACK;
+  }
+  const footEl = document.getElementById("brand-footer");
+  if (footEl) footEl.textContent = TEMIS_FULL_NAME + " (" + (nameEl ? nameEl.textContent : TEMIS_APP_NAME_FALLBACK) + ")";
+
+  const loaderLogo = safeImageSource(brand && brand.loaderLogo);
+  if (!loaderLogo) return;                        // keep the inline emblem
+  const crest = document.querySelector('.crest');
+  if (!crest) return;
+  const fallback = crest.innerHTML;               // the inline emblem markup
+  const image = document.createElement('img');
+  image.alt = 'TEMIS Logo';
+  image.decoding = 'async';
+  image.style.cssText = 'width:100%;height:100%;object-fit:contain';
+  // Same img-with-onerror-fallback pattern as index.html's
+  // officialLogoHTML(): a broken/blocked/oversized logo silently restores
+  // the emblem instead of leaving the browser's broken-image glyph.
+  image.addEventListener('error', () => { crest.innerHTML = fallback; }, {once:true});
+  image.src = loaderLogo;
+  crest.replaceChildren(image);
+}
+
+/* ---------- Output helpers ---------- */
+function esc(s){ return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+const resultEl = () => document.getElementById('result');
+
+/* showResult(html, ok, clear) — signature unchanged so any existing caller
+   (including the inline Clear handler this page has always shipped, and
+   anything a future integration wires up) keeps working. Internally it now
+   renders the richer state card; `ok` still selects success vs. problem. */
+function showResult(html, ok, clear){
+  const el = resultEl();
+  if (!el) return;
+  if (clear){ el.className = 'result'; el.innerHTML = ''; return; }
+  el.className = 'result visible';
+  el.innerHTML = renderState({
+    kind: ok ? 'ok' : 'notice',
+    icon: ok ? '✓' : 'ℹ️',
+    title: ok ? 'Verified' : 'Notice',
+    body: html
+  });
+}
+
+/* Single renderer for every state, so success / revoked / not-found /
+   technical-failure are visually distinct but structurally identical
+   (badge + title + subtitle + body + optional actions). */
+function renderState(o){
+  const foot = (o.actions && o.actions.length)
+    ? `<div class="state-foot">${o.actions.join("")}</div>` : "";
+  const bar = o.kind === 'loading' ? `<div class="progress"><i></i></div>` : "";
+  return `<div class="state ${o.kind}">
+    ${bar}
+    <div class="state-head">
+      <div class="state-badge" aria-hidden="true">${o.icon}</div>
+      <div style="min-width:0">
+        <p class="state-title">${o.title}</p>
+        ${o.sub ? `<p class="state-sub">${o.sub}</p>` : ""}
+      </div>
+    </div>
+    <div class="state-body">${o.body}</div>
+    ${foot}
+  </div>`;
+}
+function scrollToResult(){
+  const el = resultEl();
+  if (!el) return;
+  const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  try{ el.scrollIntoView({behavior: reduce ? "auto" : "smooth", block:"nearest"}); }catch(e){}
+}
+function paint(o){
+  const el = resultEl();
+  if (!el) return;
+  el.className = 'result visible';
+  el.innerHTML = renderState(o);
+  scrollToResult();
+}
+
+/* "Verify another document" — resets the form without reloading, so the
+   page keeps working offline and the back-navigation state is untouched. */
+function clearVerify(){
+  const input = document.getElementById('verify-code');
+  if (input){ input.value = ''; input.setAttribute('aria-invalid','false'); }
+  syncClearButton();
+  showResult('', false, true);
+  if (input) input.focus();
+}
+function verifyAnother(){ clearVerify(); }
+function syncClearButton(){
+  const input = document.getElementById('verify-code');
+  const x = document.getElementById('clear-x');
+  if (input && x) x.classList.toggle('show', !!input.value);
+}
+
+/* =====================================================================
+   VERIFICATION API — contract deliberately unchanged.
+
+   Public, unauthenticated GET against document.routes.js's
+   r.get('/verify/:code', ...) (no `authenticate` middleware in front of
+   it). document.controller.js's verify()/findByCode() return only the
+   fields a verifier needs — never student_id, never a raw DB id — so it
+   is safe to call from a page nobody has logged into.
+
+   The base URL is still the current origin + the fixed /api/v1 prefix
+   every backend route is mounted under (temis-backend/src/app.js). There
+   is deliberately NO per-device configuration here the way index.html's
+   apiBase()/getSyncEndpoint() has: those read a sync endpoint typed into
+   Settings by a signed-in staff member on THEIR device, but whoever opens
+   this page (a parent, an employer, an admissions officer) has no such
+   config and never will. No query-string override either — nothing that
+   could silently point this page at the wrong school's data.
+   ===================================================================== */
+/* File 07: resolve API base from the same sync-endpoint source the main
+   app uses (temis.syncEndpoint). Falls back to same-origin /api/v1 when
+   no endpoint is configured (reverse-proxy deployments). */
+function resolveVerifyApiBase(){
+  try {
+    const ep = localStorage.getItem("temis.syncEndpoint") || sessionStorage.getItem("temis.syncEndpoint") || "";
+    if (ep) {
+      const u = new URL(ep, window.location.href);
+      let base = u.href.replace(/\/sync\/push-pull\/?$/, "");
+      // If endpoint was a full auth/login URL, strip trailing path segments to /api/v1
+      base = base.replace(/\/auth\/login\/?$/, "").replace(/\/+$/, "");
+      if (!/\/api\/v1$/i.test(base)) {
+        // endpoint may already be API root without /api/v1
+        if (/\/api\/v1\//i.test(base)) base = base.replace(/(\/api\/v1).*$/i, "$1");
+        else if (!/\/api\/v1/i.test(base)) base = base.replace(/\/+$/, "") + "/api/v1";
+      }
+      return base;
+    }
+  } catch (e) {}
+  return window.location.origin + "/api/v1";
+}
+const VERIFY_API_BASE = resolveVerifyApiBase();
+
+let verifyInFlight = false;   // duplicate-submit guard
+
+function setVerifying(on){
+  verifyInFlight = on;
+  const btn = document.getElementById('verify-btn');
+  const label = document.getElementById('verify-btn-label');
+  const clr = document.getElementById('clear-btn');
+  if (btn){ btn.disabled = on; btn.setAttribute('aria-busy', on ? 'true' : 'false'); }
+  if (clr) clr.disabled = on;
+  if (label) label.textContent = on ? 'Checking…' : '🛡️ Verify document';
+}
+
+async function verifyDoc(){
+  // Re-entrancy guard: a double-tap on Android (or Enter held down) must
+  // not fire two requests against the verification endpoint.
+  if (verifyInFlight) return;
+
+  const input = document.getElementById('verify-code');
+  const code = input.value.trim();
+
+  if (!code){
+    input.setAttribute('aria-invalid','true');
+    input.focus();
+    return paint({
+      kind:'notice', icon:'✏️', title:'Enter a code first',
+      sub:'Nothing has been checked yet',
+      body:'Type or paste the verification code printed on the document — it usually sits beside or beneath the QR code.'
+    });
+  }
+  // Format pre-check, unchanged. Cheap client-side sanity only; the server
+  // remains the authority on whether a code exists.
+  const valid = /^(RC|TR|DVN|KN|NG)-[A-Z0-9-]{4,}$/i.test(code) || code.length >= 8;
+  if(!valid){
+    input.setAttribute('aria-invalid','true');
+    input.focus();
+    return paint({
+      kind:'notice', icon:'⚠️', title:'That code doesn\'t look complete',
+      sub:'Not yet checked against TEMIS records',
+      body:'Verification codes are at least 8 characters, often in the form <b>RC-XXXXXXXXXXXX</b> or <b>KN-TRN-GRD-2027-…</b>. Please re-check the printed document — including any dashes — and try again.'
+    });
+  }
+  input.setAttribute('aria-invalid','false');
+  // Dismiss the Android soft keyboard so the result card is visible.
+  try{ input.blur(); }catch(e){}
+
+  setVerifying(true);
+  paint({
+    kind:'loading',
+    icon:'<div class="spinner" role="presentation"></div>',
+    title:'Checking against TEMIS records…',
+    sub:'Contacting the issuing authority',
+    body:'This usually takes a moment. Please don\'t close this page.'
+  });
+
+  let res;
+  const apiBase = resolveVerifyApiBase();
+  try{
+    res = await fetch(apiBase + '/documents/verify/' + encodeURIComponent(code), {
+      credentials: 'omit',          // public endpoint: send no cookies/session
+      headers: { 'Accept': 'application/json' }
+    });
+  }catch(networkErr){
+    setVerifying(false);
+    return showTechnicalFailure();
+  }
+
+  let payload = null;
+  try{ payload = await res.json(); } catch(parseErr){ payload = null; }
+
+  setVerifying(false);
+
+  // File 07: distinguish HTTP statuses — do not collapse 404 into "server down".
+  if (res.status === 404 || (payload && payload.ok === false && payload.code === 'NOT_FOUND')) {
+    return paint({
+      kind:'notfound', icon:'？', title:'Verification code not found',
+      sub:'No matching TEMIS record',
+      body:`<p style="margin:0 0 10px">No TEMIS document matches the code <span class="code-chip">${esc(code)}</span>.</p>
+        <p style="margin:0 0 10px">This does <b>not</b> automatically mean the document is fake. It usually means one of:</p>
+        <ul style="margin:0 0 10px 20px;padding:0">
+          <li>the code was typed or read slightly wrong (check <b>0/O</b> and <b>1/I</b>, and every dash);</li>
+          <li>the document was issued by a school that does not use TEMIS;</li>
+          <li>the record has not yet synchronised from the issuing school.</li>
+        </ul>
+        <p style="margin:0">Re-check the printed code, then contact the issuing school directly if it still does not verify. Until it verifies, treat the document as <b>unverified</b>.</p>`,
+      actions:[
+        `<button class="btn btn-tonal btn-sm" type="button" onclick="focusCode()">Re-enter the code</button>`
+      ]
+    });
+  }
+  if (res.status === 401 || res.status === 403) {
+    return paint({
+      kind:'tech', icon:'🔒', title:'Access denied',
+      sub:'This verification request was not allowed',
+      body:'The verification service refused this request. Please try again later, or contact the issuing school.',
+      actions:[`<button class="btn btn-tonal btn-sm" type="button" onclick="verifyDoc()">Try again</button>`]
+    });
+  }
+  if (res.status === 429) {
+    return paint({
+      kind:'tech', icon:'⏳', title:'Too many requests',
+      sub:'Rate limit reached',
+      body:'Please wait a moment and try verifying again.',
+      actions:[`<button class="btn btn-tonal btn-sm" type="button" onclick="verifyDoc()">Try again</button>`]
+    });
+  }
+  if (!res.ok || !payload) {
+    return showTechnicalFailure();
+  }
+
+  // Backend returns camelCase: code, documentType, schoolName, studentName, issuedAt, status, revokedReason
+  const data = payload.data;
+  if (!data || !data.code) {
+    return paint({
+      kind:'notfound', icon:'？', title:'Verification code not found',
+      sub:'No matching TEMIS record',
+      body:`<p style="margin:0">No TEMIS document matches the code <span class="code-chip">${esc(code)}</span>.</p>`,
+      actions:[`<button class="btn btn-tonal btn-sm" type="button" onclick="focusCode()">Re-enter the code</button>`]
+    });
+  }
+
+  const schoolName = data.schoolName || data.school_name || '—';
+  const studentName = data.studentName || data.student_name || '';
+  const documentType = data.documentType || data.document_type || '';
+  const title = data.title || documentType || 'Document';
+  const issuedAt = data.issuedAt || data.issued_at || '';
+  const revokedReason = data.revokedReason || data.revoked_reason || '';
+
+  /* ---- Revoked ---- genuinely issued, since withdrawn. ---- */
+  if(data.status === 'REVOKED'){
+    const revokedNote = revokedReason
+      ? `<div class="datarow"><dt>Reason</dt><dd>${esc(revokedReason)}</dd></div>` : '';
+    return paint({
+      kind:'revoked', icon:'⛔', title:'Revoked — no longer valid',
+      sub:'Genuinely issued, then withdrawn',
+      body:`<p style="margin:0 0 12px">This code <b>was genuinely issued</b> by ${esc(schoolName === '—' ? 'the issuing school' : schoolName)}, but it has since been <b>revoked</b> and must be treated as no longer valid.</p>
+        <dl class="datalist" style="margin:0">
+          ${title ? `<div class="datarow"><dt>Document</dt><dd>${esc(title)}</dd></div>` : ''}
+          ${studentName ? `<div class="datarow"><dt>Issued to</dt><dd>${esc(studentName)}</dd></div>` : ''}
+          <div class="datarow"><dt>School</dt><dd>${esc(schoolName)}</dd></div>
+          ${revokedNote}
+          <div class="datarow"><dt>Code</dt><dd><span class="code-chip">${esc(data.code || code)}</span></dd></div>
+        </dl>
+        <p class="data-note">Do not accept this document as proof. If it was presented to you as current, contact the issuing school.</p>`,
+      actions:[`<button class="btn btn-tonal btn-sm" type="button" onclick="verifyAnother()">Verify another document</button>`]
+    });
+  }
+
+  /* ---- Verified ---- */
+  const issuedDate = issuedAt ? new Date(issuedAt).toLocaleDateString() : '';
+  paint({
+    kind:'ok', icon:'✓', title:'Verified — authentic',
+    sub:'Confirmed against the issuing school\'s TEMIS record',
+    body:`<dl class="datalist" style="margin:0">
+        <div class="datarow"><dt>Document</dt><dd>${esc(title)}</dd></div>
+        ${studentName ? `<div class="datarow"><dt>Issued to</dt><dd>${esc(studentName)}</dd></div>` : ''}
+        <div class="datarow"><dt>School</dt><dd>${esc(schoolName)}</dd></div>
+        ${issuedDate ? `<div class="datarow"><dt>Issue date</dt><dd>${esc(issuedDate)}</dd></div>` : ''}
+        <div class="datarow"><dt>Code</dt><dd><span class="code-chip">${esc(data.code || code)}</span></dd></div>
+      </dl>
+      <p class="data-note">The details above are read from the issuing school's record. Check that they match the document in front of you — a genuine code attached to altered printed details is still a forged document.</p>`,
+    actions:[`<button class="btn btn-tonal btn-sm" type="button" onclick="verifyAnother()">Verify another document</button>`]
+  });
+}
+
+/* Shared technical-failure state. Wording preserved from the original
+   ("this does not mean the document is invalid"), which is the whole point
+   of separating it from the not-found state. */
+function showTechnicalFailure(){
+  const offline = (typeof navigator !== "undefined" && navigator.onLine === false);
+  paint({
+    kind:'tech', icon:'📡', title: offline ? 'You appear to be offline' : 'Verification service temporarily unavailable',
+    sub:'This is a technical problem — not a verdict on the document',
+    body:`<p style="margin:0 0 10px">${offline
+        ? 'This device has no internet connection right now, so the code could not be checked.'
+        : 'Could not reach the verification server right now.'}
+      <b>This does not mean the document is invalid</b> — it means the check could not be completed.</p>
+      <p style="margin:0">Please try again shortly${offline ? ' once you are back online' : ''}, or contact the issuing school directly to confirm the document.</p>`,
+    actions:[
+      `<button class="btn btn-tonal btn-sm" type="button" onclick="verifyDoc()">Try again</button>`
+    ]
+  });
+}
+
+function focusCode(){
+  const input = document.getElementById('verify-code');
+  if (input){ input.focus(); try{ input.select(); }catch(e){} }
+}
+
+/* =====================================================================
+   QR SCANNER — progressive enhancement, zero new dependencies.
+   Uses the browser-native BarcodeDetector + getUserMedia. If either is
+   missing (most desktop browsers, older Android WebViews, file:// or any
+   non-secure context) the button is never rendered and the typed-code
+   path — which is the complete, unchanged feature — is all the user sees.
+   Nothing here is required for verification to work.
+   ===================================================================== */
+let scanStream = null, scanTimer = null, scanDetector = null;
+
+function scannerSupported(){
+  return !!(window.BarcodeDetector && navigator.mediaDevices && navigator.mediaDevices.getUserMedia
+    && (window.isSecureContext !== false));
+}
+function mountScannerButton(){
+  if (!scannerSupported()) return;
+  const slot = document.getElementById('scan-slot');
+  if (!slot) return;
+  slot.innerHTML = `<button class="btn btn-tonal btn-block" type="button" onclick="openScanner()" style="margin-top:4px">
+      <span aria-hidden="true">▦</span> Scan the QR code instead
+    </button>
+    <p class="hint" style="text-align:center">Uses your camera on this device only. Nothing is uploaded.</p>`;
+}
+async function openScanner(){
+  if (!scannerSupported()) return;
+  const box = document.getElementById('scanner');
+  const video = document.getElementById('scanner-video');
+  const hint = document.getElementById('scanner-hint');
+  box.classList.add('open');
+  try{
+    scanDetector = new window.BarcodeDetector({ formats:['qr_code'] });
+    scanStream = await navigator.mediaDevices.getUserMedia({ video:{ facingMode:'environment' } });
+    video.srcObject = scanStream;
+    await video.play();
+    scanTimer = setInterval(async ()=>{
+      try{
+        const codes = await scanDetector.detect(video);
+        if (codes && codes.length){
+          const raw = String(codes[0].rawValue || '').trim();
+          if (raw){ closeScanner(); acceptScannedValue(raw); }
+        }
+      }catch(e){ /* transient decode errors are normal between frames */ }
+    }, 320);
+  }catch(err){
+    if (hint) hint.textContent = 'Camera unavailable or permission denied. Close this and type the code instead.';
+  }
+}
+function closeScanner(){
+  const box = document.getElementById('scanner');
+  const video = document.getElementById('scanner-video');
+  if (scanTimer){ clearInterval(scanTimer); scanTimer = null; }
+  if (scanStream){ scanStream.getTracks().forEach(t=>{ try{ t.stop(); }catch(e){} }); scanStream = null; }
+  if (video) video.srcObject = null;
+  if (box) box.classList.remove('open');
+}
+/* A TEMIS QR encodes a full verify URL (TEMIS_VERIFY_BASE_URL + "/verify/" +
+   code, see index.html). Pull the code out of it; if it isn't a URL, treat
+   the payload as the code itself. Either way it goes through the same
+   verifyDoc() path — the scanner is only an input method. */
+function acceptScannedValue(raw){
+  let code = raw;
+  try{
+    const u = new URL(raw);
+    const m = u.pathname.match(/\/verify\/([^/?#]+)/i);
+    if (m) code = decodeURIComponent(m[1]);
+  }catch(e){ /* not a URL — use the raw payload */ }
+  const input = document.getElementById('verify-code');
+  if (input) input.value = code;
+  syncClearButton();
+  verifyDoc();
+}
+
+/* ---------- Wiring ---------- */
+function wireInput(){
+  const input = document.getElementById('verify-code');
+  if (!input) return;
+  input.addEventListener('input', ()=>{ input.setAttribute('aria-invalid','false'); syncClearButton(); });
+  // Enter / the Android "Go" key submits — keyboard-friendly mobile behavior.
+  input.addEventListener('keydown', e=>{ if (e.key === 'Enter'){ e.preventDefault(); verifyDoc(); } });
+  // Prefill from ?code= (what a scanned QR link lands on) — read-only use
+  // of the query string; it never affects which backend is contacted.
+  try{
+    const preset = new URL(location.href).searchParams.get('code');
+    if (preset){ input.value = preset.trim().slice(0,64); syncClearButton(); }
+  }catch(e){}
+}
+/* Material ripple on every .btn — pure DOM, respects reduced-motion. */
+function wireRipples(){
+  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  document.addEventListener('pointerdown', e=>{
+    const btn = e.target.closest && e.target.closest('.btn');
+    if (!btn || btn.disabled) return;
+    const r = btn.getBoundingClientRect();
+    const d = Math.max(r.width, r.height);
+    const s = document.createElement('span');
+    s.className = 'ripple';
+    s.style.cssText = `width:${d}px;height:${d}px;left:${e.clientX-r.left-d/2}px;top:${e.clientY-r.top-d/2}px`;
+    btn.appendChild(s);
+    setTimeout(()=>s.remove(), 520);
+  }, {passive:true});
+}
+/* Android soft keyboard: when it opens, the visual viewport shrinks. Nudge
+   the sticky action bar up by the keyboard height so "Verify" is never
+   hidden behind it. No-ops where visualViewport is unsupported. */
+function wireKeyboardInsets(){
+  if (!window.visualViewport) return;
+  const bar = document.querySelector('.actionbar');
+  if (!bar) return;
+  const onResize = ()=>{
+    if (window.innerWidth >= 1024){ bar.style.transform = ''; return; }
+    const overlap = Math.max(0, window.innerHeight - (window.visualViewport.height + window.visualViewport.offsetTop));
+    bar.style.transform = overlap > 90 ? `translateY(-${overlap}px)` : '';
+  };
+  window.visualViewport.addEventListener('resize', onResize);
+  window.visualViewport.addEventListener('scroll', onResize);
+}
+window.addEventListener('online',  ()=>{ /* nothing to retry automatically — the user stays in control */ });
+window.addEventListener('pagehide', closeScanner);
+document.addEventListener('keydown', e=>{ if (e.key === 'Escape') closeScanner(); });
+
+/* ---------- Boot (same two calls the original ended with) ---------- */
+applyTheme(getTheme());
+initButtons();
+applyBrandLogoToVerifyPage();
+wireInput();
+wireRipples();
+wireKeyboardInsets();
+mountScannerButton();
+syncClearButton();
+</script>
+</body>
+</html>

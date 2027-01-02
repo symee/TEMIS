@@ -1,0 +1,20 @@
+{
+  "id": "/",
+  "name": "TEMIS - Trusted Education Management & Intelligent System",
+  "short_name": "TEMIS",
+  "description": "Offline-first school management system for government, private, Islamiyya, Almajiri, and vocational institutions.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#ffffff",
+  "theme_color": "#1A4FCC",
+  "lang": "en",
+  "dir": "ltr",
+  "icons": [
+    { "src": "icons/favicon-32.png", "sizes": "32x32", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

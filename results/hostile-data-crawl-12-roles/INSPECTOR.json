@@ -1,0 +1,233 @@
+{
+  "summary": {
+    "total": 30,
+    "pass": 30,
+    "fail": 0,
+    "byArea": {
+      "crawl-hostile": {
+        "pass": 30,
+        "fail": 0
+      }
+    }
+  },
+  "results": [
+    {
+      "area": "crawl-hostile",
+      "name": "INSPECTOR #/dashboard: no injected script ran on render",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "INSPECTOR #/dashboard: hostile data did not execute script (window.__xss===0)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "INSPECTOR #/dashboard: every rendered on* handler compiles",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "INSPECTOR #/dashboard: every handler calls only defined functions",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "INSPECTOR #/dashboard: no malformed attribute names (broken quoting)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "INSPECTOR #/schools: no injected script ran on render",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "INSPECTOR #/schools: hostile data did not execute script (window.__xss===0)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "INSPECTOR #/schools: every rendered on* handler compiles",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "INSPECTOR #/schools: every handler calls only defined functions",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "INSPECTOR #/schools: no malformed attribute names (broken quoting)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "INSPECTOR #/inspections: no injected script ran on render",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "INSPECTOR #/inspections: hostile data did not execute script (window.__xss===0)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "INSPECTOR #/inspections: every rendered on* handler compiles",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "INSPECTOR #/inspections: every handler calls only defined functions",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "INSPECTOR #/inspections: no malformed attribute names (broken quoting)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "INSPECTOR #/teacherEval: no injected script ran on render",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "INSPECTOR #/teacherEval: hostile data did not execute script (window.__xss===0)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "INSPECTOR #/teacherEval: every rendered on* handler compiles",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "INSPECTOR #/teacherEval: every handler calls only defined functions",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "INSPECTOR #/teacherEval: no malformed attribute names (broken quoting)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "INSPECTOR #/compliance: no injected script ran on render",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "INSPECTOR #/compliance: hostile data did not execute script (window.__xss===0)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "INSPECTOR #/compliance: every rendered on* handler compiles",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "INSPECTOR #/compliance: every handler calls only defined functions",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "INSPECTOR #/compliance: no malformed attribute names (broken quoting)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "INSPECTOR #/actions: no injected script ran on render",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "INSPECTOR #/actions: hostile data did not execute script (window.__xss===0)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "INSPECTOR #/actions: every rendered on* handler compiles",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "INSPECTOR #/actions: every handler calls only defined functions",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "INSPECTOR #/actions: no malformed attribute names (broken quoting)",
+      "ok": true
+    }
+  ],
+  "findings": [
+    {
+      "area": "crawl-hostile",
+      "sev": "summary",
+      "title": "crawl INSPECTOR #/dashboard",
+      "detail": "0 clicked, 0 skipped, 0 with errors",
+      "role": "INSPECTOR",
+      "mod": "dashboard",
+      "clicked": 0,
+      "skipped": 0,
+      "errs": 0
+    },
+    {
+      "area": "crawl-hostile",
+      "sev": "summary",
+      "title": "crawl INSPECTOR #/schools",
+      "detail": "2 clicked, 0 skipped, 0 with errors",
+      "role": "INSPECTOR",
+      "mod": "schools",
+      "clicked": 2,
+      "skipped": 0,
+      "errs": 0
+    },
+    {
+      "area": "crawl-hostile",
+      "sev": "summary",
+      "title": "crawl INSPECTOR #/inspections",
+      "detail": "1 clicked, 3 skipped, 0 with errors",
+      "role": "INSPECTOR",
+      "mod": "inspections",
+      "clicked": 1,
+      "skipped": 3,
+      "errs": 0
+    },
+    {
+      "area": "crawl-hostile",
+      "sev": "summary",
+      "title": "crawl INSPECTOR #/teacherEval",
+      "detail": "15 clicked, 0 skipped, 0 with errors",
+      "role": "INSPECTOR",
+      "mod": "teacherEval",
+      "clicked": 15,
+      "skipped": 0,
+      "errs": 0
+    },
+    {
+      "area": "crawl-hostile",
+      "sev": "summary",
+      "title": "crawl INSPECTOR #/compliance",
+      "detail": "6 clicked, 0 skipped, 0 with errors",
+      "role": "INSPECTOR",
+      "mod": "compliance",
+      "clicked": 6,
+      "skipped": 0,
+      "errs": 0
+    },
+    {
+      "area": "crawl-hostile",
+      "sev": "summary",
+      "title": "crawl INSPECTOR #/actions",
+      "detail": "7 clicked, 0 skipped, 0 with errors",
+      "role": "INSPECTOR",
+      "mod": "actions",
+      "clicked": 7,
+      "skipped": 0,
+      "errs": 0
+    }
+  ]
+}

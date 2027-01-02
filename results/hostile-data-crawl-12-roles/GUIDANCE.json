@@ -1,0 +1,161 @@
+{
+  "summary": {
+    "total": 20,
+    "pass": 20,
+    "fail": 0,
+    "byArea": {
+      "crawl-hostile": {
+        "pass": 20,
+        "fail": 0
+      }
+    }
+  },
+  "results": [
+    {
+      "area": "crawl-hostile",
+      "name": "GUIDANCE #/dashboard: no injected script ran on render",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "GUIDANCE #/dashboard: hostile data did not execute script (window.__xss===0)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "GUIDANCE #/dashboard: every rendered on* handler compiles",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "GUIDANCE #/dashboard: every handler calls only defined functions",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "GUIDANCE #/dashboard: no malformed attribute names (broken quoting)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "GUIDANCE #/students: no injected script ran on render",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "GUIDANCE #/students: hostile data did not execute script (window.__xss===0)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "GUIDANCE #/students: every rendered on* handler compiles",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "GUIDANCE #/students: every handler calls only defined functions",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "GUIDANCE #/students: no malformed attribute names (broken quoting)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "GUIDANCE #/leadership: no injected script ran on render",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "GUIDANCE #/leadership: hostile data did not execute script (window.__xss===0)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "GUIDANCE #/leadership: every rendered on* handler compiles",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "GUIDANCE #/leadership: every handler calls only defined functions",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "GUIDANCE #/leadership: no malformed attribute names (broken quoting)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "GUIDANCE #/reports: no injected script ran on render",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "GUIDANCE #/reports: hostile data did not execute script (window.__xss===0)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "GUIDANCE #/reports: every rendered on* handler compiles",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "GUIDANCE #/reports: every handler calls only defined functions",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "GUIDANCE #/reports: no malformed attribute names (broken quoting)",
+      "ok": true
+    }
+  ],
+  "findings": [
+    {
+      "area": "crawl-hostile",
+      "sev": "summary",
+      "title": "crawl GUIDANCE #/dashboard",
+      "detail": "0 clicked, 0 skipped, 0 with errors",
+      "role": "GUIDANCE",
+      "mod": "dashboard",
+      "clicked": 0,
+      "skipped": 0,
+      "errs": 0
+    },
+    {
+      "area": "crawl-hostile",
+      "sev": "summary",
+      "title": "crawl GUIDANCE #/students",
+      "detail": "6 clicked, 2 skipped, 0 with errors",
+      "role": "GUIDANCE",
+      "mod": "students",
+      "clicked": 6,
+      "skipped": 2,
+      "errs": 0
+    },
+    {
+      "area": "crawl-hostile",
+      "sev": "summary",
+      "title": "crawl GUIDANCE #/leadership",
+      "detail": "8 clicked, 0 skipped, 0 with errors",
+      "role": "GUIDANCE",
+      "mod": "leadership",
+      "clicked": 8,
+      "skipped": 0,
+      "errs": 0
+    },
+    {
+      "area": "crawl-hostile",
+      "sev": "summary",
+      "title": "crawl GUIDANCE #/reports",
+      "detail": "4 clicked, 0 skipped, 0 with errors",
+      "role": "GUIDANCE",
+      "mod": "reports",
+      "clicked": 4,
+      "skipped": 0,
+      "errs": 0
+    }
+  ]
+}

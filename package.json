@@ -1,0 +1,83 @@
+{
+  "name": "temis-backend",
+  "version": "2.9.0",
+  "private": true,
+  "description": "TEMIS (Taraba Education Management Information System) API \u2014 MySQL/MariaDB, JWT auth, Academic Record engine, offline sync, auto-migrate on boot. Legacy result write paths retired; historical result_sheets/result_scores retained.",
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=9.0.0"
+  },
+  "main": "src/app.js",
+  "scripts": {
+    "dev": "node src/app.js",
+    "start": "node src/app.js",
+    "dev:ai-only": "node src/app-ai-only.js",
+    "smoke": "node src/scripts/smoke-test.js",
+    "migrate": "node src/scripts/migrate.js",
+    "migrate:status": "node src/scripts/migrate.js --status",
+    "reconcile:legacy-results": "node src/scripts/reconcile-legacy-results.js",
+    "reconcile:legacy-results:apply": "node src/scripts/reconcile-legacy-results.js --apply",
+    "test:unit": "node tests/unit/run-all.js",
+    "test:staging": "node src/scripts/staging-test-pack.js",
+    "test:staging:static": "SKIP_DB=1 node src/scripts/staging-test-pack.js",
+    "package": "node src/scripts/security-regression-gate.js && bash scripts/package-safe.sh temis-backend-safe.zip",
+    "security:gate": "node src/scripts/security-regression-gate.js",
+    "security:check": "node src/scripts/security-regression-gate.js && node --check src/app.js",
+    "sync:retry": "node src/scripts/retry-sync-reconciliation.js",
+    "consistency:check": "node src/scripts/consistency-check.js",
+    "period-transitions": "node src/scripts/run-period-transitions.js",
+    "security:audit": "npm audit --omit=dev --audit-level=high",
+    "security:lint": "node -e \"try{require.resolve('eslint')}catch(e){console.log('eslint not installed');process.exit(0)}\" && eslint src/controllers src/routes --max-warnings 0",
+    "security:ci": "npm run security:gate && node --check src/app.js && npm run security:frontend && npm run security:audit",
+    "ci": "npm run security:ci",
+    "sanitize:html": "node src/scripts/sanitize-stored-html.js",
+    "sanitize:html:apply": "node src/scripts/sanitize-stored-html.js --apply",
+    "security:frontend": "node src/scripts/frontend-security-gate.js --root=../frontend",
+    "email:retry": "node src/scripts/retry-email-events.js",
+    "test:email": "node tests/unit/emailEngine.phase0.test.js && node tests/unit/emailEngine.schoolRegistration.test.js && node tests/unit/emailEngine.admission.test.js && node tests/unit/emailEngine.isolation.test.js && node tests/unit/emailEngine.preview.test.js",
+    "sanitize": "node tests/sanitation/run-all.js",
+    "sanitize:release": "TEMIS_SANITIZE_REQUIRE_E2E=1 TEMIS_SANITIZE_REQUIRE_CROSS_MODEL=1 node tests/sanitation/run-all.js",
+    "sanitize:cross-model": "node tests/sanitation/cross-model-review.js"
+  },
+  "keywords": [
+    "temis",
+    "education",
+    "emis",
+    "academic-record",
+    "nigeria",
+    "express",
+    "mysql"
+  ],
+  "dependencies": {
+    "bcrypt": "^5.1.1",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "isomorphic-dompurify": "^2.22.0",
+    "jsonwebtoken": "^9.0.2",
+    "mysql2": "^3.10.0",
+    "pdfkit": "^0.15.0",
+    "zod": "^3.23.8"
+  },
+  "temis": {
+    "release": "2.9.0-pre07",
+    "frontendCompat": "1.10.5",
+    "migrationsThrough": "080",
+    "features": [
+      "academic-record-api",
+      "exam-office-publish",
+      "legacy-results-reconcile",
+      "staging-test-pack",
+      "report-card-hard-switch-server-scores",
+      "ar-draft-template-resolve",
+      "ar-draft-result-items",
+      "offline-conflict-unified",
+      "analytics-feedback"
+    ],
+    "packageDate": "2026-09-11",
+    "notes": "Auto-migrate on boot. Never ship .env or logs. Use scripts/package-safe.sh."
+  },
+  "devDependencies": {
+    "eslint": "^9.21.0"
+  }
+}

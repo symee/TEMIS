@@ -1,0 +1,750 @@
+{
+  "summary": {
+    "total": 101,
+    "pass": 101,
+    "fail": 0,
+    "byArea": {
+      "crawl-hostile": {
+        "pass": 101,
+        "fail": 0
+      }
+    }
+  },
+  "results": [
+    {
+      "area": "crawl-hostile",
+      "name": "PRINCIPAL #/dashboard: no injected script ran on render",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "PRINCIPAL #/dashboard: hostile data did not execute script (window.__xss===0)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "PRINCIPAL #/dashboard: every rendered on* handler compiles",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "PRINCIPAL #/dashboard: every handler calls only defined functions",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "PRINCIPAL #/dashboard: no malformed attribute names (broken quoting)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "PRINCIPAL #/students: no injected script ran on render",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "PRINCIPAL #/students: hostile data did not execute script (window.__xss===0)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "PRINCIPAL #/students: every rendered on* handler compiles",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "PRINCIPAL #/students: every handler calls only defined functions",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "PRINCIPAL #/students: no malformed attribute names (broken quoting)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "PRINCIPAL #/teachers: no injected script ran on render",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "PRINCIPAL #/teachers: hostile data did not execute script (window.__xss===0)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "PRINCIPAL #/teachers: every rendered on* handler compiles",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "PRINCIPAL #/teachers: every handler calls only defined functions",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "PRINCIPAL #/teachers: no malformed attribute names (broken quoting)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "PRINCIPAL #/subjects: no injected script ran on render",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "PRINCIPAL #/subjects: hostile data did not execute script (window.__xss===0)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "PRINCIPAL #/subjects: every rendered on* handler compiles",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "PRINCIPAL #/subjects: every handler calls only defined functions",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "PRINCIPAL #/subjects: no malformed attribute names (broken quoting)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "PRINCIPAL #/academicSessions: no injected script ran on render",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "PRINCIPAL #/academicSessions: hostile data did not execute script (window.__xss===0)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "PRINCIPAL #/academicSessions: every rendered on* handler compiles",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "PRINCIPAL #/academicSessions: every handler calls only defined functions",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "PRINCIPAL #/academicSessions: no malformed attribute names (broken quoting)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "PRINCIPAL #/leadership: no injected script ran on render",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "PRINCIPAL #/leadership: hostile data did not execute script (window.__xss===0)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "PRINCIPAL #/leadership: every rendered on* handler compiles",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "PRINCIPAL #/leadership: every handler calls only defined functions",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "PRINCIPAL #/leadership: no malformed attribute names (broken quoting)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "PRINCIPAL #/idCards: no injected script ran on render",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "PRINCIPAL #/idCards: hostile data did not execute script (window.__xss===0)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "PRINCIPAL #/idCards: every rendered on* handler compiles",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "PRINCIPAL #/idCards: every handler calls only defined functions",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "PRINCIPAL #/idCards: no malformed attribute names (broken quoting)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "PRINCIPAL #/staffIdCards: no injected script ran on render",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "PRINCIPAL #/staffIdCards: hostile data did not execute script (window.__xss===0)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "PRINCIPAL #/staffIdCards: every rendered on* handler compiles",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "PRINCIPAL #/staffIdCards: every handler calls only defined functions",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "PRINCIPAL #/staffIdCards: no malformed attribute names (broken quoting)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "PRINCIPAL #/examSlips: no injected script ran on render",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "PRINCIPAL #/examSlips: hostile data did not execute script (window.__xss===0)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "PRINCIPAL #/examSlips: every rendered on* handler compiles",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "PRINCIPAL #/examSlips: every handler calls only defined functions",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "PRINCIPAL #/examSlips: no malformed attribute names (broken quoting)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "PRINCIPAL #/attendance: no injected script ran on render",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "PRINCIPAL #/attendance: hostile data did not execute script (window.__xss===0)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "PRINCIPAL #/attendance: every rendered on* handler compiles",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "PRINCIPAL #/attendance: every handler calls only defined functions",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "PRINCIPAL #/attendance: no malformed attribute names (broken quoting)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "PRINCIPAL #/academicRecord: no injected script ran on render",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "PRINCIPAL #/academicRecord: hostile data did not execute script (window.__xss===0)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "PRINCIPAL #/academicRecord: every rendered on* handler compiles",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "PRINCIPAL #/academicRecord: every handler calls only defined functions",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "PRINCIPAL #/academicRecord: no malformed attribute names (broken quoting)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "PRINCIPAL #/examOffice: no injected script ran on render",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "PRINCIPAL #/examOffice: hostile data did not execute script (window.__xss===0)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "PRINCIPAL #/examOffice: every rendered on* handler compiles",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "PRINCIPAL #/examOffice: every handler calls only defined functions",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "PRINCIPAL #/examOffice: no malformed attribute names (broken quoting)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "PRINCIPAL #/transfers: no injected script ran on render",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "PRINCIPAL #/transfers: hostile data did not execute script (window.__xss===0)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "PRINCIPAL #/transfers: every rendered on* handler compiles",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "PRINCIPAL #/transfers: every handler calls only defined functions",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "PRINCIPAL #/transfers: no malformed attribute names (broken quoting)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "PRINCIPAL #/accounts: no injected script ran on render",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "PRINCIPAL #/accounts: hostile data did not execute script (window.__xss===0)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "PRINCIPAL #/accounts: every rendered on* handler compiles",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "PRINCIPAL #/accounts: every handler calls only defined functions",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "PRINCIPAL #/accounts: no malformed attribute names (broken quoting)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "PRINCIPAL #/materials: no injected script ran on render",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "PRINCIPAL #/materials: hostile data did not execute script (window.__xss===0)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "PRINCIPAL #/materials: every rendered on* handler compiles",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "PRINCIPAL #/materials: every handler calls only defined functions",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "PRINCIPAL #/materials: no malformed attribute names (broken quoting)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "PRINCIPAL #/aiQuestions: no injected script ran on render",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "PRINCIPAL #/aiQuestions: hostile data did not execute script (window.__xss===0)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "PRINCIPAL #/aiQuestions: every rendered on* handler compiles",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "PRINCIPAL #/aiQuestions: every handler calls only defined functions",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "PRINCIPAL #/aiQuestions: no malformed attribute names (broken quoting)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "PRINCIPAL #/aiQuestions: link \"exam-editor.html?schoolId=S1\" resolves",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "PRINCIPAL #/questionBank: no injected script ran on render",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "PRINCIPAL #/questionBank: hostile data did not execute script (window.__xss===0)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "PRINCIPAL #/questionBank: every rendered on* handler compiles",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "PRINCIPAL #/questionBank: every handler calls only defined functions",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "PRINCIPAL #/questionBank: no malformed attribute names (broken quoting)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "PRINCIPAL #/letterhead: no injected script ran on render",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "PRINCIPAL #/letterhead: hostile data did not execute script (window.__xss===0)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "PRINCIPAL #/letterhead: every rendered on* handler compiles",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "PRINCIPAL #/letterhead: every handler calls only defined functions",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "PRINCIPAL #/letterhead: no malformed attribute names (broken quoting)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "PRINCIPAL #/reports: no injected script ran on render",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "PRINCIPAL #/reports: hostile data did not execute script (window.__xss===0)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "PRINCIPAL #/reports: every rendered on* handler compiles",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "PRINCIPAL #/reports: every handler calls only defined functions",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "PRINCIPAL #/reports: no malformed attribute names (broken quoting)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "PRINCIPAL #/documents: no injected script ran on render",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "PRINCIPAL #/documents: hostile data did not execute script (window.__xss===0)",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "PRINCIPAL #/documents: every rendered on* handler compiles",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "PRINCIPAL #/documents: every handler calls only defined functions",
+      "ok": true
+    },
+    {
+      "area": "crawl-hostile",
+      "name": "PRINCIPAL #/documents: no malformed attribute names (broken quoting)",
+      "ok": true
+    }
+  ],
+  "findings": [
+    {
+      "area": "crawl-hostile",
+      "sev": "summary",
+      "title": "crawl PRINCIPAL #/dashboard",
+      "detail": "2 clicked, 0 skipped, 0 with errors",
+      "role": "PRINCIPAL",
+      "mod": "dashboard",
+      "clicked": 2,
+      "skipped": 0,
+      "errs": 0
+    },
+    {
+      "area": "crawl-hostile",
+      "sev": "summary",
+      "title": "crawl PRINCIPAL #/students",
+      "detail": "13 clicked, 2 skipped, 0 with errors",
+      "role": "PRINCIPAL",
+      "mod": "students",
+      "clicked": 13,
+      "skipped": 2,
+      "errs": 0
+    },
+    {
+      "area": "crawl-hostile",
+      "sev": "summary",
+      "title": "crawl PRINCIPAL #/teachers",
+      "detail": "23 clicked, 0 skipped, 0 with errors",
+      "role": "PRINCIPAL",
+      "mod": "teachers",
+      "clicked": 23,
+      "skipped": 0,
+      "errs": 0
+    },
+    {
+      "area": "crawl-hostile",
+      "sev": "summary",
+      "title": "crawl PRINCIPAL #/subjects",
+      "detail": "16 clicked, 0 skipped, 0 with errors",
+      "role": "PRINCIPAL",
+      "mod": "subjects",
+      "clicked": 16,
+      "skipped": 0,
+      "errs": 0
+    },
+    {
+      "area": "crawl-hostile",
+      "sev": "summary",
+      "title": "crawl PRINCIPAL #/academicSessions",
+      "detail": "7 clicked, 0 skipped, 0 with errors",
+      "role": "PRINCIPAL",
+      "mod": "academicSessions",
+      "clicked": 7,
+      "skipped": 0,
+      "errs": 0
+    },
+    {
+      "area": "crawl-hostile",
+      "sev": "summary",
+      "title": "crawl PRINCIPAL #/leadership",
+      "detail": "8 clicked, 0 skipped, 0 with errors",
+      "role": "PRINCIPAL",
+      "mod": "leadership",
+      "clicked": 8,
+      "skipped": 0,
+      "errs": 0
+    },
+    {
+      "area": "crawl-hostile",
+      "sev": "summary",
+      "title": "crawl PRINCIPAL #/idCards",
+      "detail": "2 clicked, 1 skipped, 0 with errors",
+      "role": "PRINCIPAL",
+      "mod": "idCards",
+      "clicked": 2,
+      "skipped": 1,
+      "errs": 0
+    },
+    {
+      "area": "crawl-hostile",
+      "sev": "summary",
+      "title": "crawl PRINCIPAL #/staffIdCards",
+      "detail": "5 clicked, 0 skipped, 0 with errors",
+      "role": "PRINCIPAL",
+      "mod": "staffIdCards",
+      "clicked": 5,
+      "skipped": 0,
+      "errs": 0
+    },
+    {
+      "area": "crawl-hostile",
+      "sev": "summary",
+      "title": "crawl PRINCIPAL #/examSlips",
+      "detail": "3 clicked, 0 skipped, 0 with errors",
+      "role": "PRINCIPAL",
+      "mod": "examSlips",
+      "clicked": 3,
+      "skipped": 0,
+      "errs": 0
+    },
+    {
+      "area": "crawl-hostile",
+      "sev": "summary",
+      "title": "crawl PRINCIPAL #/attendance",
+      "detail": "3 clicked, 3 skipped, 0 with errors",
+      "role": "PRINCIPAL",
+      "mod": "attendance",
+      "clicked": 3,
+      "skipped": 3,
+      "errs": 0
+    },
+    {
+      "area": "crawl-hostile",
+      "sev": "summary",
+      "title": "crawl PRINCIPAL #/academicRecord",
+      "detail": "14 clicked, 0 skipped, 0 with errors",
+      "role": "PRINCIPAL",
+      "mod": "academicRecord",
+      "clicked": 14,
+      "skipped": 0,
+      "errs": 0
+    },
+    {
+      "area": "crawl-hostile",
+      "sev": "summary",
+      "title": "crawl PRINCIPAL #/examOffice",
+      "detail": "7 clicked, 0 skipped, 0 with errors",
+      "role": "PRINCIPAL",
+      "mod": "examOffice",
+      "clicked": 7,
+      "skipped": 0,
+      "errs": 0
+    },
+    {
+      "area": "crawl-hostile",
+      "sev": "summary",
+      "title": "crawl PRINCIPAL #/transfers",
+      "detail": "6 clicked, 0 skipped, 0 with errors",
+      "role": "PRINCIPAL",
+      "mod": "transfers",
+      "clicked": 6,
+      "skipped": 0,
+      "errs": 0
+    },
+    {
+      "area": "crawl-hostile",
+      "sev": "summary",
+      "title": "crawl PRINCIPAL #/accounts",
+      "detail": "13 clicked, 0 skipped, 0 with errors",
+      "role": "PRINCIPAL",
+      "mod": "accounts",
+      "clicked": 13,
+      "skipped": 0,
+      "errs": 0
+    },
+    {
+      "area": "crawl-hostile",
+      "sev": "summary",
+      "title": "crawl PRINCIPAL #/materials",
+      "detail": "11 clicked, 0 skipped, 0 with errors",
+      "role": "PRINCIPAL",
+      "mod": "materials",
+      "clicked": 11,
+      "skipped": 0,
+      "errs": 0
+    },
+    {
+      "area": "crawl-hostile",
+      "sev": "summary",
+      "title": "crawl PRINCIPAL #/aiQuestions",
+      "detail": "4 clicked, 0 skipped, 0 with errors",
+      "role": "PRINCIPAL",
+      "mod": "aiQuestions",
+      "clicked": 4,
+      "skipped": 0,
+      "errs": 0
+    },
+    {
+      "area": "crawl-hostile",
+      "sev": "summary",
+      "title": "crawl PRINCIPAL #/questionBank",
+      "detail": "16 clicked, 0 skipped, 0 with errors",
+      "role": "PRINCIPAL",
+      "mod": "questionBank",
+      "clicked": 16,
+      "skipped": 0,
+      "errs": 0
+    },
+    {
+      "area": "crawl-hostile",
+      "sev": "summary",
+      "title": "crawl PRINCIPAL #/letterhead",
+      "detail": "0 clicked, 0 skipped, 0 with errors",
+      "role": "PRINCIPAL",
+      "mod": "letterhead",
+      "clicked": 0,
+      "skipped": 0,
+      "errs": 0
+    },
+    {
+      "area": "crawl-hostile",
+      "sev": "summary",
+      "title": "crawl PRINCIPAL #/reports",
+      "detail": "4 clicked, 0 skipped, 0 with errors",
+      "role": "PRINCIPAL",
+      "mod": "reports",
+      "clicked": 4,
+      "skipped": 0,
+      "errs": 0
+    },
+    {
+      "area": "crawl-hostile",
+      "sev": "info",
+      "title": "Clicking \"🔍 Verify\" on PRINCIPAL #/documents navigates away from the SPA",
+      "detail": "/verify.html?return=http%3A%2F%2F127.0.0.1%3A38315%2Findex.html",
+      "role": "PRINCIPAL",
+      "mod": "documents"
+    },
+    {
+      "area": "crawl-hostile",
+      "sev": "summary",
+      "title": "crawl PRINCIPAL #/documents",
+      "detail": "4 clicked, 1 skipped, 0 with errors",
+      "role": "PRINCIPAL",
+      "mod": "documents",
+      "clicked": 4,
+      "skipped": 1,
+      "errs": 0
+    }
+  ]
+}

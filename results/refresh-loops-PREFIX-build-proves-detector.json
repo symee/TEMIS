@@ -1,0 +1,43 @@
+{
+  "summary": {
+    "total": 5,
+    "pass": 3,
+    "fail": 2,
+    "byArea": {
+      "refresh-loops": {
+        "pass": 3,
+        "fail": 2
+      }
+    }
+  },
+  "results": [
+    {
+      "area": "refresh-loops",
+      "name": "SUPER_ADMIN: no uncaught exceptions during idle sweep",
+      "ok": true
+    },
+    {
+      "area": "refresh-loops",
+      "name": "no page renders > 3x or fires > 10 requests while idle (1200ms), all roles x all pages",
+      "ok": false,
+      "detail": "SUPER_ADMIN #/qaConsole: 17 renders / 17 requests in 1200ms idle || SUPER_ADMIN #/accounts: 34 renders / 34 requests in 1200ms idle || SUPER_ADMIN #/materials: 0 renders / 30 requests in 1200ms idle || SUPER_ADMIN #/subscriptions: 21 renders / 73 requests in 1200ms idle"
+    },
+    {
+      "area": "refresh-loops",
+      "name": "accounts: all 6 server users are displayed after load (fix must not starve the refresh)",
+      "ok": true
+    },
+    {
+      "area": "refresh-loops",
+      "name": "accounts: human-style clicks (press, 80ms hold, release) open \"＋ Create Account\" 12/12 times",
+      "ok": false,
+      "detail": "0/12"
+    },
+    {
+      "area": "refresh-loops",
+      "name": "accounts: a user added on the server appears when the page is reopened (no stale cache)",
+      "ok": true
+    }
+  ],
+  "findings": []
+}

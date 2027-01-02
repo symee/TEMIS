@@ -1,0 +1,801 @@
+{
+  "summary": {
+    "total": 138,
+    "pass": 128,
+    "fail": 10,
+    "byArea": {
+      "verify.html": {
+        "pass": 54,
+        "fail": 0
+      },
+      "exam-editor.html": {
+        "pass": 0,
+        "fail": 3
+      },
+      "template-designer.html": {
+        "pass": 2,
+        "fail": 0
+      },
+      "offline-sw": {
+        "pass": 17,
+        "fail": 0
+      },
+      "offline-first-write": {
+        "pass": 0,
+        "fail": 1
+      },
+      "offline-signin": {
+        "pass": 6,
+        "fail": 0
+      },
+      "responsive+a11y": {
+        "pass": 32,
+        "fail": 0
+      },
+      "a11y-rules": {
+        "pass": 5,
+        "fail": 5
+      },
+      "keyboard-focus": {
+        "pass": 6,
+        "fail": 0
+      },
+      "performance": {
+        "pass": 6,
+        "fail": 1
+      }
+    }
+  },
+  "results": [
+    {
+      "area": "verify.html",
+      "name": "verify.html [verified]: expected state text shown",
+      "ok": true
+    },
+    {
+      "area": "verify.html",
+      "name": "verify.html [verified]: no script executed / no injected elements",
+      "ok": true
+    },
+    {
+      "area": "verify.html",
+      "name": "verify.html [verified]: no uncaught exception",
+      "ok": true
+    },
+    {
+      "area": "verify.html",
+      "name": "verify.html [revoked]: expected state text shown",
+      "ok": true
+    },
+    {
+      "area": "verify.html",
+      "name": "verify.html [revoked]: no script executed / no injected elements",
+      "ok": true
+    },
+    {
+      "area": "verify.html",
+      "name": "verify.html [revoked]: no uncaught exception",
+      "ok": true
+    },
+    {
+      "area": "verify.html",
+      "name": "verify.html [not found (404)]: expected state text shown",
+      "ok": true
+    },
+    {
+      "area": "verify.html",
+      "name": "verify.html [not found (404)]: no script executed / no injected elements",
+      "ok": true
+    },
+    {
+      "area": "verify.html",
+      "name": "verify.html [not found (404)]: no uncaught exception",
+      "ok": true
+    },
+    {
+      "area": "verify.html",
+      "name": "verify.html [rate limited (429)]: expected state text shown",
+      "ok": true
+    },
+    {
+      "area": "verify.html",
+      "name": "verify.html [rate limited (429)]: no script executed / no injected elements",
+      "ok": true
+    },
+    {
+      "area": "verify.html",
+      "name": "verify.html [rate limited (429)]: no uncaught exception",
+      "ok": true
+    },
+    {
+      "area": "verify.html",
+      "name": "verify.html [server error (500)]: expected state text shown",
+      "ok": true
+    },
+    {
+      "area": "verify.html",
+      "name": "verify.html [server error (500)]: no script executed / no injected elements",
+      "ok": true
+    },
+    {
+      "area": "verify.html",
+      "name": "verify.html [server error (500)]: no uncaught exception",
+      "ok": true
+    },
+    {
+      "area": "verify.html",
+      "name": "verify.html [malformed JSON body]: expected state text shown",
+      "ok": true
+    },
+    {
+      "area": "verify.html",
+      "name": "verify.html [malformed JSON body]: no script executed / no injected elements",
+      "ok": true
+    },
+    {
+      "area": "verify.html",
+      "name": "verify.html [malformed JSON body]: no uncaught exception",
+      "ok": true
+    },
+    {
+      "area": "verify.html",
+      "name": "verify.html [hostile fields #1 (verified)]: expected state text shown",
+      "ok": true
+    },
+    {
+      "area": "verify.html",
+      "name": "verify.html [hostile fields #1 (verified)]: no script executed / no injected elements",
+      "ok": true
+    },
+    {
+      "area": "verify.html",
+      "name": "verify.html [hostile fields #1 (verified)]: no uncaught exception",
+      "ok": true
+    },
+    {
+      "area": "verify.html",
+      "name": "verify.html [hostile fields #1 (revoked)]: expected state text shown",
+      "ok": true
+    },
+    {
+      "area": "verify.html",
+      "name": "verify.html [hostile fields #1 (revoked)]: no script executed / no injected elements",
+      "ok": true
+    },
+    {
+      "area": "verify.html",
+      "name": "verify.html [hostile fields #1 (revoked)]: no uncaught exception",
+      "ok": true
+    },
+    {
+      "area": "verify.html",
+      "name": "verify.html [hostile typed code #1 (404 echo)]: expected state text shown",
+      "ok": true
+    },
+    {
+      "area": "verify.html",
+      "name": "verify.html [hostile typed code #1 (404 echo)]: no script executed / no injected elements",
+      "ok": true
+    },
+    {
+      "area": "verify.html",
+      "name": "verify.html [hostile typed code #1 (404 echo)]: no uncaught exception",
+      "ok": true
+    },
+    {
+      "area": "verify.html",
+      "name": "verify.html [hostile fields #2 (verified)]: expected state text shown",
+      "ok": true
+    },
+    {
+      "area": "verify.html",
+      "name": "verify.html [hostile fields #2 (verified)]: no script executed / no injected elements",
+      "ok": true
+    },
+    {
+      "area": "verify.html",
+      "name": "verify.html [hostile fields #2 (verified)]: no uncaught exception",
+      "ok": true
+    },
+    {
+      "area": "verify.html",
+      "name": "verify.html [hostile fields #2 (revoked)]: expected state text shown",
+      "ok": true
+    },
+    {
+      "area": "verify.html",
+      "name": "verify.html [hostile fields #2 (revoked)]: no script executed / no injected elements",
+      "ok": true
+    },
+    {
+      "area": "verify.html",
+      "name": "verify.html [hostile fields #2 (revoked)]: no uncaught exception",
+      "ok": true
+    },
+    {
+      "area": "verify.html",
+      "name": "verify.html [hostile typed code #2 (404 echo)]: expected state text shown",
+      "ok": true
+    },
+    {
+      "area": "verify.html",
+      "name": "verify.html [hostile typed code #2 (404 echo)]: no script executed / no injected elements",
+      "ok": true
+    },
+    {
+      "area": "verify.html",
+      "name": "verify.html [hostile typed code #2 (404 echo)]: no uncaught exception",
+      "ok": true
+    },
+    {
+      "area": "verify.html",
+      "name": "verify.html [hostile fields #3 (verified)]: expected state text shown",
+      "ok": true
+    },
+    {
+      "area": "verify.html",
+      "name": "verify.html [hostile fields #3 (verified)]: no script executed / no injected elements",
+      "ok": true
+    },
+    {
+      "area": "verify.html",
+      "name": "verify.html [hostile fields #3 (verified)]: no uncaught exception",
+      "ok": true
+    },
+    {
+      "area": "verify.html",
+      "name": "verify.html [hostile fields #3 (revoked)]: expected state text shown",
+      "ok": true
+    },
+    {
+      "area": "verify.html",
+      "name": "verify.html [hostile fields #3 (revoked)]: no script executed / no injected elements",
+      "ok": true
+    },
+    {
+      "area": "verify.html",
+      "name": "verify.html [hostile fields #3 (revoked)]: no uncaught exception",
+      "ok": true
+    },
+    {
+      "area": "verify.html",
+      "name": "verify.html [hostile typed code #3 (404 echo)]: expected state text shown",
+      "ok": true
+    },
+    {
+      "area": "verify.html",
+      "name": "verify.html [hostile typed code #3 (404 echo)]: no script executed / no injected elements",
+      "ok": true
+    },
+    {
+      "area": "verify.html",
+      "name": "verify.html [hostile typed code #3 (404 echo)]: no uncaught exception",
+      "ok": true
+    },
+    {
+      "area": "verify.html",
+      "name": "verify.html [hostile fields #4 (verified)]: expected state text shown",
+      "ok": true
+    },
+    {
+      "area": "verify.html",
+      "name": "verify.html [hostile fields #4 (verified)]: no script executed / no injected elements",
+      "ok": true
+    },
+    {
+      "area": "verify.html",
+      "name": "verify.html [hostile fields #4 (verified)]: no uncaught exception",
+      "ok": true
+    },
+    {
+      "area": "verify.html",
+      "name": "verify.html [hostile fields #4 (revoked)]: expected state text shown",
+      "ok": true
+    },
+    {
+      "area": "verify.html",
+      "name": "verify.html [hostile fields #4 (revoked)]: no script executed / no injected elements",
+      "ok": true
+    },
+    {
+      "area": "verify.html",
+      "name": "verify.html [hostile fields #4 (revoked)]: no uncaught exception",
+      "ok": true
+    },
+    {
+      "area": "verify.html",
+      "name": "verify.html [hostile typed code #4 (404 echo)]: expected state text shown",
+      "ok": true
+    },
+    {
+      "area": "verify.html",
+      "name": "verify.html [hostile typed code #4 (404 echo)]: no script executed / no injected elements",
+      "ok": true
+    },
+    {
+      "area": "verify.html",
+      "name": "verify.html [hostile typed code #4 (404 echo)]: no uncaught exception",
+      "ok": true
+    },
+    {
+      "area": "exam-editor.html",
+      "name": "exam-editor.html: its own CSP allows every library it loads (no \"Refused to load\")",
+      "ok": false,
+      "detail": "6 resources blocked by the page's own CSP, e.g. Refused to load the stylesheet 'https://cdn.jsdelivr.net/npm/quill@2.0.2/dist/quill.snow.css' because it violates the following Content Security Polic"
+    },
+    {
+      "area": "exam-editor.html",
+      "name": "exam-editor.html: Quill rich-text library available",
+      "ok": false,
+      "detail": "typeof Quill === undefined"
+    },
+    {
+      "area": "exam-editor.html",
+      "name": "exam-editor.html: no uncaught exception on load",
+      "ok": false,
+      "detail": "ReferenceError: Quill is not defined"
+    },
+    {
+      "area": "template-designer.html",
+      "name": "template-designer.html: signed-out visitor gets the \"Can't open the designer\" gate, not a broken canvas",
+      "ok": true
+    },
+    {
+      "area": "template-designer.html",
+      "name": "template-designer.html: no uncaught exception when signed out",
+      "ok": true
+    },
+    {
+      "area": "offline-sw",
+      "name": "SW: registers and becomes ready",
+      "ok": true
+    },
+    {
+      "area": "offline-sw",
+      "name": "SW: shell cache exists with the versioned name",
+      "ok": true
+    },
+    {
+      "area": "offline-sw",
+      "name": "SW: precache holds >= 40 assets (43 listed)",
+      "ok": true
+    },
+    {
+      "area": "offline-sw",
+      "name": "SW: no SW registration errors in console",
+      "ok": true
+    },
+    {
+      "area": "offline-sw",
+      "name": "SW: controls the page after reload",
+      "ok": true
+    },
+    {
+      "area": "offline-sw",
+      "name": "offline: reload serves the app shell from the SW cache",
+      "ok": true
+    },
+    {
+      "area": "offline-sw",
+      "name": "offline: no uncaught exceptions on offline boot",
+      "ok": true
+    },
+    {
+      "area": "offline-sw",
+      "name": "offline: existing signed-in session is restored (not bounced to a broken login)",
+      "ok": true
+    },
+    {
+      "area": "offline-sw",
+      "name": "offline: #/dashboard renders from local data",
+      "ok": true
+    },
+    {
+      "area": "offline-sw",
+      "name": "offline: #/students renders from local data",
+      "ok": true
+    },
+    {
+      "area": "offline-sw",
+      "name": "offline: #/attendance renders from local data",
+      "ok": true
+    },
+    {
+      "area": "offline-sw",
+      "name": "offline write: an \"add student\" control exists for DIRECTOR",
+      "ok": true
+    },
+    {
+      "area": "offline-sw",
+      "name": "offline write: student saved locally while offline",
+      "ok": true
+    },
+    {
+      "area": "offline-sw",
+      "name": "offline write: change is queued for sync (pending count increased)",
+      "ok": true
+    },
+    {
+      "area": "offline-sw",
+      "name": "offline write: no uncaught exception while saving offline",
+      "ok": true
+    },
+    {
+      "area": "offline-sw",
+      "name": "reconnect: a sync push was sent",
+      "ok": true
+    },
+    {
+      "area": "offline-sw",
+      "name": "reconnect: the offline-created student is in the pushed payload (apostrophe intact)",
+      "ok": true
+    },
+    {
+      "area": "offline-first-write",
+      "name": "offline-first: a director who signed in online can open \"Register Student\" after losing connectivity (school details cached at sign-in)",
+      "ok": false,
+      "detail": "form did not open; user sees: \"Your school's details haven't synced to this device yet. Connect to the internet once, then try again.\""
+    },
+    {
+      "area": "offline-signin",
+      "name": "offline sign-in: ticket + verify key stored after online login",
+      "ok": true
+    },
+    {
+      "area": "offline-signin",
+      "name": "offline sign-in: OfflineSession.canUseOffline() accepts the signed ticket",
+      "ok": true
+    },
+    {
+      "area": "offline-signin",
+      "name": "offline sign-in: login form is available offline",
+      "ok": true
+    },
+    {
+      "area": "offline-signin",
+      "name": "offline sign-in: WRONG password is rejected",
+      "ok": true
+    },
+    {
+      "area": "offline-signin",
+      "name": "offline sign-in: correct password signs in offline (device previously signed in)",
+      "ok": true
+    },
+    {
+      "area": "offline-signin",
+      "name": "offline sign-in: no uncaught exception",
+      "ok": true
+    },
+    {
+      "area": "responsive+a11y",
+      "name": "ADMIN@1280px: no horizontal page overflow on any page",
+      "ok": true
+    },
+    {
+      "area": "responsive+a11y",
+      "name": "ADMIN@1280px: no uncaught exceptions across 27 pages",
+      "ok": true
+    },
+    {
+      "area": "responsive+a11y",
+      "name": "ADMIN@768px: no horizontal page overflow on any page",
+      "ok": true
+    },
+    {
+      "area": "responsive+a11y",
+      "name": "ADMIN@768px: no uncaught exceptions across 27 pages",
+      "ok": true
+    },
+    {
+      "area": "responsive+a11y",
+      "name": "ADMIN@360px: no horizontal page overflow on any page",
+      "ok": true
+    },
+    {
+      "area": "responsive+a11y",
+      "name": "ADMIN@360px: no uncaught exceptions across 27 pages",
+      "ok": true
+    },
+    {
+      "area": "responsive+a11y",
+      "name": "ADMIN@360px: bottom tab bar (#mobile-nav) is shown on screen with >= 3 tabs",
+      "ok": true
+    },
+    {
+      "area": "responsive+a11y",
+      "name": "ADMIN@360px: the \"More\" sheet links every module this role has on desktop (27)",
+      "ok": true
+    },
+    {
+      "area": "responsive+a11y",
+      "name": "DIRECTOR@1280px: no horizontal page overflow on any page",
+      "ok": true
+    },
+    {
+      "area": "responsive+a11y",
+      "name": "DIRECTOR@1280px: no uncaught exceptions across 21 pages",
+      "ok": true
+    },
+    {
+      "area": "responsive+a11y",
+      "name": "DIRECTOR@768px: no horizontal page overflow on any page",
+      "ok": true
+    },
+    {
+      "area": "responsive+a11y",
+      "name": "DIRECTOR@768px: no uncaught exceptions across 21 pages",
+      "ok": true
+    },
+    {
+      "area": "responsive+a11y",
+      "name": "DIRECTOR@360px: no horizontal page overflow on any page",
+      "ok": true
+    },
+    {
+      "area": "responsive+a11y",
+      "name": "DIRECTOR@360px: no uncaught exceptions across 21 pages",
+      "ok": true
+    },
+    {
+      "area": "responsive+a11y",
+      "name": "DIRECTOR@360px: bottom tab bar (#mobile-nav) is shown on screen with >= 3 tabs",
+      "ok": true
+    },
+    {
+      "area": "responsive+a11y",
+      "name": "DIRECTOR@360px: the \"More\" sheet links every module this role has on desktop (21)",
+      "ok": true
+    },
+    {
+      "area": "responsive+a11y",
+      "name": "TEACHER@1280px: no horizontal page overflow on any page",
+      "ok": true
+    },
+    {
+      "area": "responsive+a11y",
+      "name": "TEACHER@1280px: no uncaught exceptions across 7 pages",
+      "ok": true
+    },
+    {
+      "area": "responsive+a11y",
+      "name": "TEACHER@768px: no horizontal page overflow on any page",
+      "ok": true
+    },
+    {
+      "area": "responsive+a11y",
+      "name": "TEACHER@768px: no uncaught exceptions across 7 pages",
+      "ok": true
+    },
+    {
+      "area": "responsive+a11y",
+      "name": "TEACHER@360px: no horizontal page overflow on any page",
+      "ok": true
+    },
+    {
+      "area": "responsive+a11y",
+      "name": "TEACHER@360px: no uncaught exceptions across 7 pages",
+      "ok": true
+    },
+    {
+      "area": "responsive+a11y",
+      "name": "TEACHER@360px: bottom tab bar (#mobile-nav) is shown on screen with >= 3 tabs",
+      "ok": true
+    },
+    {
+      "area": "responsive+a11y",
+      "name": "TEACHER@360px: the \"More\" sheet links every module this role has on desktop (7)",
+      "ok": true
+    },
+    {
+      "area": "responsive+a11y",
+      "name": "PARENT@1280px: no horizontal page overflow on any page",
+      "ok": true
+    },
+    {
+      "area": "responsive+a11y",
+      "name": "PARENT@1280px: no uncaught exceptions across 1 pages",
+      "ok": true
+    },
+    {
+      "area": "responsive+a11y",
+      "name": "PARENT@768px: no horizontal page overflow on any page",
+      "ok": true
+    },
+    {
+      "area": "responsive+a11y",
+      "name": "PARENT@768px: no uncaught exceptions across 1 pages",
+      "ok": true
+    },
+    {
+      "area": "responsive+a11y",
+      "name": "PARENT@360px: no horizontal page overflow on any page",
+      "ok": true
+    },
+    {
+      "area": "responsive+a11y",
+      "name": "PARENT@360px: no uncaught exceptions across 1 pages",
+      "ok": true
+    },
+    {
+      "area": "responsive+a11y",
+      "name": "PARENT@360px: bottom tab bar (#mobile-nav) is shown on screen with >= 3 tabs",
+      "ok": true
+    },
+    {
+      "area": "responsive+a11y",
+      "name": "PARENT@360px: the \"More\" sheet links every module this role has on desktop (1)",
+      "ok": true
+    },
+    {
+      "area": "a11y-rules",
+      "name": "a11y: interactive control has no accessible name (0 pages affected)",
+      "ok": true
+    },
+    {
+      "area": "a11y-rules",
+      "name": "a11y: form control has no label (0 pages affected)",
+      "ok": false,
+      "detail": "33 page(s) affected. ADMIN@1280 #/schools: <input placeholder=\"Search…\" value=\"\" oninput=\"window._sq=this.value;render()\"> ; <select style=\"max-width:160px\" onchange=\"window._sown=this.value;render()\">\n      <option  ||  ADMIN@1280 #/students: <input placeholder=\"🔍 Search students by name or USI\" value=\"\" oninput=\"window._studentFi ; <select onchange=\"window._studentFilters=Object.assign(window._studentFilters||{}, {stage:  ||  ADMIN@1280 #/teachers: <select style=\"max-width:240px\" onchange=\"window._tsch=this.value;render()\"><option value= ; <input placeholder=\"Search… (name / code)\" value=\"\" oninput=\"window._tq=this.value;render("
+    },
+    {
+      "area": "a11y-rules",
+      "name": "a11y: <img> without alt (0 pages affected)",
+      "ok": false,
+      "detail": "1 page(s) affected. ADMIN@1280 #/branding: <img src=\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='150 60 300"
+    },
+    {
+      "area": "a11y-rules",
+      "name": "a11y: duplicate element ids (0 pages affected)",
+      "ok": true
+    },
+    {
+      "area": "a11y-rules",
+      "name": "a11y: click handler on non-focusable/non-role element (keyboard-inaccessible) (0 pages affected)",
+      "ok": true
+    },
+    {
+      "area": "a11y-rules",
+      "name": "a11y: text below WCAG AA contrast (4.5:1 / 3:1 large) (0 pages affected)",
+      "ok": false,
+      "detail": "23 page(s) affected. ADMIN@1280 #/nationalAdmin: 4.02:1 (need 4.5) rgb(107, 122, 114) size 12 x1 \"Subscriptions: —\" ; 4.02:1 (need 4.5) rgb(107, 122, 114) size 10.5 x9 \"State\"  ||  ADMIN@1280 #/schools: 4.25:1 (need 4.5) rgb(154, 107, 10) size 11 x7 \"ACTIVE\"  ||  ADMIN@1280 #/teachers: 2.22:1 (need 4.5) rgb(255, 255, 255) size 12 x1 \"＋ Register Teacher\" ; 4.25:1 (need 4.5) rgb(154, 107, 10) size 11 x1 \"CONTRACT\""
+    },
+    {
+      "area": "a11y-rules",
+      "name": "a11y: page has no <h1> (0 pages affected)",
+      "ok": false,
+      "detail": "53 page(s) affected. ADMIN@1280 #/nationalAdmin: no h1  ||  ADMIN@1280 #/stateDashboard: no h1  ||  ADMIN@1280 #/schools: no h1"
+    },
+    {
+      "area": "a11y-rules",
+      "name": "a11y: <html> has no lang (0 pages affected)",
+      "ok": true
+    },
+    {
+      "area": "a11y-rules",
+      "name": "a11y: no <main>/role=main landmark (0 pages affected)",
+      "ok": true
+    },
+    {
+      "area": "a11y-rules",
+      "name": "a11y: touch targets < 24px (0 pages affected)",
+      "ok": false,
+      "detail": "3 page(s) affected. ADMIN@360 #/stateDashboard: 1 controls  ||  ADMIN@360 #/letterhead: 1 controls  ||  DIRECTOR@360 #/letterhead: 1 controls"
+    },
+    {
+      "area": "keyboard-focus",
+      "name": "dialog: focus moves inside the dialog when it opens",
+      "ok": true
+    },
+    {
+      "area": "keyboard-focus",
+      "name": "dialog: Tab is trapped inside the open dialog",
+      "ok": true
+    },
+    {
+      "area": "keyboard-focus",
+      "name": "dialog: Escape closes it",
+      "ok": true
+    },
+    {
+      "area": "keyboard-focus",
+      "name": "dialog: focus returns to the opener after closing",
+      "ok": true
+    },
+    {
+      "area": "keyboard-focus",
+      "name": "skip-to-content link exists and its target exists",
+      "ok": true
+    },
+    {
+      "area": "keyboard-focus",
+      "name": "keyboard/focus: no uncaught exceptions",
+      "ok": true
+    },
+    {
+      "area": "performance",
+      "name": "load: index.html under 2 MB uncompressed (is 1397 KB)",
+      "ok": true
+    },
+    {
+      "area": "performance",
+      "name": "load: DOMContentLoaded < 3 s on this sandbox (is 168 ms)",
+      "ok": true
+    },
+    {
+      "area": "performance",
+      "name": "render: every ADMIN page renders in < 150 ms (median of 5) with seeded data",
+      "ok": true
+    },
+    {
+      "area": "performance",
+      "name": "scale: pages stay under 1 s and 20,000 DOM nodes with 2,000 students / 150 teachers",
+      "ok": false,
+      "detail": "#/students 115ms 40242 nodes"
+    },
+    {
+      "area": "performance",
+      "name": "scale: typing in the students search stays responsive (is 873 ms for 9 chars @2,000 rows)",
+      "ok": true
+    },
+    {
+      "area": "performance",
+      "name": "scale: tab still responsive afterwards",
+      "ok": true
+    },
+    {
+      "area": "performance",
+      "name": "performance: no uncaught exceptions",
+      "ok": true
+    }
+  ],
+  "findings": [
+    {
+      "area": "exam-editor.html",
+      "sev": "high",
+      "title": "exam-editor.html cannot load Quill / KaTeX / MathLive / docx: blocked by its own CSP",
+      "detail": "meta CSP is script-src 'self' 'unsafe-inline' + style-src 'self' 'unsafe-inline' but the page loads 6+ resources from cdn.jsdelivr.net. Uncaught: ReferenceError: Quill is not defined. Also no SRI, and the SW cannot cache them, so the page is not offline-capable. Fix: vendor the libraries under vendor/ (as index.html already does for KaTeX) or, less safely, allow cdn.jsdelivr.net."
+    },
+    {
+      "area": "template-designer.html",
+      "sev": "info",
+      "title": "template-designer.html canvas NOT tested",
+      "detail": "Fabric.js 5.3 loads from cdnjs (no SRI, not vendored) and there is no local copy / network in this sandbox, so the design canvas, drag/resize, save and export paths are untested here."
+    },
+    {
+      "area": "offline-sw",
+      "sev": "low",
+      "title": "Blocked registration always says \"Subscription Expired — your subscription has ended\"",
+      "detail": "guardNewRegistration() computes a specific access.reason (e.g. \"No subscription term has been assigned to this school yet.\") but only writes it to the audit log; the modal shown to the user is a fixed \"Subscription Expired\" text, which is wrong for a new school that has never had a term."
+    },
+    {
+      "area": "offline-first-write",
+      "sev": "medium",
+      "title": "Offline student registration is blocked until the form has been opened once while online",
+      "detail": "Sign in online -> go offline -> \"＋ Register Student\" shows \"Your school's details haven't synced to this device yet. Connect to the internet once, then try again.\". mStudent() -> resolveStudentRegSchoolContext() -> ensureMySchoolCached() reads DB.__myScopedSchools, which is only filled by a GET /schools made from inside that function, not at sign-in. Fix: warm DB.__myScopedSchools (or fall back to the matching DB.schools row) at login / in refreshSchoolsFromBackend."
+    },
+    {
+      "area": "performance",
+      "sev": "info",
+      "title": "Load profile (local server, no compression)",
+      "detail": "{\"dcl\":168,\"load\":169,\"htmlKB\":1397,\"jsKB\":436,\"cssKB\":30,\"requests\":11}"
+    },
+    {
+      "area": "performance",
+      "sev": "info",
+      "title": "Render times (ms, median of 5, seeded data)",
+      "detail": "dashboard:1.2  nationalAdmin:0.3  stateDashboard:0.1  schools:0.6  students:0.9  teachers:0.6  subjects:0.1  academicSessions:0.1  idCards:0.3  staffIdCards:0.2  examSlips:1.8  attendance:0.6  resultsV2:0  transfers:0.2  inspections:0.4  qaConsole:1.5  accounts:1.2  materials:0.2  aiQuestions:0.3  questionBank:0.3  subscriptions:1.7  letterhead:0.4  branding:0.2  reports:1  documents:0.2  notifications:0.4  audit:0"
+    },
+    {
+      "area": "performance",
+      "sev": "info",
+      "title": "Scale fixture",
+      "detail": "{\"students\":2008,\"teachers\":154}"
+    },
+    {
+      "area": "performance",
+      "sev": "info",
+      "title": "Render at 2,000 students",
+      "detail": "students:115ms/40242n/11MB  teachers:9ms/2651n/11MB  dashboard:3ms/58n/11MB  attendance:1ms/38n/11MB  reports:2ms/173n/11MB"
+    }
+  ]
+}

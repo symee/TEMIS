@@ -1,0 +1,1529 @@
+{
+  "summary": {
+    "total": 176,
+    "pass": 176,
+    "fail": 0,
+    "byArea": {
+      "crawl": {
+        "pass": 176,
+        "fail": 0
+      }
+    }
+  },
+  "results": [
+    {
+      "area": "crawl",
+      "name": "SUPER_ADMIN #/dashboard: every rendered on* handler compiles",
+      "ok": true
+    },
+    {
+      "area": "crawl",
+      "name": "SUPER_ADMIN #/dashboard: every handler calls only defined functions",
+      "ok": true
+    },
+    {
+      "area": "crawl",
+      "name": "SUPER_ADMIN #/dashboard: no malformed attribute names (broken quoting)",
+      "ok": true
+    },
+    {
+      "area": "crawl",
+      "name": "SUPER_ADMIN #/nationalAdmin: every rendered on* handler compiles",
+      "ok": true
+    },
+    {
+      "area": "crawl",
+      "name": "SUPER_ADMIN #/nationalAdmin: every handler calls only defined functions",
+      "ok": true
+    },
+    {
+      "area": "crawl",
+      "name": "SUPER_ADMIN #/nationalAdmin: no malformed attribute names (broken quoting)",
+      "ok": true
+    },
+    {
+      "area": "crawl",
+      "name": "SUPER_ADMIN #/stateDashboard: every rendered on* handler compiles",
+      "ok": true
+    },
+    {
+      "area": "crawl",
+      "name": "SUPER_ADMIN #/stateDashboard: every handler calls only defined functions",
+      "ok": true
+    },
+    {
+      "area": "crawl",
+      "name": "SUPER_ADMIN #/stateDashboard: no malformed attribute names (broken quoting)",
+      "ok": true
+    },
+    {
+      "area": "crawl",
+      "name": "SUPER_ADMIN #/schools: every rendered on* handler compiles",
+      "ok": true
+    },
+    {
+      "area": "crawl",
+      "name": "SUPER_ADMIN #/schools: every handler calls only defined functions",
+      "ok": true
+    },
+    {
+      "area": "crawl",
+      "name": "SUPER_ADMIN #/schools: no malformed attribute names (broken quoting)",
+      "ok": true
+    },
+    {
+      "area": "crawl",
+      "name": "SUPER_ADMIN #/students: every rendered on* handler compiles",
+      "ok": true
+    },
+    {
+      "area": "crawl",
+      "name": "SUPER_ADMIN #/students: every handler calls only defined functions",
+      "ok": true
+    },
+    {
+      "area": "crawl",
+      "name": "SUPER_ADMIN #/students: no malformed attribute names (broken quoting)",
+      "ok": true
+    },
+    {
+      "area": "crawl",
+      "name": "SUPER_ADMIN #/teachers: every rendered on* handler compiles",
+      "ok": true
+    },
+    {
+      "area": "crawl",
+      "name": "SUPER_ADMIN #/teachers: every handler calls only defined functions",
+      "ok": true
+    },
+    {
+      "area": "crawl",
+      "name": "SUPER_ADMIN #/teachers: no malformed attribute names (broken quoting)",
+      "ok": true
+    },
+    {
+      "area": "crawl",
+      "name": "SUPER_ADMIN #/subjects: every rendered on* handler compiles",
+      "ok": true
+    },
+    {
+      "area": "crawl",
+      "name": "SUPER_ADMIN #/subjects: every handler calls only defined functions",
+      "ok": true
+    },
+    {
+      "area": "crawl",
+      "name": "SUPER_ADMIN #/subjects: no malformed attribute names (broken quoting)",
+      "ok": true
+    },
+    {
+      "area": "crawl",
+      "name": "SUPER_ADMIN #/academicSessions: every rendered on* handler compiles",
+      "ok": true
+    },
+    {
+      "area": "crawl",
+      "name": "SUPER_ADMIN #/academicSessions: every handler calls only defined functions",
+      "ok": true
+    },
+    {
+      "area": "crawl",
+      "name": "SUPER_ADMIN #/academicSessions: no malformed attribute names (broken quoting)",
+      "ok": true
+    },
+    {
+      "area": "crawl",
+      "name": "SUPER_ADMIN #/idCards: every rendered on* handler compiles",
+      "ok": true
+    },
+    {
+      "area": "crawl",
+      "name": "SUPER_ADMIN #/idCards: every handler calls only defined functions",
+      "ok": true
+    },
+    {
+      "area": "crawl",
+      "name": "SUPER_ADMIN #/idCards: no malformed attribute names (broken quoting)",
+      "ok": true
+    },
+    {
+      "area": "crawl",
+      "name": "SUPER_ADMIN #/idCards: link \"template-designer.html?doc=idCard&school=null\" resolves",
+      "ok": true
+    },
+    {
+      "area": "crawl",
+      "name": "SUPER_ADMIN #/staffIdCards: every rendered on* handler compiles",
+      "ok": true
+    },
+    {
+      "area": "crawl",
+      "name": "SUPER_ADMIN #/staffIdCards: every handler calls only defined functions",
+      "ok": true
+    },
+    {
+      "area": "crawl",
+      "name": "SUPER_ADMIN #/staffIdCards: no malformed attribute names (broken quoting)",
+      "ok": true
+    },
+    {
+      "area": "crawl",
+      "name": "SUPER_ADMIN #/staffIdCards: link \"template-designer.html?doc=staffIdCard&school=null\" resolves",
+      "ok": true
+    },
+    {
+      "area": "crawl",
+      "name": "SUPER_ADMIN #/examSlips: every rendered on* handler compiles",
+      "ok": true
+    },
+    {
+      "area": "crawl",
+      "name": "SUPER_ADMIN #/examSlips: every handler calls only defined functions",
+      "ok": true
+    },
+    {
+      "area": "crawl",
+      "name": "SUPER_ADMIN #/examSlips: no malformed attribute names (broken quoting)",
+      "ok": true
+    },
+    {
+      "area": "crawl",
+      "name": "SUPER_ADMIN #/examSlips: link \"template-designer.html?doc=examSlip&school=null\" resolves",
+      "ok": true
+    },
+    {
+      "area": "crawl",
+      "name": "SUPER_ADMIN #/attendance: every rendered on* handler compiles",
+      "ok": true
+    },
+    {
+      "area": "crawl",
+      "name": "SUPER_ADMIN #/attendance: every handler calls only defined functions",
+      "ok": true
+    },
+    {
+      "area": "crawl",
+      "name": "SUPER_ADMIN #/attendance: no malformed attribute names (broken quoting)",
+      "ok": true
+    },
+    {
+      "area": "crawl",
+      "name": "SUPER_ADMIN #/academicRecord: every rendered on* handler compiles",
+      "ok": true
+    },
+    {
+      "area": "crawl",
+      "name": "SUPER_ADMIN #/academicRecord: every handler calls only defined functions",
+      "ok": true
+    },
+    {
+      "area": "crawl",
+      "name": "SUPER_ADMIN #/academicRecord: no malformed attribute names (broken quoting)",
+      "ok": true
+    },
+    {
+      "area": "crawl",
+      "name": "SUPER_ADMIN #/examOffice: every rendered on* handler compiles",
+      "ok": true
+    },
+    {
+      "area": "crawl",
+      "name": "SUPER_ADMIN #/examOffice: every handler calls only defined functions",
+      "ok": true
+    },
+    {
+      "area": "crawl",
+      "name": "SUPER_ADMIN #/examOffice: no malformed attribute names (broken quoting)",
+      "ok": true
+    },
+    {
+      "area": "crawl",
+      "name": "SUPER_ADMIN #/transfers: every rendered on* handler compiles",
+      "ok": true
+    },
+    {
+      "area": "crawl",
+      "name": "SUPER_ADMIN #/transfers: every handler calls only defined functions",
+      "ok": true
+    },
+    {
+      "area": "crawl",
+      "name": "SUPER_ADMIN #/transfers: no malformed attribute names (broken quoting)",
+      "ok": true
+    },
+    {
+      "area": "crawl",
+      "name": "SUPER_ADMIN #/inspections: every rendered on* handler compiles",
+      "ok": true
+    },
+    {
+      "area": "crawl",
+      "name": "SUPER_ADMIN #/inspections: every handler calls only defined functions",
+      "ok": true
+    },
+    {
+      "area": "crawl",
+      "name": "SUPER_ADMIN #/inspections: no malformed attribute names (broken quoting)",
+      "ok": true
+    },
+    {
+      "area": "crawl",
+      "name": "SUPER_ADMIN #/qaConsole: every rendered on* handler compiles",
+      "ok": true
+    },
+    {
+      "area": "crawl",
+      "name": "SUPER_ADMIN #/qaConsole: every handler calls only defined functions",
+      "ok": true
+    },
+    {
+      "area": "crawl",
+      "name": "SUPER_ADMIN #/qaConsole: no malformed attribute names (broken quoting)",
+      "ok": true
+    },
+    {
+      "area": "crawl",
+      "name": "SUPER_ADMIN #/accounts: every rendered on* handler compiles",
+      "ok": true
+    },
+    {
+      "area": "crawl",
+      "name": "SUPER_ADMIN #/accounts: every handler calls only defined functions",
+      "ok": true
+    },
+    {
+      "area": "crawl",
+      "name": "SUPER_ADMIN #/accounts: no malformed attribute names (broken quoting)",
+      "ok": true
+    },
+    {
+      "area": "crawl",
+      "name": "SUPER_ADMIN #/materials: every rendered on* handler compiles",
+      "ok": true
+    },
+    {
+      "area": "crawl",
+      "name": "SUPER_ADMIN #/materials: every handler calls only defined functions",
+      "ok": true
+    },
+    {
+      "area": "crawl",
+      "name": "SUPER_ADMIN #/materials: no malformed attribute names (broken quoting)",
+      "ok": true
+    },
+    {
+      "area": "crawl",
+      "name": "SUPER_ADMIN #/aiQuestions: every rendered on* handler compiles",
+      "ok": true
+    },
+    {
+      "area": "crawl",
+      "name": "SUPER_ADMIN #/aiQuestions: every handler calls only defined functions",
+      "ok": true
+    },
+    {
+      "area": "crawl",
+      "name": "SUPER_ADMIN #/aiQuestions: no malformed attribute names (broken quoting)",
+      "ok": true
+    },
+    {
+      "area": "crawl",
+      "name": "SUPER_ADMIN #/aiQuestions: link \"exam-editor.html\" resolves",
+      "ok": true
+    },
+    {
+      "area": "crawl",
+      "name": "SUPER_ADMIN #/questionBank: every rendered on* handler compiles",
+      "ok": true
+    },
+    {
+      "area": "crawl",
+      "name": "SUPER_ADMIN #/questionBank: every handler calls only defined functions",
+      "ok": true
+    },
+    {
+      "area": "crawl",
+      "name": "SUPER_ADMIN #/questionBank: no malformed attribute names (broken quoting)",
+      "ok": true
+    },
+    {
+      "area": "crawl",
+      "name": "SUPER_ADMIN #/subscriptions: every rendered on* handler compiles",
+      "ok": true
+    },
+    {
+      "area": "crawl",
+      "name": "SUPER_ADMIN #/subscriptions: every handler calls only defined functions",
+      "ok": true
+    },
+    {
+      "area": "crawl",
+      "name": "SUPER_ADMIN #/subscriptions: no malformed attribute names (broken quoting)",
+      "ok": true
+    },
+    {
+      "area": "crawl",
+      "name": "SUPER_ADMIN #/letterhead: every rendered on* handler compiles",
+      "ok": true
+    },
+    {
+      "area": "crawl",
+      "name": "SUPER_ADMIN #/letterhead: every handler calls only defined functions",
+      "ok": true
+    },
+    {
+      "area": "crawl",
+      "name": "SUPER_ADMIN #/letterhead: no malformed attribute names (broken quoting)",
+      "ok": true
+    },
+    {
+      "area": "crawl",
+      "name": "SUPER_ADMIN #/branding: every rendered on* handler compiles",
+      "ok": true
+    },
+    {
+      "area": "crawl",
+      "name": "SUPER_ADMIN #/branding: every handler calls only defined functions",
+      "ok": true
+    },
+    {
+      "area": "crawl",
+      "name": "SUPER_ADMIN #/branding: no malformed attribute names (broken quoting)",
+      "ok": true
+    },
+    {
+      "area": "crawl",
+      "name": "SUPER_ADMIN #/reports: every rendered on* handler compiles",
+      "ok": true
+    },
+    {
+      "area": "crawl",
+      "name": "SUPER_ADMIN #/reports: every handler calls only defined functions",
+      "ok": true
+    },
+    {
+      "area": "crawl",
+      "name": "SUPER_ADMIN #/reports: no malformed attribute names (broken quoting)",
+      "ok": true
+    },
+    {
+      "area": "crawl",
+      "name": "SUPER_ADMIN #/documents: every rendered on* handler compiles",
+      "ok": true
+    },
+    {
+      "area": "crawl",
+      "name": "SUPER_ADMIN #/documents: every handler calls only defined functions",
+      "ok": true
+    },
+    {
+      "area": "crawl",
+      "name": "SUPER_ADMIN #/documents: no malformed attribute names (broken quoting)",
+      "ok": true
+    },
+    {
+      "area": "crawl",
+      "name": "SUPER_ADMIN #/notifications: every rendered on* handler compiles",
+      "ok": true
+    },
+    {
+      "area": "crawl",
+      "name": "SUPER_ADMIN #/notifications: every handler calls only defined functions",
+      "ok": true
+    },
+    {
+      "area": "crawl",
+      "name": "SUPER_ADMIN #/notifications: no malformed attribute names (broken quoting)",
+      "ok": true
+    },
+    {
+      "area": "crawl",
+      "name": "SUPER_ADMIN #/audit: every rendered on* handler compiles",
+      "ok": true
+    },
+    {
+      "area": "crawl",
+      "name": "SUPER_ADMIN #/audit: every handler calls only defined functions",
+      "ok": true
+    },
+    {
+      "area": "crawl",
+      "name": "SUPER_ADMIN #/audit: no malformed attribute names (broken quoting)",
+      "ok": true
+    },
+    {
+      "area": "crawl",
+      "name": "SUPER_ADMIN #/maintenance: every rendered on* handler compiles",
+      "ok": true
+    },
+    {
+      "area": "crawl",
+      "name": "SUPER_ADMIN #/maintenance: every handler calls only defined functions",
+      "ok": true
+    },
+    {
+      "area": "crawl",
+      "name": "SUPER_ADMIN #/maintenance: no malformed attribute names (broken quoting)",
+      "ok": true
+    },
+    {
+      "area": "crawl",
+      "name": "ADMIN #/dashboard: every rendered on* handler compiles",
+      "ok": true
+    },
+    {
+      "area": "crawl",
+      "name": "ADMIN #/dashboard: every handler calls only defined functions",
+      "ok": true
+    },
+    {
+      "area": "crawl",
+      "name": "ADMIN #/dashboard: no malformed attribute names (broken quoting)",
+      "ok": true
+    },
+    {
+      "area": "crawl",
+      "name": "ADMIN #/nationalAdmin: every rendered on* handler compiles",
+      "ok": true
+    },
+    {
+      "area": "crawl",
+      "name": "ADMIN #/nationalAdmin: every handler calls only defined functions",
+      "ok": true
+    },
+    {
+      "area": "crawl",
+      "name": "ADMIN #/nationalAdmin: no malformed attribute names (broken quoting)",
+      "ok": true
+    },
+    {
+      "area": "crawl",
+      "name": "ADMIN #/stateDashboard: every rendered on* handler compiles",
+      "ok": true
+    },
+    {
+      "area": "crawl",
+      "name": "ADMIN #/stateDashboard: every handler calls only defined functions",
+      "ok": true
+    },
+    {
+      "area": "crawl",
+      "name": "ADMIN #/stateDashboard: no malformed attribute names (broken quoting)",
+      "ok": true
+    },
+    {
+      "area": "crawl",
+      "name": "ADMIN #/schools: every rendered on* handler compiles",
+      "ok": true
+    },
+    {
+      "area": "crawl",
+      "name": "ADMIN #/schools: every handler calls only defined functions",
+      "ok": true
+    },
+    {
+      "area": "crawl",
+      "name": "ADMIN #/schools: no malformed attribute names (broken quoting)",
+      "ok": true
+    },
+    {
+      "area": "crawl",
+      "name": "ADMIN #/students: every rendered on* handler compiles",
+      "ok": true
+    },
+    {
+      "area": "crawl",
+      "name": "ADMIN #/students: every handler calls only defined functions",
+      "ok": true
+    },
+    {
+      "area": "crawl",
+      "name": "ADMIN #/students: no malformed attribute names (broken quoting)",
+      "ok": true
+    },
+    {
+      "area": "crawl",
+      "name": "ADMIN #/teachers: every rendered on* handler compiles",
+      "ok": true
+    },
+    {
+      "area": "crawl",
+      "name": "ADMIN #/teachers: every handler calls only defined functions",
+      "ok": true
+    },
+    {
+      "area": "crawl",
+      "name": "ADMIN #/teachers: no malformed attribute names (broken quoting)",
+      "ok": true
+    },
+    {
+      "area": "crawl",
+      "name": "ADMIN #/subjects: every rendered on* handler compiles",
+      "ok": true
+    },
+    {
+      "area": "crawl",
+      "name": "ADMIN #/subjects: every handler calls only defined functions",
+      "ok": true
+    },
+    {
+      "area": "crawl",
+      "name": "ADMIN #/subjects: no malformed attribute names (broken quoting)",
+      "ok": true
+    },
+    {
+      "area": "crawl",
+      "name": "ADMIN #/academicSessions: every rendered on* handler compiles",
+      "ok": true
+    },
+    {
+      "area": "crawl",
+      "name": "ADMIN #/academicSessions: every handler calls only defined functions",
+      "ok": true
+    },
+    {
+      "area": "crawl",
+      "name": "ADMIN #/academicSessions: no malformed attribute names (broken quoting)",
+      "ok": true
+    },
+    {
+      "area": "crawl",
+      "name": "ADMIN #/idCards: every rendered on* handler compiles",
+      "ok": true
+    },
+    {
+      "area": "crawl",
+      "name": "ADMIN #/idCards: every handler calls only defined functions",
+      "ok": true
+    },
+    {
+      "area": "crawl",
+      "name": "ADMIN #/idCards: no malformed attribute names (broken quoting)",
+      "ok": true
+    },
+    {
+      "area": "crawl",
+      "name": "ADMIN #/idCards: link \"template-designer.html?doc=idCard&school=null\" resolves",
+      "ok": true
+    },
+    {
+      "area": "crawl",
+      "name": "ADMIN #/staffIdCards: every rendered on* handler compiles",
+      "ok": true
+    },
+    {
+      "area": "crawl",
+      "name": "ADMIN #/staffIdCards: every handler calls only defined functions",
+      "ok": true
+    },
+    {
+      "area": "crawl",
+      "name": "ADMIN #/staffIdCards: no malformed attribute names (broken quoting)",
+      "ok": true
+    },
+    {
+      "area": "crawl",
+      "name": "ADMIN #/staffIdCards: link \"template-designer.html?doc=staffIdCard&school=null\" resolves",
+      "ok": true
+    },
+    {
+      "area": "crawl",
+      "name": "ADMIN #/examSlips: every rendered on* handler compiles",
+      "ok": true
+    },
+    {
+      "area": "crawl",
+      "name": "ADMIN #/examSlips: every handler calls only defined functions",
+      "ok": true
+    },
+    {
+      "area": "crawl",
+      "name": "ADMIN #/examSlips: no malformed attribute names (broken quoting)",
+      "ok": true
+    },
+    {
+      "area": "crawl",
+      "name": "ADMIN #/examSlips: link \"template-designer.html?doc=examSlip&school=null\" resolves",
+      "ok": true
+    },
+    {
+      "area": "crawl",
+      "name": "ADMIN #/attendance: every rendered on* handler compiles",
+      "ok": true
+    },
+    {
+      "area": "crawl",
+      "name": "ADMIN #/attendance: every handler calls only defined functions",
+      "ok": true
+    },
+    {
+      "area": "crawl",
+      "name": "ADMIN #/attendance: no malformed attribute names (broken quoting)",
+      "ok": true
+    },
+    {
+      "area": "crawl",
+      "name": "ADMIN #/resultsV2: every rendered on* handler compiles",
+      "ok": true
+    },
+    {
+      "area": "crawl",
+      "name": "ADMIN #/resultsV2: every handler calls only defined functions",
+      "ok": true
+    },
+    {
+      "area": "crawl",
+      "name": "ADMIN #/resultsV2: no malformed attribute names (broken quoting)",
+      "ok": true
+    },
+    {
+      "area": "crawl",
+      "name": "ADMIN #/transfers: every rendered on* handler compiles",
+      "ok": true
+    },
+    {
+      "area": "crawl",
+      "name": "ADMIN #/transfers: every handler calls only defined functions",
+      "ok": true
+    },
+    {
+      "area": "crawl",
+      "name": "ADMIN #/transfers: no malformed attribute names (broken quoting)",
+      "ok": true
+    },
+    {
+      "area": "crawl",
+      "name": "ADMIN #/inspections: every rendered on* handler compiles",
+      "ok": true
+    },
+    {
+      "area": "crawl",
+      "name": "ADMIN #/inspections: every handler calls only defined functions",
+      "ok": true
+    },
+    {
+      "area": "crawl",
+      "name": "ADMIN #/inspections: no malformed attribute names (broken quoting)",
+      "ok": true
+    },
+    {
+      "area": "crawl",
+      "name": "ADMIN #/qaConsole: every rendered on* handler compiles",
+      "ok": true
+    },
+    {
+      "area": "crawl",
+      "name": "ADMIN #/qaConsole: every handler calls only defined functions",
+      "ok": true
+    },
+    {
+      "area": "crawl",
+      "name": "ADMIN #/qaConsole: no malformed attribute names (broken quoting)",
+      "ok": true
+    },
+    {
+      "area": "crawl",
+      "name": "ADMIN #/accounts: every rendered on* handler compiles",
+      "ok": true
+    },
+    {
+      "area": "crawl",
+      "name": "ADMIN #/accounts: every handler calls only defined functions",
+      "ok": true
+    },
+    {
+      "area": "crawl",
+      "name": "ADMIN #/accounts: no malformed attribute names (broken quoting)",
+      "ok": true
+    },
+    {
+      "area": "crawl",
+      "name": "ADMIN #/materials: every rendered on* handler compiles",
+      "ok": true
+    },
+    {
+      "area": "crawl",
+      "name": "ADMIN #/materials: every handler calls only defined functions",
+      "ok": true
+    },
+    {
+      "area": "crawl",
+      "name": "ADMIN #/materials: no malformed attribute names (broken quoting)",
+      "ok": true
+    },
+    {
+      "area": "crawl",
+      "name": "ADMIN #/aiQuestions: every rendered on* handler compiles",
+      "ok": true
+    },
+    {
+      "area": "crawl",
+      "name": "ADMIN #/aiQuestions: every handler calls only defined functions",
+      "ok": true
+    },
+    {
+      "area": "crawl",
+      "name": "ADMIN #/aiQuestions: no malformed attribute names (broken quoting)",
+      "ok": true
+    },
+    {
+      "area": "crawl",
+      "name": "ADMIN #/aiQuestions: link \"exam-editor.html\" resolves",
+      "ok": true
+    },
+    {
+      "area": "crawl",
+      "name": "ADMIN #/questionBank: every rendered on* handler compiles",
+      "ok": true
+    },
+    {
+      "area": "crawl",
+      "name": "ADMIN #/questionBank: every handler calls only defined functions",
+      "ok": true
+    },
+    {
+      "area": "crawl",
+      "name": "ADMIN #/questionBank: no malformed attribute names (broken quoting)",
+      "ok": true
+    },
+    {
+      "area": "crawl",
+      "name": "ADMIN #/subscriptions: every rendered on* handler compiles",
+      "ok": true
+    },
+    {
+      "area": "crawl",
+      "name": "ADMIN #/subscriptions: every handler calls only defined functions",
+      "ok": true
+    },
+    {
+      "area": "crawl",
+      "name": "ADMIN #/subscriptions: no malformed attribute names (broken quoting)",
+      "ok": true
+    },
+    {
+      "area": "crawl",
+      "name": "ADMIN #/letterhead: every rendered on* handler compiles",
+      "ok": true
+    },
+    {
+      "area": "crawl",
+      "name": "ADMIN #/letterhead: every handler calls only defined functions",
+      "ok": true
+    },
+    {
+      "area": "crawl",
+      "name": "ADMIN #/letterhead: no malformed attribute names (broken quoting)",
+      "ok": true
+    },
+    {
+      "area": "crawl",
+      "name": "ADMIN #/branding: every rendered on* handler compiles",
+      "ok": true
+    },
+    {
+      "area": "crawl",
+      "name": "ADMIN #/branding: every handler calls only defined functions",
+      "ok": true
+    },
+    {
+      "area": "crawl",
+      "name": "ADMIN #/branding: no malformed attribute names (broken quoting)",
+      "ok": true
+    },
+    {
+      "area": "crawl",
+      "name": "ADMIN #/reports: every rendered on* handler compiles",
+      "ok": true
+    },
+    {
+      "area": "crawl",
+      "name": "ADMIN #/reports: every handler calls only defined functions",
+      "ok": true
+    },
+    {
+      "area": "crawl",
+      "name": "ADMIN #/reports: no malformed attribute names (broken quoting)",
+      "ok": true
+    },
+    {
+      "area": "crawl",
+      "name": "ADMIN #/documents: every rendered on* handler compiles",
+      "ok": true
+    },
+    {
+      "area": "crawl",
+      "name": "ADMIN #/documents: every handler calls only defined functions",
+      "ok": true
+    },
+    {
+      "area": "crawl",
+      "name": "ADMIN #/documents: no malformed attribute names (broken quoting)",
+      "ok": true
+    },
+    {
+      "area": "crawl",
+      "name": "ADMIN #/notifications: every rendered on* handler compiles",
+      "ok": true
+    },
+    {
+      "area": "crawl",
+      "name": "ADMIN #/notifications: every handler calls only defined functions",
+      "ok": true
+    },
+    {
+      "area": "crawl",
+      "name": "ADMIN #/notifications: no malformed attribute names (broken quoting)",
+      "ok": true
+    },
+    {
+      "area": "crawl",
+      "name": "ADMIN #/audit: every rendered on* handler compiles",
+      "ok": true
+    },
+    {
+      "area": "crawl",
+      "name": "ADMIN #/audit: every handler calls only defined functions",
+      "ok": true
+    },
+    {
+      "area": "crawl",
+      "name": "ADMIN #/audit: no malformed attribute names (broken quoting)",
+      "ok": true
+    }
+  ],
+  "findings": [
+    {
+      "area": "crawl",
+      "sev": "summary",
+      "title": "crawl SUPER_ADMIN #/dashboard",
+      "detail": "6 clicked, 0 skipped, 0 with errors",
+      "role": "SUPER_ADMIN",
+      "mod": "dashboard",
+      "clicked": 6,
+      "skipped": 0,
+      "errs": 0
+    },
+    {
+      "area": "crawl",
+      "sev": "summary",
+      "title": "crawl SUPER_ADMIN #/nationalAdmin",
+      "detail": "4 clicked, 0 skipped, 0 with errors",
+      "role": "SUPER_ADMIN",
+      "mod": "nationalAdmin",
+      "clicked": 4,
+      "skipped": 0,
+      "errs": 0
+    },
+    {
+      "area": "crawl",
+      "sev": "summary",
+      "title": "crawl SUPER_ADMIN #/stateDashboard",
+      "detail": "1 clicked, 0 skipped, 0 with errors",
+      "role": "SUPER_ADMIN",
+      "mod": "stateDashboard",
+      "clicked": 1,
+      "skipped": 0,
+      "errs": 0
+    },
+    {
+      "area": "crawl",
+      "sev": "summary",
+      "title": "crawl SUPER_ADMIN #/schools",
+      "detail": "9 clicked, 1 skipped, 0 with errors",
+      "role": "SUPER_ADMIN",
+      "mod": "schools",
+      "clicked": 9,
+      "skipped": 1,
+      "errs": 0
+    },
+    {
+      "area": "crawl",
+      "sev": "summary",
+      "title": "crawl SUPER_ADMIN #/students",
+      "detail": "24 clicked, 1 skipped, 0 with errors",
+      "role": "SUPER_ADMIN",
+      "mod": "students",
+      "clicked": 24,
+      "skipped": 1,
+      "errs": 0
+    },
+    {
+      "area": "crawl",
+      "sev": "summary",
+      "title": "crawl SUPER_ADMIN #/teachers",
+      "detail": "24 clicked, 0 skipped, 0 with errors",
+      "role": "SUPER_ADMIN",
+      "mod": "teachers",
+      "clicked": 24,
+      "skipped": 0,
+      "errs": 0
+    },
+    {
+      "area": "crawl",
+      "sev": "summary",
+      "title": "crawl SUPER_ADMIN #/subjects",
+      "detail": "1 clicked, 0 skipped, 0 with errors",
+      "role": "SUPER_ADMIN",
+      "mod": "subjects",
+      "clicked": 1,
+      "skipped": 0,
+      "errs": 0
+    },
+    {
+      "area": "crawl",
+      "sev": "summary",
+      "title": "crawl SUPER_ADMIN #/academicSessions",
+      "detail": "11 clicked, 0 skipped, 0 with errors",
+      "role": "SUPER_ADMIN",
+      "mod": "academicSessions",
+      "clicked": 11,
+      "skipped": 0,
+      "errs": 0
+    },
+    {
+      "area": "crawl",
+      "sev": "summary",
+      "title": "crawl SUPER_ADMIN #/idCards",
+      "detail": "3 clicked, 0 skipped, 0 with errors",
+      "role": "SUPER_ADMIN",
+      "mod": "idCards",
+      "clicked": 3,
+      "skipped": 0,
+      "errs": 0
+    },
+    {
+      "area": "crawl",
+      "sev": "summary",
+      "title": "crawl SUPER_ADMIN #/staffIdCards",
+      "detail": "2 clicked, 0 skipped, 0 with errors",
+      "role": "SUPER_ADMIN",
+      "mod": "staffIdCards",
+      "clicked": 2,
+      "skipped": 0,
+      "errs": 0
+    },
+    {
+      "area": "crawl",
+      "sev": "summary",
+      "title": "crawl SUPER_ADMIN #/examSlips",
+      "detail": "6 clicked, 0 skipped, 0 with errors",
+      "role": "SUPER_ADMIN",
+      "mod": "examSlips",
+      "clicked": 6,
+      "skipped": 0,
+      "errs": 0
+    },
+    {
+      "area": "crawl",
+      "sev": "summary",
+      "title": "crawl SUPER_ADMIN #/attendance",
+      "detail": "4 clicked, 0 skipped, 0 with errors",
+      "role": "SUPER_ADMIN",
+      "mod": "attendance",
+      "clicked": 4,
+      "skipped": 0,
+      "errs": 0
+    },
+    {
+      "area": "crawl",
+      "sev": "summary",
+      "title": "crawl SUPER_ADMIN #/academicRecord",
+      "detail": "1 clicked, 0 skipped, 0 with errors",
+      "role": "SUPER_ADMIN",
+      "mod": "academicRecord",
+      "clicked": 1,
+      "skipped": 0,
+      "errs": 0
+    },
+    {
+      "area": "crawl",
+      "sev": "summary",
+      "title": "crawl SUPER_ADMIN #/examOffice",
+      "detail": "1 clicked, 0 skipped, 0 with errors",
+      "role": "SUPER_ADMIN",
+      "mod": "examOffice",
+      "clicked": 1,
+      "skipped": 0,
+      "errs": 0
+    },
+    {
+      "area": "crawl",
+      "sev": "summary",
+      "title": "crawl SUPER_ADMIN #/transfers",
+      "detail": "7 clicked, 0 skipped, 0 with errors",
+      "role": "SUPER_ADMIN",
+      "mod": "transfers",
+      "clicked": 7,
+      "skipped": 0,
+      "errs": 0
+    },
+    {
+      "area": "crawl",
+      "sev": "summary",
+      "title": "crawl SUPER_ADMIN #/inspections",
+      "detail": "5 clicked, 0 skipped, 0 with errors",
+      "role": "SUPER_ADMIN",
+      "mod": "inspections",
+      "clicked": 5,
+      "skipped": 0,
+      "errs": 0
+    },
+    {
+      "area": "crawl",
+      "sev": "summary",
+      "title": "crawl SUPER_ADMIN #/qaConsole",
+      "detail": "1 clicked, 0 skipped, 0 with errors",
+      "role": "SUPER_ADMIN",
+      "mod": "qaConsole",
+      "clicked": 1,
+      "skipped": 0,
+      "errs": 0
+    },
+    {
+      "area": "crawl",
+      "sev": "summary",
+      "title": "crawl SUPER_ADMIN #/accounts",
+      "detail": "19 clicked, 0 skipped, 0 with errors",
+      "role": "SUPER_ADMIN",
+      "mod": "accounts",
+      "clicked": 19,
+      "skipped": 0,
+      "errs": 0
+    },
+    {
+      "area": "crawl",
+      "sev": "summary",
+      "title": "crawl SUPER_ADMIN #/materials",
+      "detail": "11 clicked, 0 skipped, 0 with errors",
+      "role": "SUPER_ADMIN",
+      "mod": "materials",
+      "clicked": 11,
+      "skipped": 0,
+      "errs": 0
+    },
+    {
+      "area": "crawl",
+      "sev": "summary",
+      "title": "crawl SUPER_ADMIN #/aiQuestions",
+      "detail": "4 clicked, 0 skipped, 0 with errors",
+      "role": "SUPER_ADMIN",
+      "mod": "aiQuestions",
+      "clicked": 4,
+      "skipped": 0,
+      "errs": 0
+    },
+    {
+      "area": "crawl",
+      "sev": "summary",
+      "title": "crawl SUPER_ADMIN #/questionBank",
+      "detail": "0 clicked, 0 skipped, 0 with errors",
+      "role": "SUPER_ADMIN",
+      "mod": "questionBank",
+      "clicked": 0,
+      "skipped": 0,
+      "errs": 0
+    },
+    {
+      "area": "crawl",
+      "sev": "summary",
+      "title": "crawl SUPER_ADMIN #/subscriptions",
+      "detail": "11 clicked, 0 skipped, 0 with errors",
+      "role": "SUPER_ADMIN",
+      "mod": "subscriptions",
+      "clicked": 11,
+      "skipped": 0,
+      "errs": 0
+    },
+    {
+      "area": "crawl",
+      "sev": "summary",
+      "title": "crawl SUPER_ADMIN #/letterhead",
+      "detail": "5 clicked, 0 skipped, 0 with errors",
+      "role": "SUPER_ADMIN",
+      "mod": "letterhead",
+      "clicked": 5,
+      "skipped": 0,
+      "errs": 0
+    },
+    {
+      "area": "crawl",
+      "sev": "low",
+      "title": "Control not clickable by a real pointer: SUPER_ADMIN #/branding \"▶ Preview loader\"",
+      "detail": "locator.click: Timeout 4000ms exceeded. :: {\"disabled\":false,\"covered\":\"DIV#login.\",\"modalOpen\":false}",
+      "role": "SUPER_ADMIN",
+      "mod": "branding"
+    },
+    {
+      "area": "crawl",
+      "sev": "summary",
+      "title": "crawl SUPER_ADMIN #/branding",
+      "detail": "2 clicked, 1 skipped, 0 with errors",
+      "role": "SUPER_ADMIN",
+      "mod": "branding",
+      "clicked": 2,
+      "skipped": 1,
+      "errs": 0
+    },
+    {
+      "area": "crawl",
+      "sev": "summary",
+      "title": "crawl SUPER_ADMIN #/reports",
+      "detail": "0 clicked, 3 skipped, 0 with errors",
+      "role": "SUPER_ADMIN",
+      "mod": "reports",
+      "clicked": 0,
+      "skipped": 3,
+      "errs": 0
+    },
+    {
+      "area": "crawl",
+      "sev": "summary",
+      "title": "crawl SUPER_ADMIN #/documents",
+      "detail": "0 clicked, 3 skipped, 0 with errors",
+      "role": "SUPER_ADMIN",
+      "mod": "documents",
+      "clicked": 0,
+      "skipped": 3,
+      "errs": 0
+    },
+    {
+      "area": "crawl",
+      "sev": "summary",
+      "title": "crawl SUPER_ADMIN #/notifications",
+      "detail": "0 clicked, 3 skipped, 0 with errors",
+      "role": "SUPER_ADMIN",
+      "mod": "notifications",
+      "clicked": 0,
+      "skipped": 3,
+      "errs": 0
+    },
+    {
+      "area": "crawl",
+      "sev": "summary",
+      "title": "crawl SUPER_ADMIN #/audit",
+      "detail": "0 clicked, 3 skipped, 0 with errors",
+      "role": "SUPER_ADMIN",
+      "mod": "audit",
+      "clicked": 0,
+      "skipped": 3,
+      "errs": 0
+    },
+    {
+      "area": "crawl",
+      "sev": "summary",
+      "title": "crawl SUPER_ADMIN #/maintenance",
+      "detail": "0 clicked, 3 skipped, 0 with errors",
+      "role": "SUPER_ADMIN",
+      "mod": "maintenance",
+      "clicked": 0,
+      "skipped": 3,
+      "errs": 0
+    },
+    {
+      "area": "crawl",
+      "sev": "summary",
+      "title": "crawl ADMIN #/dashboard",
+      "detail": "6 clicked, 0 skipped, 0 with errors",
+      "role": "ADMIN",
+      "mod": "dashboard",
+      "clicked": 6,
+      "skipped": 0,
+      "errs": 0
+    },
+    {
+      "area": "crawl",
+      "sev": "summary",
+      "title": "crawl ADMIN #/nationalAdmin",
+      "detail": "4 clicked, 0 skipped, 0 with errors",
+      "role": "ADMIN",
+      "mod": "nationalAdmin",
+      "clicked": 4,
+      "skipped": 0,
+      "errs": 0
+    },
+    {
+      "area": "crawl",
+      "sev": "summary",
+      "title": "crawl ADMIN #/stateDashboard",
+      "detail": "1 clicked, 0 skipped, 0 with errors",
+      "role": "ADMIN",
+      "mod": "stateDashboard",
+      "clicked": 1,
+      "skipped": 0,
+      "errs": 0
+    },
+    {
+      "area": "crawl",
+      "sev": "summary",
+      "title": "crawl ADMIN #/schools",
+      "detail": "9 clicked, 1 skipped, 0 with errors",
+      "role": "ADMIN",
+      "mod": "schools",
+      "clicked": 9,
+      "skipped": 1,
+      "errs": 0
+    },
+    {
+      "area": "crawl",
+      "sev": "summary",
+      "title": "crawl ADMIN #/students",
+      "detail": "24 clicked, 1 skipped, 0 with errors",
+      "role": "ADMIN",
+      "mod": "students",
+      "clicked": 24,
+      "skipped": 1,
+      "errs": 0
+    },
+    {
+      "area": "crawl",
+      "sev": "summary",
+      "title": "crawl ADMIN #/teachers",
+      "detail": "24 clicked, 0 skipped, 0 with errors",
+      "role": "ADMIN",
+      "mod": "teachers",
+      "clicked": 24,
+      "skipped": 0,
+      "errs": 0
+    },
+    {
+      "area": "crawl",
+      "sev": "summary",
+      "title": "crawl ADMIN #/subjects",
+      "detail": "1 clicked, 0 skipped, 0 with errors",
+      "role": "ADMIN",
+      "mod": "subjects",
+      "clicked": 1,
+      "skipped": 0,
+      "errs": 0
+    },
+    {
+      "area": "crawl",
+      "sev": "summary",
+      "title": "crawl ADMIN #/academicSessions",
+      "detail": "11 clicked, 0 skipped, 0 with errors",
+      "role": "ADMIN",
+      "mod": "academicSessions",
+      "clicked": 11,
+      "skipped": 0,
+      "errs": 0
+    },
+    {
+      "area": "crawl",
+      "sev": "summary",
+      "title": "crawl ADMIN #/idCards",
+      "detail": "3 clicked, 0 skipped, 0 with errors",
+      "role": "ADMIN",
+      "mod": "idCards",
+      "clicked": 3,
+      "skipped": 0,
+      "errs": 0
+    },
+    {
+      "area": "crawl",
+      "sev": "summary",
+      "title": "crawl ADMIN #/staffIdCards",
+      "detail": "2 clicked, 0 skipped, 0 with errors",
+      "role": "ADMIN",
+      "mod": "staffIdCards",
+      "clicked": 2,
+      "skipped": 0,
+      "errs": 0
+    },
+    {
+      "area": "crawl",
+      "sev": "summary",
+      "title": "crawl ADMIN #/examSlips",
+      "detail": "6 clicked, 0 skipped, 0 with errors",
+      "role": "ADMIN",
+      "mod": "examSlips",
+      "clicked": 6,
+      "skipped": 0,
+      "errs": 0
+    },
+    {
+      "area": "crawl",
+      "sev": "summary",
+      "title": "crawl ADMIN #/attendance",
+      "detail": "4 clicked, 0 skipped, 0 with errors",
+      "role": "ADMIN",
+      "mod": "attendance",
+      "clicked": 4,
+      "skipped": 0,
+      "errs": 0
+    },
+    {
+      "area": "crawl",
+      "sev": "summary",
+      "title": "crawl ADMIN #/resultsV2",
+      "detail": "0 clicked, 0 skipped, 0 with errors",
+      "role": "ADMIN",
+      "mod": "resultsV2",
+      "clicked": 0,
+      "skipped": 0,
+      "errs": 0
+    },
+    {
+      "area": "crawl",
+      "sev": "summary",
+      "title": "crawl ADMIN #/transfers",
+      "detail": "7 clicked, 0 skipped, 0 with errors",
+      "role": "ADMIN",
+      "mod": "transfers",
+      "clicked": 7,
+      "skipped": 0,
+      "errs": 0
+    },
+    {
+      "area": "crawl",
+      "sev": "summary",
+      "title": "crawl ADMIN #/inspections",
+      "detail": "1 clicked, 3 skipped, 0 with errors",
+      "role": "ADMIN",
+      "mod": "inspections",
+      "clicked": 1,
+      "skipped": 3,
+      "errs": 0
+    },
+    {
+      "area": "crawl",
+      "sev": "summary",
+      "title": "crawl ADMIN #/qaConsole",
+      "detail": "1 clicked, 0 skipped, 0 with errors",
+      "role": "ADMIN",
+      "mod": "qaConsole",
+      "clicked": 1,
+      "skipped": 0,
+      "errs": 0
+    },
+    {
+      "area": "crawl",
+      "sev": "summary",
+      "title": "crawl ADMIN #/accounts",
+      "detail": "19 clicked, 0 skipped, 0 with errors",
+      "role": "ADMIN",
+      "mod": "accounts",
+      "clicked": 19,
+      "skipped": 0,
+      "errs": 0
+    },
+    {
+      "area": "crawl",
+      "sev": "summary",
+      "title": "crawl ADMIN #/materials",
+      "detail": "11 clicked, 0 skipped, 0 with errors",
+      "role": "ADMIN",
+      "mod": "materials",
+      "clicked": 11,
+      "skipped": 0,
+      "errs": 0
+    },
+    {
+      "area": "crawl",
+      "sev": "summary",
+      "title": "crawl ADMIN #/aiQuestions",
+      "detail": "4 clicked, 0 skipped, 0 with errors",
+      "role": "ADMIN",
+      "mod": "aiQuestions",
+      "clicked": 4,
+      "skipped": 0,
+      "errs": 0
+    },
+    {
+      "area": "crawl",
+      "sev": "summary",
+      "title": "crawl ADMIN #/questionBank",
+      "detail": "0 clicked, 0 skipped, 0 with errors",
+      "role": "ADMIN",
+      "mod": "questionBank",
+      "clicked": 0,
+      "skipped": 0,
+      "errs": 0
+    },
+    {
+      "area": "crawl",
+      "sev": "summary",
+      "title": "crawl ADMIN #/subscriptions",
+      "detail": "11 clicked, 0 skipped, 0 with errors",
+      "role": "ADMIN",
+      "mod": "subscriptions",
+      "clicked": 11,
+      "skipped": 0,
+      "errs": 0
+    },
+    {
+      "area": "crawl",
+      "sev": "summary",
+      "title": "crawl ADMIN #/letterhead",
+      "detail": "5 clicked, 0 skipped, 0 with errors",
+      "role": "ADMIN",
+      "mod": "letterhead",
+      "clicked": 5,
+      "skipped": 0,
+      "errs": 0
+    },
+    {
+      "area": "crawl",
+      "sev": "summary",
+      "title": "crawl ADMIN #/branding",
+      "detail": "3 clicked, 0 skipped, 0 with errors",
+      "role": "ADMIN",
+      "mod": "branding",
+      "clicked": 3,
+      "skipped": 0,
+      "errs": 0
+    },
+    {
+      "area": "crawl",
+      "sev": "summary",
+      "title": "crawl ADMIN #/reports",
+      "detail": "6 clicked, 2 skipped, 0 with errors",
+      "role": "ADMIN",
+      "mod": "reports",
+      "clicked": 6,
+      "skipped": 2,
+      "errs": 0
+    },
+    {
+      "area": "crawl",
+      "sev": "info",
+      "title": "Clicking \"🔍 Verify\" on ADMIN #/documents navigates away from the SPA",
+      "detail": "/verify.html?return=http%3A%2F%2F127.0.0.1%3A37971%2Findex.html",
+      "role": "ADMIN",
+      "mod": "documents"
+    },
+    {
+      "area": "crawl",
+      "sev": "summary",
+      "title": "crawl ADMIN #/documents",
+      "detail": "5 clicked, 1 skipped, 0 with errors",
+      "role": "ADMIN",
+      "mod": "documents",
+      "clicked": 5,
+      "skipped": 1,
+      "errs": 0
+    },
+    {
+      "area": "crawl",
+      "sev": "summary",
+      "title": "crawl ADMIN #/notifications",
+      "detail": "6 clicked, 0 skipped, 0 with errors",
+      "role": "ADMIN",
+      "mod": "notifications",
+      "clicked": 6,
+      "skipped": 0,
+      "errs": 0
+    },
+    {
+      "area": "crawl",
+      "sev": "summary",
+      "title": "crawl ADMIN #/audit",
+      "detail": "0 clicked, 0 skipped, 0 with errors",
+      "role": "ADMIN",
+      "mod": "audit",
+      "clicked": 0,
+      "skipped": 0,
+      "errs": 0
+    }
+  ]
+}

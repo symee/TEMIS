@@ -1,0 +1,82 @@
+/* temis-print-shared.css
+   Shared between index-2.html and template-designer.html — loaded via
+   <link rel="stylesheet"> in both, exactly the same reliability profile
+   as temis-shared.js (already loaded the same way by both pages), so
+   ADR-1's original "no shared stylesheet, offline-disk-load reliability"
+   reasoning doesn't actually argue against this: a <link> to a same-folder
+   file fails or succeeds under the exact same conditions a <script src>
+   to a same-folder file already does, and both pages already accept that.
+
+   Consolidated here because these rules were verbatim byte-for-byte
+   identical in both files (the four @page declarations, the four
+   .tpl-render[data-pagesize][data-orientation] rules) or differed only in
+   a container-selector prefix forced by each page's different DOM
+   structure (the CR80 scale-correction rule) — not two independent
+   implementations of the same visual result, just one ruleset that had
+   been pasted twice. Keeping two hand-synced copies of a magic number
+   (0.962877, the CR80 print scale correction) across files is exactly the
+   kind of cross-file-constant risk this codebase has already flagged and
+   fixed once before (SESSION_IDLE_MS) — same category of bug, fixed the
+   same way: one source of truth instead of a discipline of remembering to
+   edit two places.
+
+   Everything print-related that ISN'T here (the .idcard mm-sizing rules,
+   .card-sheet, .rc's own print overrides, #printarea's display toggle)
+   stayed in each file's own <style> block, because it genuinely differs
+   or genuinely only applies to one of the two pages — only true
+   duplication moved. */
+
+@media print {
+  /* CR80 (ID card) print-scale correction. Schema-rendered cards are
+     authored/canvas-previewed at SCHEMA_PX_PER_MM_CR80 (336px/85.6mm =
+     3.9252 px/mm, temis-shared.js) for a tidy round pixel size (336x212)
+     to design against, but browsers print CSS px at the fixed reference-
+     pixel ratio (96/25.4 = 3.7795 px/mm) regardless of that authoring
+     choice. Left uncorrected, a 336px-wide card prints at ~88.9mm instead
+     of the true 85.6mm CR80 width. Scale the whole rendered card down by
+     the exact ratio between those two constants at print time, correcting
+     the output where it's consumed rather than perturbing the shared
+     schema math.
+     Combined selector covers both pages' different DOM wrappers around
+     the same renderFromSchema() output: index-2.html wraps batch card
+     printing in .idcard-wrap/.card-sheet for its grid layout; the
+     designer's Print Preview has no such wrapper, just the bare
+     #printarea. A selector that matches nothing in a given page is inert,
+     so one rule safely covers both contexts. */
+  .idcard-wrap .tpl-render[data-pagesize="CR80"],
+  #printarea .tpl-render[data-pagesize="CR80"] {
+    transform: scale(0.962877);
+    transform-origin: top left;
+    box-shadow: none !important;
+  }
+
+  /* A locked reportCard/transcript/certificate/admissionLetter template's
+     .tpl-render output is a literal fixed-size page (793.7x1122.5px for
+     A4 at 96dpi/3.7795px-per-mm — already correct, unlike CR80 above, no
+     scale correction needed). Left with the browser's default print
+     margins on top of that, the fixed page would either overflow onto a
+     second sheet or get silently auto-shrunk by "fit to page", breaking
+     the "what you designed is what prints" contract. Named @page rules +
+     the CSS `page` property zero the margin only for these schema pages
+     specifically — every other printed thing (.idcard batches, the fluid
+     .rc fallback in index-2.html) keeps the browser's ordinary default
+     margin, unchanged. Chromium supports the `page` property; Firefox's
+     named-page support is inconsistent — no browser available in this
+     environment to verify visually, noted rather than silently assumed to
+     work everywhere. */
+  .tpl-render[data-pagesize="A4"][data-orientation="portrait"] { page: tplA4Portrait; }
+  .tpl-render[data-pagesize="A4"][data-orientation="landscape"] { page: tplA4Landscape; }
+  .tpl-render[data-pagesize="Letter"][data-orientation="portrait"] { page: tplLetterPortrait; }
+  .tpl-render[data-pagesize="Letter"][data-orientation="landscape"] { page: tplLetterLandscape; }
+}
+
+@page tplA4Portrait { size: A4 portrait; margin: 0; }
+@page tplA4Landscape { size: A4 landscape; margin: 0; }
+@page tplLetterPortrait { size: letter portrait; margin: 0; }
+@page tplLetterLandscape { size: letter landscape; margin: 0; }
+
+/* Roadmap Phase 2 (fit pass): continuation pages made by TemisFit.splitTable() start a new printed
+   page; nothing is dropped when a table is longer than one page. */
+@media print {
+  .tpl-render[data-continuation] { break-before: page; page-break-before: always; }
+}

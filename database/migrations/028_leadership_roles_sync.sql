@@ -1,0 +1,85 @@
+-- TEMIS Migration 028: leadership_roles sync-reconciliation support.
+--
+-- Picks up `leadership` from INTEGRATION-CHANGELOG.md's remaining
+-- TEMIS_SYNC_ARRAYS list — user-selected specifically because, unlike
+-- the other 13 still-open collections, its typed table ALREADY EXISTS
+-- (`leadership_roles`, created in 001_init.sql) with a real FK to
+-- `students` and to `users`, but was never given a repository, a
+-- reconciler handler, or a unique key a sync upsert could target. This
+-- migration does not create a table — it makes the existing one usable
+-- for that purpose, the schema-side equivalent of what the `transfers`
+-- session (2026-07-28, prior entry) did for `transfers`' own missing
+-- reconciliation bridge, except here the gap is one migration-sized
+-- step earlier: no ON DUPLICATE KEY UPDATE target exists yet at all.
+--
+-- CONFIRMED DIRECTLY against index.html's saveLeadership()/
+-- endLeadership(), not assumed:
+--   DB.leadership.unshift({studentId, role, session:"2026/2027",
+--                           from:localToday(), to:null, by:session.user});
+-- and, for single-holder roles (HEAD_BOY/HEAD_GIRL/DEPUTY_HEAD_BOY/
+-- DEPUTY_HEAD_GIRL/SENIOR_PREFECT), the previous open holder's record is
+-- closed in place first:
+--   DB.leadership.filter(l=>l.role===role && !l.to && ...).forEach(l=>l.to=localToday());
+-- `endLeadership()` can ALSO close a record on its own, independent of
+-- any new assignment:
+--   const l = DB.leadership.find(z=>z.studentId===studentId && z.role===role && !z.to);
+--   if (l){ l.to = localToday(); saveDB(); ... }
+-- This is a real structural difference from `fmHistory` (migration
+-- 027): fmHistory only ever closes a record as a side effect of opening
+-- its successor in the SAME call. Here a close can be sent as its own,
+-- later, independent sync push with no accompanying new record. Neither
+-- case requires anything special of this migration itself — both are
+-- plain UPDATEs against the same natural key — but it's why
+-- leadership.repository.js's own upsertFromSync() cannot assume "a
+-- to-date always arrives alongside a fresh insert" the way it might if
+-- fmHistory's pattern were assumed to generalize.
+--
+-- NATURAL KEY, same reasoning as fmHistory's own migration 027: client
+-- records carry NO `id` field (recordIdFor() in index.html falls
+-- through rec.id/usi/code/user/badge/at — none present here — to the
+-- array-index fallback, unstable across the same unshift-based
+-- insertion fmHistory already has, made WORSE here because
+-- endLeadership()'s standalone close can be arbitrarily delayed after
+-- the original insert, giving index drift far more time to accumulate).
+-- upsertFromSync() therefore does not use recordId at all, keying
+-- purely off UNIQUE (school_id, student_id, role, from_date) instead —
+-- one row per role-holding stint per student.
+-- KNOWN EDGE CASE, accepted rather than papered over (same discipline
+-- as fmHistory's own same-day-reassignment note): if a student is
+-- assigned a role, ended, and reassigned the SAME role on the SAME
+-- calendar day, the two stints collide on this key.
+--
+-- `school_id` is NOT taken from the sync push's own session/tenant
+-- context (unlike `transfers`' `payload.schoolId || schoolId`
+-- fallback) — leadership.repository.js instead resolves it from the
+-- referenced student's OWN `school_id` (a SELECT against `students`,
+-- confirmed as the correct source since pgLeadership() itself scopes
+-- entirely by the student's school, never a separate field on the
+-- leadership record). This is deliberately MORE reliable than trusting
+-- the pushing device's own tenant schoolId, which need not match the
+-- student's school for every role the device's account can see.
+--
+-- `assigned_by` is a real FK column (CHAR(36) -> users.id), not a
+-- snapshot column the way fmHistory's `assigned_by_username` was
+-- authored to be — this migration does not change that shape, since
+-- the column already exists from 001_init.sql and altering an
+-- established FK's meaning is a larger, separate decision than this
+-- migration's own narrow scope. The client only carries a USERNAME
+-- (`by: session.user`), so leadership.repository.js resolves it via
+-- `userRepo.findByUsername()` at upsert time and leaves it NULL if the
+-- account can't be found (renamed/removed since) or wasn't supplied —
+-- the same "no actor id available, don't guess" fallback the `schools`
+-- handler's own `createdBy: null` already established.
+--
+-- `updated_at` did not exist on this table (001_init.sql gave it only
+-- `created_at`) — added here because this is now an UPSERT target: an
+-- `endLeadership()` push mutates an existing row well after its
+-- `created_at`, and every other reconciled table in this checkpoint
+-- that supports in-place updates (form_master_history, transfers)
+-- already carries one.
+
+SET NAMES utf8mb4;
+
+ALTER TABLE leadership_roles
+  ADD COLUMN updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP AFTER created_at,
+  ADD UNIQUE KEY uq_leadership_natural (school_id, student_id, role, from_date);
