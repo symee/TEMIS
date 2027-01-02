@@ -1,0 +1,41 @@
+-- TEMIS MySQL/MariaDB seed data for XAMPP/phpMyAdmin.
+-- Initial password for all seeded users: Admin12345
+-- Change immediately before production use.
+
+SET NAMES utf8mb4;
+SET FOREIGN_KEY_CHECKS = 0;
+
+INSERT IGNORE INTO schools (id, code, name, country, state, lga, ownership, ward, status, motto, lat, lng, metadata)
+VALUES
+ ('00000000-0000-0000-0000-000000000001','KN-TRN-PUB-LB-0042','GPS Hotoro','NG','Kano','Tarauni','GOVERNMENT','Hotoro (NNPC)','APPROVED','Knowledge and Discipline',11.985,8.567, JSON_OBJECT()),
+ ('00000000-0000-0000-0000-000000000002','KN-TRN-PUB-UB-0017','GUB Daurawa','NG','Kano','Tarauni','GOVERNMENT','Daurawa','APPROVED','Learning for Service',11.972,8.552, JSON_OBJECT()),
+ ('00000000-0000-0000-0000-000000000003','KN-TRN-IND-LB-0103','Al-Furqan Academy','NG','Kano','Tarauni','PRIVATE','Gyadi-Gyadi Kudu','APPROVED','Faith and Excellence',11.978,8.541, JSON_OBJECT()),
+ ('00000000-0000-0000-0000-000000000004','KN-TRN-FBS-ISL-0011','Ma''ahad Tarauni Islamiyya','NG','Kano','Tarauni','ISLAMIYYA','Babban Giji','APPROVED','Ilm and Adab',11.960,8.548, JSON_OBJECT()),
+ ('00000000-0000-0000-0000-000000000005','KN-TRN-ALM-TSA-0003','Tsangaya Malam Inuwa','NG','Kano','Tarauni','ALMAJIRI','Unguwar Gano','PROVISIONAL','Qur''an and Character',11.957,8.545, JSON_OBJECT()),
+ ('00000000-0000-0000-0000-000000000006','KN-TRN-VOC-SKL-0001','Tarauni Vocational Skills Centre','NG','Kano','Tarauni','VOCATIONAL','Tarauni','APPROVED','Skills for Livelihood',11.961,8.551, JSON_OBJECT());
+
+INSERT IGNORE INTO users (id, username, password_hash, role, school_id, status)
+VALUES
+ ('10000000-0000-0000-0000-000000000001','admin.shehu','$2a$12$Sa.8kb3vNsrEMQGA53/xA.ooQenBAm0tdvptwA.2dtkQoUPQZcH.q','ADMIN',NULL,'ACTIVE'),
+ ('10000000-0000-0000-0000-000000000002','head.gps-hotoro','$2a$12$Sa.8kb3vNsrEMQGA53/xA.ooQenBAm0tdvptwA.2dtkQoUPQZcH.q','PRINCIPAL','00000000-0000-0000-0000-000000000001','ACTIVE'),
+ ('10000000-0000-0000-0000-000000000003','head.alfurqan','$2a$12$Sa.8kb3vNsrEMQGA53/xA.ooQenBAm0tdvptwA.2dtkQoUPQZcH.q','PRINCIPAL','00000000-0000-0000-0000-000000000003','ACTIVE'),
+ ('10000000-0000-0000-0000-000000000004','head.islamiyya','$2a$12$Sa.8kb3vNsrEMQGA53/xA.ooQenBAm0tdvptwA.2dtkQoUPQZcH.q','PRINCIPAL','00000000-0000-0000-0000-000000000004','ACTIVE'),
+ ('10000000-0000-0000-0000-000000000005','head.almajiri','$2a$12$Sa.8kb3vNsrEMQGA53/xA.ooQenBAm0tdvptwA.2dtkQoUPQZcH.q','PRINCIPAL','00000000-0000-0000-0000-000000000005','ACTIVE'),
+ ('10000000-0000-0000-0000-000000000006','head.vocational','$2a$12$Sa.8kb3vNsrEMQGA53/xA.ooQenBAm0tdvptwA.2dtkQoUPQZcH.q','PRINCIPAL','00000000-0000-0000-0000-000000000006','ACTIVE');
+
+INSERT IGNORE INTO subjects (school_id, code, name, category, subject_group, compulsory, practical, weight, grading_type, metadata)
+VALUES
+ ('00000000-0000-0000-0000-000000000001','ENG','English Studies','LANGUAGE','Core',1,0,1.00,'STANDARD',JSON_OBJECT()),
+ ('00000000-0000-0000-0000-000000000001','MTH','Mathematics','CORE','Core',1,0,1.00,'STANDARD',JSON_OBJECT()),
+ ('00000000-0000-0000-0000-000000000001','HAU','Hausa','LANGUAGE','Core',1,0,1.00,'STANDARD',JSON_OBJECT()),
+ ('00000000-0000-0000-0000-000000000001','BST','Basic Science & Tech','SCIENCE','Core',1,1,1.00,'STANDARD',JSON_OBJECT()),
+ ('00000000-0000-0000-0000-000000000004','TAH','Qur''an Memorization (Tahfiz)','ISLAMIC','Qur''an',1,0,1.50,'ISLAMIC',JSON_OBJECT()),
+ ('00000000-0000-0000-0000-000000000004','TAJ','Tajweed','ISLAMIC','Qur''an',1,0,1.00,'ISLAMIC',JSON_OBJECT()),
+ ('00000000-0000-0000-0000-000000000004','FIQ','Fiqh','ISLAMIC','Shari''ah',1,0,1.00,'ISLAMIC',JSON_OBJECT()),
+ ('00000000-0000-0000-0000-000000000005','KAL','Karatun Allo','ISLAMIC','Qur''an',1,0,1.00,'ISLAMIC',JSON_OBJECT()),
+ ('00000000-0000-0000-0000-000000000005','KAQ','Karatun Al-Qur''ani','ISLAMIC','Qur''an',1,0,1.50,'ISLAMIC',JSON_OBJECT()),
+ ('00000000-0000-0000-0000-000000000006','TLR','Tailoring','VOCATIONAL','Trade',1,1,1.50,'SKILL',JSON_OBJECT()),
+ ('00000000-0000-0000-0000-000000000006','ICT','ICT','VOCATIONAL','Digital Skills',1,1,1.20,'SKILL',JSON_OBJECT()),
+ ('00000000-0000-0000-0000-000000000006','ENT','Entrepreneurship','BUSINESS','Enterprise',1,1,1.00,'SKILL',JSON_OBJECT());
+
+SET FOREIGN_KEY_CHECKS = 1;

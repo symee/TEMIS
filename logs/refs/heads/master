@@ -1,0 +1,4 @@
+0000000000000000000000000000000000000000 6dd0e491bfbb431ff13939fb855b0428726acf80 handoff <handoff@local> 1791590662 +0100	commit (initial): phase0-baseline: package exactly as supplied
+6dd0e491bfbb431ff13939fb855b0428726acf80 80e6e782825fa7e977c385218e506b753b73f539 handoff <handoff@local> 1791590662 +0100	commit: P0 progress (cumulative: Step 5b, 5b-fix, queue quarantine, Step 1)
+80e6e782825fa7e977c385218e506b753b73f539 e3dc7c58ec87ba10178efdf88bd33870de8b8021 handoff <handoff@local> 1791610681 +0100	commit: P0 Step 2: soft retirement of legacy result write routes (403 LEGACY_RESULTS_RETIRED + log), tests, staging rewrites
+e3dc7c58ec87ba10178efdf88bd33870de8b8021 68fe3494349e63ce87670d0ba85e8c4229190520 handoff <handoff@local> 1791610759 +0100	commit: Release 1.10.5: bump shell version so installed devices receive the quarantine client

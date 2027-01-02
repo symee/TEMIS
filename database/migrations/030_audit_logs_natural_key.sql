@@ -1,0 +1,84 @@
+-- TEMIS Migration 030: audit_logs natural-key columns for sync reconciliation.
+--
+-- Picks up `audit` from the "still not covered" list in
+-- INTEGRATION-CHANGELOG.md, flagged there across TWO consecutive prior
+-- entries as not pickable until its recordId problem got its own
+-- design decision. Restated here since it's the reason this migration
+-- exists at all: `recordIdFor()` (index.html) falls through
+-- `rec.id || rec.usi || rec.code || rec.user || rec.badge || rec.at ||
+-- fallback` — confirmed directly — and an audit entry (`{at, actor,
+-- action, detail}`, built by `audit()`, index.html) has NONE of the
+-- first five, so recordId collapses to the bare `rec.at` string alone.
+-- `localStamp()` is MINUTE-granularity ("YYYY-MM-DD HH:MM", no
+-- seconds, no actor) — so two different users' audit entries logged in
+-- the same clock-minute already collide at the GENERIC `sync_records`
+-- layer (`upsertIfNotConflicting()` keys purely on collection+recordId,
+-- confirmed against sync.repository.js), before either one ever reaches
+-- a typed-table handler at all. Unlike every prior session's finding in
+-- this file, that means a typed `audit` handler ALONE cannot recover
+-- the lost entry — the second push silently overwrites the first one's
+-- `sync_records` row outright. This migration's own natural key
+-- (below) only fixes the typed-table side; index.html's `recordIdFor()`
+-- itself also needed a real code change this session (see
+-- INTEGRATION-CHANGELOG.md's own entry) to stop the collision at its
+-- actual source — a genuine, if narrow, break from every prior
+-- session's "no frontend wiring changes" posture, done because the bug
+-- IS frontend code, not a backend gap this migration could work around
+-- alone.
+--
+-- `audit_logs` (migration 001) already exists and is actively written
+-- by `audit.repository.js`'s `write()` — every REST controller's own
+-- direct, real-time audit call (confirmed by grep across controllers/),
+-- always with a real `actor_username` (a bare username, e.g.
+-- `req.user.username`) and a DB-generated `created_at`. The sync path
+-- is a SECOND, independent writer of this same table, and its payload
+-- shape is a real, load-bearing mismatch with that convention, not
+-- decoration: `audit()`'s own `actor` field (index.html) is
+-- `session.user+" ("+session.role+")"` (e.g. "mrs.aliyu (HEAD)"), or
+-- the literal string "system" — never a bare username. Storing that
+-- composite string as-is into `actor_username` would make the column's
+-- format inconsistent row-to-row depending on which writer produced it,
+-- and would silently break `actor_user_id` resolution (a lookup by
+-- "mrs.aliyu (HEAD)" against `users.username` never matches a real
+-- row). The sync handler splits the role suffix off before writing
+-- either column (see audit.repository.js's own header comment) — this
+-- migration does not need to accommodate the composite form at the
+-- schema level, only at the handler's parsing step.
+--
+-- `at_stamp` is new: `audit_logs.created_at` is DB-generated
+-- (`DEFAULT CURRENT_TIMESTAMP`, confirmed in migration 001), which
+-- cannot back an idempotent natural key the way it needs to for retried
+-- syncs — the whole POINT of a natural key here is that re-pushing the
+-- same client-authored entry lands on the same row, and a
+-- server-assigned insert-time value can never equal itself across two
+-- separate INSERT attempts. `at_stamp` instead stores the client's own
+-- `rec.at` string verbatim, mirroring `login_history.at_stamp`
+-- (migration 029) exactly, including that migration's same "match the
+-- client's own minute granularity, don't invent precision it never
+-- sends" posture. Nullable: only sync-authored rows ever populate it —
+-- every pre-existing direct-write row (and every future
+-- `audit.repository.js#write()` call, which this migration does not
+-- touch) leaves it NULL, and MySQL does not treat NULL as equal to NULL
+-- in a UNIQUE KEY, so those rows never participate in, or collide
+-- against, this natural key at all.
+--
+-- `uq_audit_logs_natural (actor_username, action, at_stamp)` is
+-- deliberately the same 2-extra-column shape `login_history` used for
+-- its own (username, at_stamp) pair, extended by one column because
+-- `audit_logs` — unlike `login_history` — is written by MANY distinct
+-- actions per actor per minute in ordinary use (e.g. a single admin
+-- session logging both a LOGIN and a subsequent SCHOOL_REGISTERED
+-- inside the same clock-minute), so (actor_username, at_stamp) alone
+-- would still collide far more often here than it does for login
+-- attempts. `action` narrows that considerably but not completely — an
+-- admin bulk-creating two different accounts inside the same
+-- clock-minute still produces two ACCOUNT_CREATED rows for the same
+-- actor+minute, distinguished only by `detail` (the created username),
+-- which this key does not cover. Named here as the same class of
+-- narrow, pre-existing collision window `login_history`'s own migration
+-- comment already accepted for itself, not silently reintroduced: real,
+-- but deliberately not engineered around this session, consistent with
+-- that precedent rather than inventing a new one.
+ALTER TABLE audit_logs
+  ADD COLUMN at_stamp VARCHAR(20) NULL AFTER detail,
+  ADD UNIQUE KEY uq_audit_logs_natural (actor_username, action, at_stamp);

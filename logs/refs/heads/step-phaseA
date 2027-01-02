@@ -1,0 +1,15 @@
+0000000000000000000000000000000000000000 65230555fc7ea10d0c75db1fcc6c26aab65c7a3d handoff <handoff@local> 1792474770 +0100	branch: Created from HEAD
+65230555fc7ea10d0c75db1fcc6c26aab65c7a3d 4bf1d13985dc6fd512faeadb7da219a26d0141ab handoff <handoff@local> 1792493908 +0100	commit: P0 Phase A: inspection scope, sync pull filter, asset limit, PRINCIPAL subscriptions
+4bf1d13985dc6fd512faeadb7da219a26d0141ab b923886cc35c57793dd50d42e869b5a3fef58cc3 handoff <handoff@local> 1792494144 +0100	commit: P0 Phase B: school registration status, subscription exemption, PRINCIPAL NAV
+b923886cc35c57793dd50d42e869b5a3fef58cc3 7bbc6517604e5eee2cdeadf30fddb816cab62cdb handoff <handoff@local> 1792524422 +0100	commit: P0-PhaseC: transfer chain + O-30 attendance fix + acceptance modal
+7bbc6517604e5eee2cdeadf30fddb816cab62cdb 69af6fdff986e4480e3bd2945feefcc20bfe5e72 handoff <handoff@local> 1792524515 +0100	commit: docs: add P0_PHASE_STATUS.md — phase A/B/C completion summary
+69af6fdff986e4480e3bd2945feefcc20bfe5e72 d08dcf02739788ab21e2aa18fddf49cf74891f7c handoff <handoff@local> 1792590455 +0100	commit: C7: Collapse transfer chain — direct school-to-school (REQUESTED→COMPLETED)
+d08dcf02739788ab21e2aa18fddf49cf74891f7c 11c33216d20770b84aa6e8b1444597fd00f70c5a handoff <handoff@local> 1792731745 +0100	commit: P0 phase-D: close gaps 3/4/5 (route alignment, staff gate, sync transfer)
+11c33216d20770b84aa6e8b1444597fd00f70c5a 40bfec5a7736ee1cf336fd60e99d4b069a7e79f4 handoff <handoff@local> 1792731993 +0100	commit: P0 sign-off: all approval items confirmed by owner (2026-10-23)
+40bfec5a7736ee1cf336fd60e99d4b069a7e79f4 3f0393540199fbfaa956197c539b8d5303e9f37e handoff <handoff@local> 1793157290 +0100	commit: Step 1: Migration 083 — link attendance tables to academic_periods
+3f0393540199fbfaa956197c539b8d5303e9f37e 3ef58cd0f066515ca07d852be56e7a678f0d6225 handoff <handoff@local> 1793248790 +0100	commit: Step 6: frontend attendance improvements — E button, date picker, report/history views
+3ef58cd0f066515ca07d852be56e7a678f0d6225 81f4d5119f9ddbc653f7c4de0a2c495dd69ef803 handoff <handoff@local> 1793299079 +0100	commit: Step 7: QR staff attendance — migration 085, generate/revoke/scan endpoints, scanner UI
+81f4d5119f9ddbc653f7c4de0a2c495dd69ef803 6154e2418c6f47df137aaced45ec0a2e255cef0c handoff <handoff@local> 1793299343 +0100	commit: feat(attendance): TEMIS Phase-A — full attendance management system (Steps 1–8)
+6154e2418c6f47df137aaced45ec0a2e255cef0c 412f7b45e0188e915c17dd066800cf51f4efca62 handoff <handoff@local> 1793336436 +0100	commit: fix(security-tests): update 4 test files with stale expectations (0 failures now)
+412f7b45e0188e915c17dd066800cf51f4efca62 af16a710a10f08e837bd33fd4e76cde9819a85ec handoff <handoff@local> 1793355814 +0100	commit: fix(attendance): add missing input guards and fix stale comment in QR controller
+af16a710a10f08e837bd33fd4e76cde9819a85ec 2463b83aab60ce47bf00cf2a73519df7b30214b1 handoff <handoff@local> 1793355816 +0100	commit: chore(reports): add staging test and sanitation reports from audit session
